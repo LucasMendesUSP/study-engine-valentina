@@ -1,0 +1,195 @@
+{
+  "packId": "aemwe_engineer",
+  "version": "1.0.0",
+  "title": "Engenharia AEMWE",
+  "targetSessionSeconds": 1200,
+  "timeBudgetSlackFactor": 0.75,
+  "reviewRules": {
+    "microInterval": 5,
+    "macroInterval": 30,
+    "macroBatchSize": 15
+  },
+  "homeAppearance": {
+    "showMotivationalHeader": true,
+    "backgroundImage": null,
+    "backgroundOpacity": 0.14,
+    "backgroundBlendMode": "luminosity",
+    "defaultIncludeCalculations": false,
+    "fallbackEndQuote": "Sessão concluída. Rigor teórico diário constrói domínio em Engenharia Eletroquímica.",
+    "backgroundHex": "#F8FAFC",
+    "accentHex": "#0369A1",
+    "surfaceBorderHex": "#CBD5E1"
+  },
+  "subjects": {
+    "quimica_geral": {
+      "name": "Química Geral & Inorgânica",
+      "primaryHex": "#0F766E",
+      "surfaceHex": "#F0FDFA",
+      "borderHex": "#99F6E4",
+      "textOnSurfaceHex": "#115E59"
+    },
+    "eletroquimica": {
+      "name": "Eletroquímica & Catálise",
+      "primaryHex": "#1D4ED8",
+      "surfaceHex": "#EFF6FF",
+      "borderHex": "#BFDBFE",
+      "textOnSurfaceHex": "#1E3A8A"
+    },
+    "polimeros_materiais": {
+      "name": "Polímeros, Materiais & Transporte",
+      "primaryHex": "#7C3AED",
+      "surfaceHex": "#F5F3FF",
+      "borderHex": "#DDD6FE",
+      "textOnSurfaceHex": "#5B21B6"
+    },
+    "doc_du2022": {
+      "name": "Artigo 1: Du et al. (2022)",
+      "primaryHex": "#B45309",
+      "surfaceHex": "#FFFBEB",
+      "borderHex": "#FDE68A",
+      "textOnSurfaceHex": "#78350F"
+    },
+    "doc_shaik2024": {
+      "name": "Artigo 2: Shaik et al. (2024)",
+      "primaryHex": "#0369A1",
+      "surfaceHex": "#F0F9FF",
+      "borderHex": "#BAE6FD",
+      "textOnSurfaceHex": "#0C4A6E"
+    },
+    "doc_quintero2026": {
+      "name": "Artigo 3: Quintero (2026)",
+      "primaryHex": "#BE123C",
+      "surfaceHex": "#FFF1F2",
+      "borderHex": "#FECDD3",
+      "textOnSurfaceHex": "#881337"
+    }
+  },
+  "curriculum": {
+    "unlockThreshold": 0.75,
+    "focusSingleTopic": false,
+    "topics": [
+      {
+        "topicId": "qui-acido-base-carbonato",
+        "order": 1,
+        "stage": "Fase 1 — Química Fundamental",
+        "prerequisites": []
+      },
+      {
+        "topicId": "qui-redox-metais-solidos",
+        "order": 2,
+        "stage": "Fase 1 — Química Fundamental",
+        "prerequisites": ["qui-acido-base-carbonato"]
+      },
+      {
+        "topicId": "eleq-termodinamica-nernst-pourbaix",
+        "order": 3,
+        "stage": "Fase 2 — Termodinâmica e Cinética",
+        "prerequisites": ["qui-redox-metais-solidos"]
+      },
+      {
+        "topicId": "eleq-cinetica-butler-volmer-tafel",
+        "order": 4,
+        "stage": "Fase 2 — Termodinâmica e Cinética",
+        "prerequisites": ["eleq-termodinamica-nernst-pourbaix"]
+      },
+      {
+        "topicId": "eleq-mecanismos-her-oer",
+        "order": 5,
+        "stage": "Fase 2 — Termodinâmica e Cinética",
+        "prerequisites": ["eleq-cinetica-butler-volmer-tafel"]
+      },
+      {
+        "topicId": "pol-degradacao-alcalina-organica",
+        "order": 6,
+        "stage": "Fase 3 — Polímeros AEM e AEI",
+        "prerequisites": ["qui-acido-base-carbonato"]
+      },
+      {
+        "topicId": "pol-propriedades-membranas-ionomeros",
+        "order": 7,
+        "stage": "Fase 3 — Polímeros AEM e AEI",
+        "prerequisites": ["pol-degradacao-alcalina-organica"]
+      },
+      {
+        "topicId": "eng-arquitetura-mea-transporte",
+        "order": 8,
+        "stage": "Fase 4 — Engenharia de Célula e Diagnósticos",
+        "prerequisites": ["eleq-mecanismos-her-oer", "pol-propriedades-membranas-ionomeros"]
+      },
+      {
+        "topicId": "eleq-eis-hfr-eletrodo-referencia",
+        "order": 9,
+        "stage": "Fase 4 — Engenharia de Célula e Diagnósticos",
+        "prerequisites": ["eleq-cinetica-butler-volmer-tafel", "eng-arquitetura-mea-transporte"]
+      },
+      {
+        "topicId": "eng-tecnicas-caracterizacao-aemwe",
+        "order": 10,
+        "stage": "Fase 4 — Engenharia de Célula e Diagnósticos",
+        "prerequisites": ["eleq-eis-hfr-eletrodo-referencia"]
+      },
+      {
+        "topicId": "du2022-catalisadores-her-oer-estabilidade",
+        "order": 11,
+        "stage": "Fase 5 — Artigo 1: Du et al. (2022)",
+        "prerequisites": ["eleq-mecanismos-her-oer", "eng-tecnicas-caracterizacao-aemwe"]
+      },
+      {
+        "topicId": "du2022-aems-meas-protocolos-conclusoes",
+        "order": 12,
+        "stage": "Fase 5 — Artigo 1: Du et al. (2022)",
+        "prerequisites": ["pol-propriedades-membranas-ionomeros", "du2022-catalisadores-her-oer-estabilidade"]
+      },
+      {
+        "topicId": "shaik2024-agua-pura-teoria-tea-lcia",
+        "order": 13,
+        "stage": "Fase 6 — Artigo 2: Shaik et al. (2024)",
+        "prerequisites": ["du2022-aems-meas-protocolos-conclusoes"]
+      },
+      {
+        "topicId": "shaik2024-catalisadores-polimeros-meas-operando",
+        "order": 14,
+        "stage": "Fase 6 — Artigo 2: Shaik et al. (2024)",
+        "prerequisites": ["shaik2024-agua-pura-teoria-tea-lcia"]
+      },
+      {
+        "topicId": "quintero2026-fabricacao-inkjet-ptes-caracterizacao",
+        "order": 15,
+        "stage": "Fase 7 — Artigo 3: Quintero (2026) e Síntese",
+        "prerequisites": [
+          "eng-arquitetura-mea-transporte",
+          "eng-tecnicas-caracterizacao-aemwe",
+          "du2022-aems-meas-protocolos-conclusoes"
+        ]
+      },
+      {
+        "topicId": "quintero2026-parametricos-dry-cathode-estabilidade",
+        "order": 16,
+        "stage": "Fase 7 — Artigo 3: Quintero (2026) e Síntese",
+        "prerequisites": [
+          "quintero2026-fabricacao-inkjet-ptes-caracterizacao",
+          "shaik2024-catalisadores-polimeros-meas-operando"
+        ]
+      },
+      {
+        "topicId": "quintero2026-multi-re-decomposicao-perdas",
+        "order": 17,
+        "stage": "Fase 7 — Artigo 3: Quintero (2026) e Síntese",
+        "prerequisites": [
+          "eleq-eis-hfr-eletrodo-referencia",
+          "quintero2026-parametricos-dry-cathode-estabilidade"
+        ]
+      },
+      {
+        "topicId": "integracao-3-documentos-sintese-engenharia",
+        "order": 18,
+        "stage": "Fase 7 — Artigo 3: Quintero (2026) e Síntese",
+        "prerequisites": [
+          "du2022-aems-meas-protocolos-conclusoes",
+          "shaik2024-catalisadores-polimeros-meas-operando",
+          "quintero2026-multi-re-decomposicao-perdas"
+        ]
+      }
+    ]
+  }
+}

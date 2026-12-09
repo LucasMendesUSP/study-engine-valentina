@@ -1,0 +1,290 @@
+{
+  "qui-acido-base-carbonato": {
+    "topicId": "qui-acido-base-carbonato",
+    "subjectId": "quimica_geral",
+    "title": "Equilíbrio Ácido-Base, pKa e Sistema Carbonato",
+    "practicalIntuition": "Na célula AEMWE, o meio alcalino acelera a cinética anódica e protege catalisadores não nobres. Porém, o $\\ce{CO2}$ do ar reage com $\\ce{OH-}$ formando carbonatos que derrubam a condutividade da membrana.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"CO2 do ar ou água\"] --> B[\"Reação com OH-\"]\n  B --> C[\"Forma HCO3- e CO3^2-\"]\n  C --> D[\"Menor mobilidade iônica\"]\n  C --> E[\"Precipitação na interface\"]\n  D --> F[\"Maior queda ôhmica iR\"]\n  E --> F",
+      "caption": "Impacto da carbonatação na condutividade e na interface membrana-catalisador da AEMWE."
+    },
+    "keyAnchors": [
+      "Kw cresce com a temperatura: a 80 °C, o pH neutro cai para ~6,3.",
+      "Grupos amônio quaternário têm pKa ~10 e não tamponam como KOH.",
+      "Carbonatos possuem mobilidade bem menor que OH- e causam fouling."
+    ]
+  },
+  "qui-redox-metais-solidos": {
+    "topicId": "qui-redox-metais-solidos",
+    "subjectId": "quimica_geral",
+    "title": "Redox Alcalino, Metais de Transição e Estruturas Sólidas",
+    "practicalIntuition": "Em meio alcalino, metais como Ni, Fe e Co formam óxidos e hidróxidos estáveis para a OER. O estado de oxidação e o arranjo cristalino definem atividade e resistência à corrosão.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Metais Ni, Fe, Co, Ir\"] --> B[\"Estados de oxidação múltiplos\"]\n  B --> C[\"Fe3+ ácido de Lewis\"]\n  C --> D[\"Estabiliza Ni4+ em LDH\"]\n  B --> E[\"Estruturas cristalinas\"]\n  E --> F[\"Perovskita eg ~ 1 / Espinélio / Rutilo\"]",
+      "caption": "Relação entre estados de oxidação, acidez de Lewis e estruturas sólidas na catálise de AEMWE."
+    },
+    "keyAnchors": [
+      "Balanceamento redox alcalino usa apenas OH- e H2O para ajustar O e H.",
+      "Fe3+ atua como ácido de Lewis e promove a formação de Ni4+ ativo.",
+      "Perovskitas ABO3 com preenchimento eg próximo de 1 otimizam a OER."
+    ]
+  },
+  "eleq-termodinamica-nernst-pourbaix": {
+    "topicId": "eleq-termodinamica-nernst-pourbaix",
+    "subjectId": "eletroquimica",
+    "title": "Termodinâmica Eletroquímica, Nernst e Pourbaix",
+    "practicalIntuition": "A termodinâmica fixa a tensão reversível ($1{,}23\\text{ V}$ a $25\\,^\\circ\\text{C}$) e a tensão termoneutra ($1{,}48\\text{ V}$) da eletrólise. Diagramas de Pourbaix delimitam em qual faixa de pH e potencial o eletrodo não corrói.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Delta G e Delta H\"] --> B[\"E_rev = 1,23 V e E_tn = 1,48 V\"]\n  B --> C[\"Correção de Nernst\"]\n  C --> D[\"T = 80 °C reduz E_rev para 1,165 V\"]\n  C --> E[\"Pressão alta eleva E_rev\"]\n  D --> F[\"Pourbaix: estabilidade E vs pH\"]",
+      "caption": "Conexão entre grandezas termodinâmicas, equação de Nernst e estabilidade em Pourbaix."
+    },
+    "keyAnchors": [
+      "Entre 1,23 V e 1,48 V a célula opera de modo endotérmico (absorve calor).",
+      "A 80 °C o potencial reversível padrão cai para 1,165 V.",
+      "RHE corrige o deslocamento de 59 mV/pH da escala SHE a 25 °C."
+    ]
+  },
+  "eleq-cinetica-butler-volmer-tafel": {
+    "topicId": "eleq-cinetica-butler-volmer-tafel",
+    "subjectId": "eletroquimica",
+    "title": "Cinética Eletroquímica: Butler–Volmer, Tafel e Métricas",
+    "practicalIntuition": "A tensão real da AEMWE soma ao potencial reversível as perdas cinéticas, ôhmicas ($iR$) e de transporte de massa. Métricas como Tafel, ECSA, TOF e S-number isolam atividade intrínseca e estabilidade.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Tensão de Célula E_cell\"] --> B[\"E_rev termodinâmico\"]\n  A --> C[\"Ativação: Butler-Volmer e Tafel\"]\n  A --> D[\"Perda ôhmica iR_cell\"]\n  A --> E[\"Transporte de massa eta_mt\"]\n  C --> F[\"ECSA, TOF e S-number\"]",
+      "caption": "Decomposição da tensão operacional da AEMWE e métricas cinéticas associadas."
+    },
+    "keyAnchors": [
+      "Tafel só vale para sobrepotenciais altos (eta > RT/F) e sem efeito capacitivo.",
+      "O declive máximo típico de 120 mV/dec ocorre para 1 e- com alfa = 0,5.",
+      "S-number mede a razão entre O2 produzido e metal dissolvido."
+    ]
+  },
+  "eleq-mecanismos-her-oer": {
+    "topicId": "eleq-mecanismos-her-oer",
+    "subjectId": "eletroquimica",
+    "title": "Mecanismos Eletrocatalíticos de HER e OER",
+    "practicalIntuition": "Na AEMWE, o cátodo enfrenta a barreira extra de dissociar a água na HER alcalina. Já o ânodo sofre na OER com relações de escala (~0,37 V) que motivam catalisadores com mecanismo de oxigênio da rede.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Mecanismos na AEMWE\"] --> B[\"HER Alcalina: Volmer + Heyrovsky/Tafel\"]\n  B --> C[\"Barreira de dissociação da H2O\"]\n  B --> D[\"H-spillover em Ni(OH)2@Pt\"]\n  A --> E[\"OER: AEM 4 etapas (OH*, O*, OOH*)\"]\n  A --> F[\"OER: LOM com oxigênio da rede (18O)\"]",
+      "caption": "Visão integrada das rotas reacionais de HER e OER em meio alcalino."
+    },
+    "keyAnchors": [
+      "Volmer (120), Heyrovsky (40) e Tafel (30 mV/dec) definem a cinética de HER.",
+      "Ni(OH)2@Pt usa H-spillover para acelerar a dissociação da água.",
+      "Relações de escala no AEM impõem sobrepotencial mínimo de ~0,37 V na OER."
+    ]
+  },
+  "pol-degradacao-alcalina-organica": {
+    "topicId": "pol-degradacao-alcalina-organica",
+    "subjectId": "polimeros_materiais",
+    "title": "Química Orgânica de Cátions e Degradação Alcalina",
+    "practicalIntuition": "Na célula AEMWE, o ânion $\\ce{OH-}$ atua como nucleófilo agressivo quando pouco hidratado, atacando cátions e ligações éter da membrana. Entender esses mecanismos guia a escolha de polímeros sem éter e cátions cíclicos estáveis para evitar perda rápida de condutividade.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  OH[\"Hidróxido pouco hidratado\"] --> CAT[\"Ataque ao Cátion\"]\n  OH --> BACK[\"Ataque à Cadeia Principal\"]\n  CAT --> SN2[\"Substituição SN2\"]\n  CAT --> E2[\"Eliminação de Hofmann E2\"]\n  BACK --> SNAR[\"Clivagem SNAr em aril-éter\"]\n  BACK --> OX[\"Oxidação anódica de fenila\"]",
+      "caption": "Principais rotas de degradação química em membranas e ionômeros AEMWE."
+    },
+    "keyAnchors": [
+      "Piperidínio espirocíclico e DABCO bloqueiam a conformação antiperiplanar da eliminação E2.",
+      "Polímeros sem ligações aril-éter (ether-free) resistem à clivagem SNAr em meio alcalino.",
+      "Baixo número de hidratação (lambda) torna o íon hidróxido um nucleófilo muito mais reativo."
+    ]
+  },
+  "pol-propriedades-membranas-ionomeros": {
+    "topicId": "pol-propriedades-membranas-ionomeros",
+    "subjectId": "polimeros_materiais",
+    "title": "Físico-Química de AEMs e Ionômeros (AEIs)",
+    "practicalIntuition": "Uma membrana AEM precisa equilibrar alta densidade de cargas para conduzir $\\ce{OH-}$ com baixa absorção de água para não inchar e perder resistência mecânica. Já o ionômero do eletrodo precisa dissolver em álcoois para formar a tinta catalítica, sem dissolver em água durante a operação.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  IEC[\"Maior IEC\"] --> LAM[\"Mais água e maior lambda\"]\n  LAM --> COND[\"Maior condutividade iônica\"]\n  LAM --> SWELL[\"Maior inchamento mecânico\"]\n  CROSS[\"Reticulação ou IPN\"] --> SWELL\n  PHASE[\"Separação de microfases\"] --> COND",
+      "caption": "Compromisso entre capacidade de troca iônica, hidratação e estabilidade dimensional."
+    },
+    "keyAnchors": [
+      "A resistência específica de área (ASR) cai com menor espessura e maior condutividade iônica.",
+      "Separação clara de microfases hidrofílica e hidrofóbica cria canais contínuos para o transporte de OH-.",
+      "Ionômeros anódicos exigem solubilidade em álcool, insolubilidade em água e ausência de grupos fenila."
+    ]
+  },
+  "eng-arquitetura-mea-transporte": {
+    "topicId": "eng-arquitetura-mea-transporte",
+    "subjectId": "polimeros_materiais",
+    "title": "Arquitetura de MEA, Transporte em Meios Porosos e Tintas",
+    "practicalIntuition": "O desempenho da célula AEMWE depende da arquitetura zero-gap e da fronteira trifásica onde elétrons, íons e água se encontram. Controlar a porosidade da camada catalítica, a saída de bolhas e a reologia da tinta evita perdas de transporte de massa em altas correntes.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  CCM[\"Membrana Revestida CCM\"] --> TPB[\"Fronteira Trifásica Ativa\"]\n  PTL[\"Camada de Transporte Porosa\"] --> BUBBLE[\"Remoção de Bolhas de Gás\"]\n  PTL --> ELEC[\"Condução Eletrônica\"]\n  INK[\"Tinta Catalítica\"] --> OHN[\"Janela de Ohnesorge 0,1 a 1\"]\n  TPB --> WATER[\"Gestão de Água AOF ou TEF\"]",
+      "caption": "Integração entre arquitetura do MEA, transporte bifásico e formulação de tintas."
+    },
+    "keyAnchors": [
+      "Operação com cátodo seco (AOF) depende da retrodifusão de água do ânodo através da membrana.",
+      "Bolhas presas no catalisador reduzem a área ativa e elevam a densidade de corrente crítica.",
+      "Para impressão por jato de tinta estável, o número de Ohnesorge deve ficar entre 0,1 e 1."
+    ]
+  },
+  "eleq-eis-hfr-eletrodo-referencia": {
+    "topicId": "eleq-eis-hfr-eletrodo-referencia",
+    "subjectId": "eletroquimica",
+    "title": "EIS, HFR e Teoria do Eletrodo de Referência Lateral",
+    "practicalIntuition": "A espectroscopia de impedância eletroquímica separa a resistência ôhmica da membrana (HFR) das resistências de transferência de carga no ânodo e no cátodo. Com um eletrodo de referência lateral bem posicionado, é possível isolar qual eletrodo limita a célula em tempo real.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  EIS[\"Varredura EIS\"] --> HFR[\"Intercepto Real em Alta Frequência\"]\n  EIS --> ARCS[\"Arcos de Transferência de Carga\"]\n  HFR --> IR[\"Correção iR-free da Tensão\"]\n  RE[\"Eletrodo de Referência Lateral\"] --> DIST[\"Critério geométrico d > 3t\"]\n  DIST --> SPLIT[\"Separação Anodo e Cátodo\"]",
+      "caption": "Uso de EIS e eletrodo de referência lateral para diagnóstico de perdas na AEMWE."
+    },
+    "keyAnchors": [
+      "A HFR corresponde ao intercepto real em alta frequência (Z'' = 0) no gráfico de Nyquist.",
+      "O eletrodo de referência lateral deve ficar a uma distância d > 3t da borda ativa.",
+      "O alinhamento simétrico sem cathode overhang evita distorções na divisão 50/50 da HFR."
+    ]
+  },
+  "eng-tecnicas-caracterizacao-aemwe": {
+    "topicId": "eng-tecnicas-caracterizacao-aemwe",
+    "subjectId": "polimeros_materiais",
+    "title": "Técnicas Analíticas, Estruturais e Operando em AEMWE",
+    "practicalIntuition": "Testes em eletrodo de disco rotativo (RDE) raramente preveem o desempenho em MEA real devido à diferença de transporte de massa e pH local. Por isso, técnicas como xCT, XPS, RMN e XAS operando revelam degradação de catalisadores e polímeros dentro da célula.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  EX[\"Caracterização Ex Situ\"] --> PORO[\"Arquimedes e xCT 3D\"]\n  EX --> CHEM[\"XPS e RMN de Próton\"]\n  EX --> ELEC4[\"Sonda de 4 Pontas\"]\n  OP[\"Técnicas Operando\"] --> XAS[\"XAS com Janela Kapton\"]\n  OP --> RAMAN[\"Raman in situ com O-18\"]\n  OP --> EFF[\"ICP-MS e GC no Efluente\"]",
+      "caption": "Mapa de técnicas estruturais, químicas e operando aplicadas a componentes AEMWE."
+    },
+    "keyAnchors": [
+      "A porosidade por Arquimedes usa álcool isopropílico para molhar poros sem inchar o polímero.",
+      "O Raman in situ com isótopo O-18 distingue oxigênio da rede do catalisador de água da solução.",
+      "Amostras alcalinas para ICP-MS exigem diluição para manter a base abaixo de 0,05 M."
+    ]
+  },
+  "du2022-catalisadores-her-oer-estabilidade": {
+    "topicId": "du2022-catalisadores-her-oer-estabilidade",
+    "subjectId": "doc_du2022",
+    "title": "Du et al. (2022): Catalisadores HER/OER e Estabilidade",
+    "practicalIntuition": "Na célula AEMWE, a cinética lenta da dissociação de água na HER e a oxidação severa na OER exigem catalisadores ativos e estáveis. Resultados obtidos em eletrodo de disco rotativo (RDE) frequentemente invertem o ranking quando levados à célula única por efeitos de condutividade e dissolução.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Célula AEMWE\"] --> B[\"Cátodo HER\"]\n  A --> C[\"Ânodo OER\"]\n  B --> D[\"Pt/C e Ni(OH)2@Pt: H-spillover\"]\n  B --> E[\"Ni-Mo: dissolução de Mo em OCV\"]\n  C --> F[\"NiFeOxHy: ótimo 5-10 at.% Fe\"]\n  C --> G[\"Co3+: eleva condutividade eletrônica\"]",
+      "caption": "Mapa dos principais sistemas catalíticos para HER e OER e seus mecanismos limitantes em AEMWE segundo Du et al. (2022)."
+    },
+    "keyAnchors": [
+      "HER alcalina na Pt é 2 ordens de grandeza menor que em ácido pela etapa de dissociação da água.",
+      "Fe em NiFeOxHy otimiza a OER em 5–10 at.% e satura em 30–50 at.%, enquanto Co3+ reduz Tafel de 77 para 58 mV/dec.",
+      "Triagens em RDE/AMS sofrem com aprisionamento de bolhas e dissolução de Pt; valide sempre em GDE com ICP-MS/OES ou célula única."
+    ]
+  },
+  "du2022-aems-meas-protocolos-conclusoes": {
+    "topicId": "du2022-aems-meas-protocolos-conclusoes",
+    "subjectId": "doc_du2022",
+    "title": "Du et al. (2022): AEMs, MEAs, Operação e Conclusões",
+    "practicalIntuition": "Sem placas de titânio caras, o conjunto AEM/AEI precisa conduzir hidroxila acima de 0,1 S/cm sem delaminar. Operar com KOH diluído estabiliza o pH local e supera 10.000 h não-PGM.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"AEM e AEI\"] --> B[\"4 pontas N2 / DC 100 uA\"]\n  A --> C[\"Microfases por AFM\"]\n  A --> D[\"Oxidação de fenilas a fenóis\"]\n  E[\"Operação AEMWE\"] --> F[\"Água pura: queda de pH local\"]\n  E --> G[\"KOH 1M: >10.000 h não-PGM\"]\n  E --> H[\"Protocolo 1000 h + EIS\"]",
+      "caption": "Integração entre caracterização de polímeros aniônicos, degradação de AEI e protocolos operacionais de célula única e stack."
+    },
+    "keyAnchors": [
+      "Placas bipolares de Ti respondem por 51% do custo do stack PEMWE. A troca por aço em AEMWE reduz o CAPEX rumo a <750 EUR/kW.",
+      "Medições 4 pontas exigem purga de N2 e corrente DC para remover CO3(2-) e revelar a condutividade real de OH-.",
+      "Água pura rende 20–45x menos que 0,1 M KOH com CuCoOx; protocolos intermitentes com EIS separam perdas reversíveis e irreversíveis."
+    ]
+  },
+  "shaik2024-agua-pura-teoria-tea-lcia": {
+    "topicId": "shaik2024-agua-pura-teoria-tea-lcia",
+    "subjectId": "doc_shaik2024",
+    "title": "Shaik et al. (2024): Física da Água Pura, TPB e TEA/LCIA",
+    "practicalIntuition": "A água pura simplifica o balanço de planta, mas confina o transporte de OH- ao ionômero da TPB. Isso gera depleção local de OH- e reconstrução catalítica severa.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Água Pura na AEMWE\"] --> B[\"Transporte de OH- restrito ao AEI\"]\n  B --> C[\"Depleção local de OH- (pH neutro)\"]\n  C --> D[\"Rede rígida de ligações H + EDL espessa\"]\n  B --> E[\"Degradação da TPB e lixiviação\"]\n  E --> F[\"Queda de corrente vs KOH-fed\"]\n  A --> G[\"BOP 30% mais simples + menor LCIA não-PGM\"]",
+      "caption": "Cadeia físico-química da alimentação com água pura conectando restrição de transporte iônico, degradação da TPB e impacto tecnoeconômico."
+    },
+    "keyAnchors": [
+      "Em água pura, a taxa de OER cai abruptamente com a distância da AEM porque o OH- não se difunde no eletrólito líquido.",
+      "A depleção de OH- leva a pH local quase neutro e rede rígida de ligações de H. Isso induz reconstrução de NiFeCo de nanopartículas para nanofolhas.",
+      "Eletricidade domina 80–96% do impacto climático no LCIA, enquanto catalisadores não-PGM reduzem o GWP em 10–20x."
+    ]
+  },
+  "shaik2024-catalisadores-polimeros-meas-operando": {
+    "topicId": "shaik2024-catalisadores-polimeros-meas-operando",
+    "subjectId": "doc_shaik2024",
+    "title": "Shaik et al. (2024): Materiais, DMD 3D, Operando e Outlook",
+    "practicalIntuition": "Superar o gargalo de 600–1000 h exige catalisadores neutros, membranas sem éter e MEAs 3D. Técnicas operando como RE na AEM e XAS com Kapton diagnosticam a interface em tempo real.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Estratégias Água Pura\"] --> B[\"HER Neutro: multissítio e HxWO3\"]\n  A --> C[\"OER Neutro: SPA e ácidos de Lewis\"]\n  A --> D[\"AEM/AEI ether-free e sem fenila\"]\n  A --> E[\"MEA 3D DMD: área 20x maior\"]\n  A --> F[\"Operando: RE na AEM, CT e XAS\"]",
+      "caption": "Cinco frentes de engenharia de materiais, arquitetura de MEA e diagnóstico operando para AEMWE a água pura."
+    },
+    "keyAnchors": [
+      "HER neutra avança com sítios múltiplos (Ni-CrOx-Cu, 48 mV), esponja de prótons (Ir-HxWO3, 20 mV) e quebra da rede de água (RuSex-RuNC, 29 mV).",
+      "Polímeros ether-free (PFOTFPh-TMA-C10, PAP-TP-85, PFAP) e ionômero TMA70 sem fenila elevam a durabilidade e atingem até 5,2 A/cm2.",
+      "MEA 3D por DMD com VCoP amplia a área interfacial em 20x. Alcança 3,10 A/cm2 a 2,0 V e sustenta >600 h a 1 A/cm2."
+    ]
+  },
+  "quintero2026-fabricacao-inkjet-ptes-caracterizacao": {
+    "topicId": "quintero2026-fabricacao-inkjet-ptes-caracterizacao",
+    "subjectId": "doc_quintero2026",
+    "title": "Quintero (2026): Inkjet, PTEs Não-PGM e Caracterização Ex Situ",
+    "practicalIntuition": "A impressão inkjet deposita camadas ultrafinas de Pt/C sobre a membrana Aemion+ sem desperdício de metal nobre. No ânodo, eletrodos porosos (PTEs) sem ionômero substituem o IrOx e evitam a oxidação fenila do AEI.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Tinta Pt/C<br/>Oh = 0,193\"] --> B[\"Inkjet Dimatix<br/>0,1 mg/cm2\"]\n  B --> C[\"Aemion+ AF3<br/>Troca KCl->KOH\"]\n  D[\"PTE Anodico<br/>Sem Ionomero\"] --> E[\"NiFe-SS<br/>1,833 V @ 1 A/cm2\"]\n  C --> E",
+      "caption": "Fluxo de fabricação do CCM por inkjet e integração com PTE anódico sem ionômero (Quintero, 2026)."
+    },
+    "keyAnchors": [
+      "Número de Ohnesorge (Oh = 0,193) garante jateamento estável entre 0,1 e 1,0 sem gotas satélites.",
+      "NiFe-SS superou IrOx em 130–150 mV graças a poros de 9,15 um, porosidade de 76,34% e ângulo de 67,71°.",
+      "Células simétricas sem Pt/C perderam 275–550 mV, provando que baixa carga catódica de Pt ainda é essencial."
+    ]
+  },
+  "quintero2026-parametricos-dry-cathode-estabilidade": {
+    "topicId": "quintero2026-parametricos-dry-cathode-estabilidade",
+    "subjectId": "doc_quintero2026",
+    "title": "Quintero (2026): Estudo Paramétrico, Dry Cathode e Estabilidade",
+    "practicalIntuition": "Reduzir KOH até 0,25 M mantém a célula estável, mas 0,1 M causa colapso irreversível por falta de íons e arraste de água. Operar em dry cathode (AOF) reduz a degradação catódica ao evitar lavagem do ionômero.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"KOH 1,0 -> 0,25 M\"] --> B[\"Perda 26-35 mV<br/>Operacao Estavel\"]\n  A --> C[\"KOH 0,1 M<br/>HFR 126 mOhm cm2\"]\n  C --> D[\"Colapso 2,00 V<br/>Crossover 192,2 g\"]\n  E[\"Dry Cathode AOF\"] --> F[\"4,61 mV/h @ 1 A/cm2<br/>vs 19,6 mV/h TEF\"]",
+      "caption": "Impacto da molaridade de KOH e da alimentação seca no cátodo (AOF vs. TEF) na célula AEMWE."
+    },
+    "keyAnchors": [
+      "Colapso em 0,1 M KOH gera perda irreversível de 290 mV ao retornar a 1 M por delaminação do ionômero.",
+      "Modo AOF (dry cathode) iguala TEF até 1 A/cm2 (11,5 mV) e cai 4x menos na degradação em 6 h.",
+      "Elevar a temperatura de 60 para 80 °C ganha ~60 mV sem degradar a membrana Aemion+."
+    ]
+  },
+  "quintero2026-multi-re-decomposicao-perdas": {
+    "topicId": "quintero2026-multi-re-decomposicao-perdas",
+    "subjectId": "doc_quintero2026",
+    "title": "Quintero (2026): Multi-RE Edge-Type e Decomposição de Perdas",
+    "practicalIntuition": "Inserir três eletrodos de referência (RE) alinhados na borda da membrana separa as perdas reais de ânodo e cátodo em operação. Em AEMWE com baixo Pt, o cátodo limita quase tanto quanto o ânodo em altas correntes.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Placa Monel 400<br/>H2 Seco 0,1 slpm\"] --> B[\"3 REs Pt/C<br/>d = 3 mm = 43t\"]\n  B --> C[\"Desalinhamento Cel 4<br/>Erro +/- 106 mV\"]\n  B --> D[\"Alinhada Cel 5<br/>HFR 44,2% A / 55,8% C\"]\n  D --> E[\"1,6 A/cm2 iR-free<br/>337 vs 308,5 mV\"]",
+      "caption": "Arquitetura multi-RE edge-type e divisão real das perdas ôhmicas e cinéticas na Célula 5."
+    },
+    "keyAnchors": [
+      "Distância d = 3 mm equivale a 43t (t = 70 um), atendendo ao critério d > 3t contra distorção de potencial.",
+      "A 1,0 A/cm2 iR-free, o ânodo perde 318,5 mV e o cátodo -276,7 mV; a 1,6 A/cm2 quase empatam (337 vs 308,5 mV).",
+      "Na EIS de meia-célula, o cátodo tem menor Cdl e maior frequência característica (w = 1/(Rct*Cdl)), apesar de maior Rct a 10 mA/cm2."
+    ]
+  },
+  "integracao-3-documentos-sintese-engenharia": {
+    "topicId": "integracao-3-documentos-sintese-engenharia",
+    "subjectId": "doc_quintero2026",
+    "title": "Síntese Crítica: Cruzando Du (2022), Shaik (2024) e Quintero (2026)",
+    "practicalIntuition": "Cruzar os três estudos revela por que PTEs sem ionômero brilham em KOH 1 M mas falham em água pura. Também muda o foco de engenharia: o cátodo HER alcalino é co-protagonista junto à OER.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Du 2022<br/>KOH >12.000 h\"] --> D[\"Sintese AEMWE\"]\n  B[\"Shaik 2024<br/>Agua Pura 600-1000 h\"] --> D\n  C[\"Quintero 2026<br/>PTE sem AEI + Multi-RE\"] --> D\n  D --> E[\"KOH 1 M: Sem AEI funciona<br/>Agua Pura: Exige DMD/TMA70\"]\n  D --> F[\"HER = 45-48% das perdas<br/>em 1,0-1,6 A/cm2\"]",
+      "caption": "Convergência de mecanismos, materiais e diagnósticos entre Du (2022), Shaik (2024) e Quintero (2026)."
+    },
+    "keyAnchors": [
+      "Em KOH 1 M, o eletrólito líquido supre OH- ao PTE sem ionômero; em água pura, apenas o AEI conduz íons.",
+      "Eliminar AEI aromático no ânodo em KOH evita a oxidação de grupos fenila descrita por Du (2022) e Shaik (2024).",
+      "Técnicas complementares: xCT e multi-RE (Quintero), XAS/micro-CT operando (Shaik) e GDE+ICP-MS/18O Raman (Du)."
+    ]
+  }
+}

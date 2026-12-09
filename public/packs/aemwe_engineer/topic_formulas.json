@@ -1,0 +1,428 @@
+{
+  "qui-acido-base-carbonato": {
+    "topicId": "qui-acido-base-carbonato",
+    "subjectId": "quimica_geral",
+    "topicTitle": "Equilíbrio Ácido-Base, pKa e Sistema Carbonato",
+    "formulas": [
+      {
+        "label": "Produto iônico da água",
+        "latex": "K_w = [\\ce{H+}][\\ce{OH-}] = 10^{-14} \\; (25\\,^\\circ\\text{C})",
+        "variablesNote": "Kw aumenta com a temperatura (aprox. 2,5e-13 a 80 °C)"
+      },
+      {
+        "label": "Relação entre pKw, pH e pOH",
+        "latex": "\\text{p}K_w = \\text{pH} + \\text{pOH}",
+        "variablesNote": "pKw = -log10(Kw); pH neutro = pKw / 2"
+      },
+      {
+        "label": "Equação de Henderson–Hasselbalch",
+        "latex": "\\text{pH} = \\text{p}K_a + \\log_{10}\\left(\\frac{[\\ce{A-}]}{[\\ce{HA}]}\\right)",
+        "variablesNote": "A-: base conjugada (ex.: CO3^2-); HA: ácido conjugado (ex.: HCO3-)"
+      },
+      {
+        "label": "Carbonatação em meio alcalino",
+        "latex": "\\ce{CO2(aq) + 2 OH- <=> CO3^2- + H2O}",
+        "variablesNote": "Consome 2 mols de OH- por mol de CO2 até carbonato"
+      }
+    ]
+  },
+  "qui-redox-metais-solidos": {
+    "topicId": "qui-redox-metais-solidos",
+    "subjectId": "quimica_geral",
+    "topicTitle": "Redox Alcalino, Metais de Transição e Estruturas Sólidas",
+    "formulas": [
+      {
+        "label": "Semirreação de OER em meio alcalino",
+        "latex": "\\ce{4 OH- -> O2 + 2 H2O + 4 e-}",
+        "variablesNote": "Oxidação anódica com transferência de 4 elétrons"
+      },
+      {
+        "label": "Semirreação de HER em meio alcalino",
+        "latex": "\\ce{2 H2O + 2 e- -> H2 + 2 OH-}",
+        "variablesNote": "Redução catódica gerando hidroxilas"
+      },
+      {
+        "label": "Par redox de níquel no ânodo",
+        "latex": "\\ce{Ni(OH)2 + OH- <=> NiOOH + H2O + e-}",
+        "variablesNote": "Transição Ni2+ para Ni3+ que antecede a OER"
+      },
+      {
+        "label": "Critério de campo cristalino em perovskitas",
+        "latex": "e_g \\approx 1",
+        "variablesNote": "Ocupação ótima dos orbitais eg em óxidos ABO3"
+      }
+    ]
+  },
+  "eleq-termodinamica-nernst-pourbaix": {
+    "topicId": "eleq-termodinamica-nernst-pourbaix",
+    "subjectId": "eletroquimica",
+    "topicTitle": "Termodinâmica Eletroquímica, Nernst e Pourbaix",
+    "formulas": [
+      {
+        "label": "Energia livre e potencial reversível",
+        "latex": "\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ = n F E_{\\text{rev}}^\\circ",
+        "variablesNote": "Para eletrólise (não espontânea): Delta G > 0; n = 2, F = 96485 C/mol"
+      },
+      {
+        "label": "Potencial termoneutro",
+        "latex": "E_{\\text{tn}}^\\circ = \\frac{\\Delta H^\\circ}{n F} = 1{,}48\\text{ V}\\; (25\\,^\\circ\\text{C})",
+        "variablesNote": "Inclui a parcela térmica T*Delta S para água líquida"
+      },
+      {
+        "label": "Equação de Nernst para pressão de gases",
+        "latex": "E_{\\text{rev}}(T,p) = E_{\\text{rev}}^\\circ(T) + \\frac{RT}{2F}\\ln\\left(\\frac{p_{\\ce{H2}}\\,p_{\\ce{O2}}^{1/2}}{a_{\\ce{H2O}}}\\right)",
+        "variablesNote": "R = 8,314 J/(mol·K); pressões parciais em bar"
+      },
+      {
+        "label": "Conversão de potencial SHE para RHE",
+        "latex": "E_{\\text{RHE}} = E_{\\text{SHE}} + 0{,}059\\,\\text{pH}\\; (25\\,^\\circ\\text{C})",
+        "variablesNote": "Fator 2,303*RT/F = 0,059 V a 298 K"
+      },
+      {
+        "label": "Lei de Faraday e eficiência faradaica",
+        "latex": "n_{\\ce{H2}} = \\eta_F \\frac{I\\,t}{2F}",
+        "variablesNote": "eta_F: eficiência faradaica; I: corrente (A); t: tempo (s)"
+      }
+    ]
+  },
+  "eleq-cinetica-butler-volmer-tafel": {
+    "topicId": "eleq-cinetica-butler-volmer-tafel",
+    "subjectId": "eletroquimica",
+    "topicTitle": "Cinética Eletroquímica: Butler–Volmer, Tafel e Métricas",
+    "formulas": [
+      {
+        "label": "Tensão total da célula eletrolítica",
+        "latex": "E_{\\text{cell}} = E_{\\text{rev}} + \\eta_{\\text{an}} + |\\eta_{\\text{cat}}| + iR_{\\text{cell}} + \\eta_{\\text{mt}}",
+        "variablesNote": "Soma do termo termodinâmico e todas as sobretensões"
+      },
+      {
+        "label": "Equação de Butler–Volmer",
+        "latex": "j = j_0\\left[\\exp\\left(\\frac{\\alpha_a F\\eta}{RT}\\right) - \\exp\\left(-\\frac{\\alpha_c F\\eta}{RT}\\right)\\right]",
+        "variablesNote": "j0: densidade de corrente de troca; alfa: coeficiente de transferência"
+      },
+      {
+        "label": "Aproximação e declive de Tafel",
+        "latex": "\\eta = a + b\\log_{10}(j), \\quad b = \\frac{2{,}303\\,RT}{\\alpha n F}",
+        "variablesNote": "Válida para |eta| > RT/F (~25,7 mV a 25 °C)"
+      },
+      {
+        "label": "Área eletroquimicamente ativa (ECSA)",
+        "latex": "\\text{ECSA} = \\frac{C_{\\text{dl}}}{C_s}",
+        "variablesNote": "Cdl: capacitância de dupla camada; Cs: capacitância específica"
+      },
+      {
+        "label": "Número de estabilidade (S-number)",
+        "latex": "S\\text{-number} = \\frac{n_{\\ce{O2}}}{n_{\\text{metal dissolvido}}}",
+        "variablesNote": "Mede mols de O2 gerados por mol de metal lixiviado"
+      }
+    ]
+  },
+  "eleq-mecanismos-her-oer": {
+    "topicId": "eleq-mecanismos-her-oer",
+    "subjectId": "eletroquimica",
+    "topicTitle": "Mecanismos Eletrocatalíticos de HER e OER",
+    "formulas": [
+      {
+        "label": "Etapa de Volmer (HER alcalina)",
+        "latex": "\\ce{H2O + e- + * -> H^* + OH-}",
+        "variablesNote": "Declive teórico de Tafel: ~120 mV/dec"
+      },
+      {
+        "label": "Etapa de Heyrovsky (HER alcalina)",
+        "latex": "\\ce{H2O + H^* + e- -> H2 + OH- + *}",
+        "variablesNote": "Declive teórico de Tafel: ~40 mV/dec"
+      },
+      {
+        "label": "Etapa de Tafel (HER)",
+        "latex": "\\ce{2 H^* -> H2 + 2 *}",
+        "variablesNote": "Declive teórico de Tafel: ~30 mV/dec"
+      },
+      {
+        "label": "Relação de escala AEM na OER",
+        "latex": "\\Delta G_{\\ce{OOH^*}} - \\Delta G_{\\ce{OH^*}} \\approx 3{,}20\\text{ eV}",
+        "variablesNote": "Impõe sobrepotencial mínimo teórico de ~0,37 V"
+      }
+    ]
+  },
+  "pol-degradacao-alcalina-organica": {
+    "topicId": "pol-degradacao-alcalina-organica",
+    "subjectId": "polimeros_materiais",
+    "topicTitle": "Química Orgânica de Cátions e Degradação Alcalina",
+    "formulas": [
+      {
+        "label": "Taxa de degradação pseudo-primeira ordem por hidróxido",
+        "latex": "r_{\\text{deg}} = k_{\\text{eff}}[\\text{Cátion}^+][\\ce{OH-}]",
+        "variablesNote": "k_eff aumenta drasticamente quando o número de hidratação lambda diminui."
+      },
+      {
+        "label": "Retenção relativa de IEC após teste alcalino",
+        "latex": "\\text{IEC}_{\\text{ret}} = \\frac{\\text{IEC}_t}{\\text{IEC}_0} \\times 100\\%",
+        "variablesNote": "IEC_t: capacidade após exposição alcalina; IEC_0: capacidade inicial."
+      }
+    ]
+  },
+  "pol-propriedades-membranas-ionomeros": {
+    "topicId": "pol-propriedades-membranas-ionomeros",
+    "subjectId": "polimeros_materiais",
+    "topicTitle": "Físico-Química de AEMs e Ionômeros (AEIs)",
+    "formulas": [
+      {
+        "label": "Condutividade iônica no plano",
+        "latex": "\\sigma = \\frac{L}{R \\cdot A}",
+        "variablesNote": "L: distância entre eletrodos (cm); R: resistência ôhmica (Ohm); A: área da seção transversal (cm^2)."
+      },
+      {
+        "label": "Resistência específica de área (ASR)",
+        "latex": "\\text{ASR} = \\frac{t}{\\sigma}",
+        "variablesNote": "t: espessura da membrana hidratada (cm); sigma: condutividade iônica (S/cm)."
+      },
+      {
+        "label": "Absorção de água (Water Uptake)",
+        "latex": "\\text{WU} = \\frac{m_{\\text{wet}} - m_{\\text{dry}}}{m_{\\text{dry}}} \\times 100\\%",
+        "variablesNote": "m_wet: massa da membrana hidratada; m_dry: massa da membrana seca."
+      },
+      {
+        "label": "Razão de inchamento linear (Swelling Ratio)",
+        "latex": "\\text{SR} = \\frac{L_{\\text{wet}} - L_{\\text{dry}}}{L_{\\text{dry}}} \\times 100\\%",
+        "variablesNote": "L_wet: dimensão hidratada; L_dry: dimensão seca."
+      },
+      {
+        "label": "Número de hidratação",
+        "latex": "\\lambda = \\frac{\\text{WU}}{100 \\cdot M_{\\ce{H2O}} \\cdot \\text{IEC}}",
+        "variablesNote": "M_H2O = 18,015 g/mol; IEC em mol/g (ou converter meq/g dividindo por 1000)."
+      }
+    ]
+  },
+  "eng-arquitetura-mea-transporte": {
+    "topicId": "eng-arquitetura-mea-transporte",
+    "subjectId": "polimeros_materiais",
+    "topicTitle": "Arquitetura de MEA, Transporte em Meios Porosos e Tintas",
+    "formulas": [
+      {
+        "label": "Condutividade elétrica no plano por resistência de folha",
+        "latex": "\\sigma_e = \\frac{1}{R_s \\cdot t}",
+        "variablesNote": "R_s: resistência de folha (Ohm/sq); t: espessura da camada (cm)."
+      },
+      {
+        "label": "Número de Ohnesorge para jateamento de tintas",
+        "latex": "Oh = \\frac{\\mu}{\\sqrt{\\rho \\cdot \\gamma \\cdot L}}",
+        "variablesNote": "mu: viscosidade dinâmica (Pa.s); rho: densidade (kg/m^3); gamma: tensão superficial (N/m); L: diâmetro do bico (m)."
+      },
+      {
+        "label": "Difusividade efetiva em meio poroso (Bruggeman)",
+        "latex": "D_{\\text{eff}} = D_0 \\cdot \\frac{\\varepsilon}{\\tau}",
+        "variablesNote": "D_0: difusividade livre; epsilon: porosidade; tau: tortuosidade."
+      }
+    ]
+  },
+  "eleq-eis-hfr-eletrodo-referencia": {
+    "topicId": "eleq-eis-hfr-eletrodo-referencia",
+    "subjectId": "eletroquimica",
+    "topicTitle": "EIS, HFR e Teoria do Eletrodo de Referência Lateral",
+    "formulas": [
+      {
+        "label": "Impedância complexa",
+        "latex": "Z(\\omega) = Z'(\\omega) + j Z''(\\omega)",
+        "variablesNote": "Z': parte real (resistiva); Z'': parte imaginária (reativa)."
+      },
+      {
+        "label": "Correção de tensão livre de queda ôhmica (iR-free)",
+        "latex": "E_{iR\\text{-free}} = E_{\\text{cell}} - \\text{HFR} \\cdot i",
+        "variablesNote": "E_cell: tensão medida (V); HFR: resistência de alta frequência (Ohm.cm^2); i: densidade de corrente (A/cm^2)."
+      },
+      {
+        "label": "Capacitância efetiva de elemento de fase constante (CPE)",
+        "latex": "C_i = \\frac{(R_i \\cdot Q_i)^{1/a_i}}{R_i}",
+        "variablesNote": "R_i: resistência de transferência de carga; Q_i: parâmetro do CPE; a_i: expoente de dispersão (0 < a_i <= 1)."
+      },
+      {
+        "label": "Frequência angular característica do arco RC",
+        "latex": "\\omega_{\\text{max}} = \\frac{1}{R_{ct} \\cdot C_{dl}}",
+        "variablesNote": "R_ct: resistência de transferência de carga; C_dl: capacitância da dupla camada."
+      }
+    ]
+  },
+  "eng-tecnicas-caracterizacao-aemwe": {
+    "topicId": "eng-tecnicas-caracterizacao-aemwe",
+    "subjectId": "polimeros_materiais",
+    "topicTitle": "Técnicas Analíticas, Estruturais e Operando em AEMWE",
+    "formulas": [
+      {
+        "label": "Porosidade por método de Arquimedes",
+        "latex": "\\varepsilon = 1 - \\frac{V_s}{V_t}",
+        "variablesNote": "V_s: volume sólido determinado pelo empuxo em IPA; V_t: volume geométrico total."
+      },
+      {
+        "label": "Equação de Stokes-Einstein (DLS)",
+        "latex": "D = \\frac{k_B T}{3 \\pi \\eta d_H}",
+        "variablesNote": "d_H: diâmetro hidrodinâmico (HDD); eta: viscosidade do solvente; T: temperatura absoluta."
+      }
+    ]
+  },
+  "du2022-catalisadores-her-oer-estabilidade": {
+    "topicId": "du2022-catalisadores-her-oer-estabilidade",
+    "subjectId": "doc_du2022",
+    "topicTitle": "Du et al. (2022): Catalisadores HER/OER e Estabilidade",
+    "formulas": [
+      {
+        "label": "Atividade Mássica e Específica (Intrínseca)",
+        "latex": "j_{\\text{mass}} = \\frac{I}{m_{\\text{cat}}}, \\quad j_{\\text{intr}} = \\frac{I}{\\text{ECSA} \\cdot m_{\\text{cat}}}",
+        "variablesNote": "I: corrente medida; m_cat: massa de catalisador; ECSA: área eletroquimicamente ativa"
+      },
+      {
+        "label": "Equação de Tafel (Sobrepotencial Cinético)",
+        "latex": "\\eta = a + b \\log_{10}(j), \\quad b = \\frac{2{,}303 R T}{\\alpha n F}",
+        "variablesNote": "eta: sobrepotencial; b: inclinação de Tafel (mV/dec); j: densidade de corrente; alpha: coeficiente de transferência"
+      },
+      {
+        "label": "Etapa de Volmer na HER Alcalina",
+        "latex": "\\ce{H2O + e- + * -> H* + OH-}",
+        "variablesNote": "*: sítio ativo superficial; H*: hidrogênio adsorvido (etapa limitante típica com b próximo a 120 mV/dec)"
+      }
+    ]
+  },
+  "du2022-aems-meas-protocolos-conclusoes": {
+    "topicId": "du2022-aems-meas-protocolos-conclusoes",
+    "subjectId": "doc_du2022",
+    "topicTitle": "Du et al. (2022): AEMs, MEAs, Operação e Conclusões",
+    "formulas": [
+      {
+        "label": "Contribuição de CAPEX por Massa de H2 (Villagra & Millet, Eq. 1)",
+        "latex": "\\text{CAPEX}_{\\text{H}_2} = \\frac{n \\cdot F \\cdot \\text{IC}}{\\text{LT} \\cdot A \\cdot M_{\\text{H}_2} \\cdot j_o}",
+        "variablesNote": "n=2; F=96485 C/mol; IC: custo inicial; LT: vida útil; A: área geométrica; M_H2: massa molar; j_o: densidade de corrente"
+      },
+      {
+        "label": "Potencial de Célula e Queda Ôhmica",
+        "latex": "E_{\\text{cell}} = E_{\\text{rev}} + \\eta_{\\text{an}} + \\eta_{\\text{cat}} + j \\cdot \\text{ASR}",
+        "variablesNote": "E_rev: potencial reversível (1,23 V); eta_an/cat: sobrepotenciais; ASR: resistência específica de área (meta <= 0,07 Ohm.cm2)"
+      },
+      {
+        "label": "Condutividade Iônica e ASR da Membrana",
+        "latex": "\\sigma = \\frac{L}{R \\cdot A}, \\quad \\text{ASR}_{\\text{AEM}} = \\frac{L}{\\sigma}",
+        "variablesNote": "L: espessura da membrana (cm); R: resistência ôhmica; A: área; sigma: condutividade iônica (meta > 0,1 S/cm)"
+      }
+    ]
+  },
+  "shaik2024-agua-pura-teoria-tea-lcia": {
+    "topicId": "shaik2024-agua-pura-teoria-tea-lcia",
+    "subjectId": "doc_shaik2024",
+    "topicTitle": "Shaik et al. (2024): Física da Água Pura, TPB e TEA/LCIA",
+    "formulas": [
+      {
+        "label": "Eficiência Energética (Base LHV) e Consumo Específico",
+        "latex": "\\eta_{\\text{LHV}} = \\frac{\\text{LHV}_{\\text{H}_2}}{E_{\\text{cons}}}, \\quad E_{\\text{cons}} = \\frac{26{,}8 \\cdot E_{\\text{cell}}}{\\eta_{\\text{F}}}",
+        "variablesNote": "LHV_H2: 33,3 kWh/kg; E_cons: consumo específico (kWh/kg, meta IRENA < 42); eta_F: eficiência faradaica"
+      },
+      {
+        "label": "Custo Nivelado de Hidrogênio (LCOH Simplificado)",
+        "latex": "\\text{LCOH} = \\frac{\\text{CAPEX}_{\\text{anual}} + \\text{OPEX}_{\\text{anual}}}{m_{\\text{H}_2,\\text{anual}}}",
+        "variablesNote": "CAPEX_anual: custo anualizado de capital (stack + BOP); OPEX_anual: eletricidade + água + manutenção"
+      },
+      {
+        "label": "Comprimento de Debye da Camada Dupla Elétrica (EDL)",
+        "latex": "\\lambda_D = \\sqrt{\\frac{\\varepsilon_r \\varepsilon_0 k_B T}{2 N_A e^2 I_{\\text{ion}}}}",
+        "variablesNote": "I_ion: força iônica do meio (muito baixa em água pura, tornando lambda_D espesso e retardando transferência de carga)"
+      }
+    ]
+  },
+  "shaik2024-catalisadores-polimeros-meas-operando": {
+    "topicId": "shaik2024-catalisadores-polimeros-meas-operando",
+    "subjectId": "doc_shaik2024",
+    "topicTitle": "Shaik et al. (2024): Materiais, DMD 3D, Operando e Outlook",
+    "formulas": [
+      {
+        "label": "Mecanismo de OER em Meio Neutro (Eqs. 4–7 de Shaik et al.)",
+        "latex": "\\ce{2H2O -> O2 + 4H+ + 4e-} \\quad (\\text{via } \\ce{HO*, O*, HOO*})",
+        "variablesNote": "Em pH local próximo a neutro, a dissociação de H2O gera prótons locais e exige catalisadores resistentes a acidez"
+      },
+      {
+        "label": "Taxa Média de Degradação de Tensão",
+        "latex": "r_{\\text{deg}} = \\frac{\\Delta E_{\\text{cell}}}{\\Delta t} = \\frac{E_f - E_i}{t}",
+        "variablesNote": "r_deg: taxa de degradação (mV/h ou uV/h); E_i, E_f: tensões inicial e final em corrente constante"
+      },
+      {
+        "label": "Capacidade de Troca Iônica (IEC)",
+        "latex": "\\text{IEC} = \\frac{n_{\\text{QA}}}{m_{\\text{polímero,seco}}}",
+        "variablesNote": "n_QA: milimoles de grupos catiônicos (meq); m_polímero,seco: massa seca (g); faixa típica de ionômeros: 1,5–3,0 meq/g"
+      }
+    ]
+  },
+  "quintero2026-fabricacao-inkjet-ptes-caracterizacao": {
+    "topicId": "quintero2026-fabricacao-inkjet-ptes-caracterizacao",
+    "subjectId": "doc_quintero2026",
+    "topicTitle": "Quintero (2026): Inkjet, PTEs Não-PGM e Caracterização Ex Situ",
+    "formulas": [
+      {
+        "label": "Número de Ohnesorge (Jateabilidade Inkjet)",
+        "latex": "Oh = \\frac{\\mu}{\\sqrt{\\rho \\cdot \\gamma \\cdot D}}",
+        "variablesNote": "Oh: número de Ohnesorge (alvo 0,1 a 1,0); \\mu: viscosidade dinâmica (Pa·s); \\rho: massa específica (kg/m³); \\gamma: tensão superficial (N/m); D: diâmetro do bico (m)."
+      },
+      {
+        "label": "Porosidade por Método de Arquimedes (IPA)",
+        "latex": "\\varepsilon = \\frac{m_{\\text{sat}} - m_{\\text{seco}}}{m_{\\text{sat}} - m_{\\text{sub}}}",
+        "variablesNote": "\\varepsilon: porosidade aberta; m_seco: massa seca; m_sat: massa saturada em isopropanol; m_sub: massa submersa em isopropanol."
+      },
+      {
+        "label": "Condutividade Elétrica no Plano (4 Pontas)",
+        "latex": "\\sigma_{\\parallel} = \\frac{I}{V \\cdot t \\cdot C_f}",
+        "variablesNote": "\\sigma_\\parallel: condutividade no plano (S/cm); I: corrente aplicada; V: tensão medida; t: espessura da amostra; C_f: fator de correção geométrica."
+      }
+    ]
+  },
+  "quintero2026-parametricos-dry-cathode-estabilidade": {
+    "topicId": "quintero2026-parametricos-dry-cathode-estabilidade",
+    "subjectId": "doc_quintero2026",
+    "topicTitle": "Quintero (2026): Estudo Paramétrico, Dry Cathode e Estabilidade",
+    "formulas": [
+      {
+        "label": "Potencial Livre de Queda Ôhmica (iR-free)",
+        "latex": "E_{\\text{iR-free}} = E_{\\text{cel}} - i \\cdot \\text{HFR}",
+        "variablesNote": "E_iR-free: tensão corrigida (V); E_cel: tensão medida da célula (V); i: densidade de corrente (A/cm²); HFR: resistência de alta frequência (Ohm·cm²)."
+      },
+      {
+        "label": "Taxa de Degradação Temporal",
+        "latex": "r_d = \\frac{\\Delta E}{\\Delta t} = \\frac{E(t_2) - E(t_1)}{t_2 - t_1}",
+        "variablesNote": "r_d: taxa de degradação (mV/h); E(t): tensão da célula no instante t durante operação galvanostática."
+      }
+    ]
+  },
+  "quintero2026-multi-re-decomposicao-perdas": {
+    "topicId": "quintero2026-multi-re-decomposicao-perdas",
+    "subjectId": "doc_quintero2026",
+    "topicTitle": "Quintero (2026): Multi-RE Edge-Type e Decomposição de Perdas",
+    "formulas": [
+      {
+        "label": "Critério Geométrico do Eletrodo de Referência",
+        "latex": "d > 3t",
+        "variablesNote": "d: distância entre a borda da camada catalítica e o eletrodo de referência (3 mm); t: espessura da membrana (70 um)."
+      },
+      {
+        "label": "Sobrepotencial de Meia-Célula iR-free (Ânodo e Cátodo)",
+        "latex": "\\eta_{a,\\text{iR-free}} = E_{a/\\text{RHE}} - E_{\\text{eq,OER}} - i \\cdot \\text{HFR}_a \\quad ; \\quad \\eta_{c,\\text{iR-free}} = E_{c/\\text{RHE}} - E_{\\text{eq,HER}} + i \\cdot \\text{HFR}_c",
+        "variablesNote": "E_a/RHE e E_c/RHE: potenciais medidos contra o RE convertido à escala RHE; HFR_a e HFR_c: contribuições ôhmicas individuais."
+      },
+      {
+        "label": "Frequência Característica do Semicírculo EIS",
+        "latex": "\\omega_{\\text{char}} = \\frac{1}{\\tau} = \\frac{1}{R_{ct} \\cdot C_{dl}}",
+        "variablesNote": "\\omega_char: frequência angular característica (rad/s); \\tau: constante de tempo (s); R_ct: resistência de transferência de carga; C_dl: capacitância da dupla camada."
+      }
+    ]
+  },
+  "integracao-3-documentos-sintese-engenharia": {
+    "topicId": "integracao-3-documentos-sintese-engenharia",
+    "subjectId": "doc_quintero2026",
+    "topicTitle": "Síntese Crítica: Cruzando Du (2022), Shaik (2024) e Quintero (2026)",
+    "formulas": [
+      {
+        "label": "Balanço de Tensão da Célula AEMWE",
+        "latex": "E_{\\text{cel}} = E_{\\text{rev}}(T) + \\eta_{\\text{ohm}} + \\eta_{a,\\text{cin+massa}} + |\\eta_{c,\\text{cin+massa}}|",
+        "variablesNote": "E_rev(T): potencial reversível termodinâmico; \\eta_ohm: perda ôhmica total; \\eta_a e |\\eta_c|: sobrepotenciais cinéticos e de transporte no ânodo e cátodo."
+      },
+      {
+        "label": "Fração de Contribuição Catódica (iR-free)",
+        "latex": "f_c = \\frac{|\\eta_{c,\\text{iR-free}}|}{\\eta_{a,\\text{iR-free}} + |\\eta_{c,\\text{iR-free}}|} \\times 100\\%",
+        "variablesNote": "f_c: participação percentual do cátodo (HER) nas perdas não-ôhmicas totais da célula."
+      }
+    ]
+  }
+}
