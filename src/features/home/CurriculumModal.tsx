@@ -81,7 +81,7 @@ export function CurriculumModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88dvh] w-full max-w-lg flex-col rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[88dvh] w-full max-w-[520px] flex-col rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
@@ -103,7 +103,7 @@ export function CurriculumModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar trilha de estudo"
-            className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100"
+            className="btn-tactile flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
           >
             <svg
               aria-hidden="true"
@@ -183,7 +183,7 @@ export function CurriculumModal({
                   return (
                     <li
                       key={item.topicId}
-                      className={`rounded-2xl border p-3.5 transition ${cardClasses}`}
+                      className={`rounded-xl border p-3.5 transition ${cardClasses}`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">

@@ -166,91 +166,104 @@ export function HomeView({
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-0"
             style={{
-              background: `linear-gradient(to bottom, ${homeBg}d9, ${homeBg}b3, ${homeBg}eb)`,
+              background: `linear-gradient(to bottom, ${homeBg}e0, ${homeBg}bd, ${homeBg}f0)`,
             }}
           />
         </>
       ) : null}
 
-      <div className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-between px-4 pb-8 pt-4 pt-safe pb-safe">
-        <header className="flex items-start justify-between gap-3">
-          <div className="min-w-0 flex-1 space-y-1.5 pt-1">
-            <p className="truncate text-xs font-bold uppercase tracking-wider text-slate-600">
-              {pack.config.title}
-            </p>
-            {homeQuote ? (
-              <p className="text-sm font-medium leading-snug text-slate-800">
-                {homeQuote}
+      <div className="screen-enter relative z-10 mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-between gap-6 px-4 pb-8 pt-5 pt-safe pb-safe sm:px-6">
+        <header className="space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                Sessão #{stats.sessionNumber}
               </p>
-            ) : null}
+              <h1 className="truncate text-2xl font-extrabold tracking-tight text-slate-900">
+                {pack.config.title}
+              </h1>
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenPackManager}
+              aria-label="Gerenciar pacotes"
+              title="Gerenciar pacotes"
+              style={{ borderColor: homeBorder }}
+              className="btn-tactile flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border bg-white text-slate-700 shadow-xs hover:bg-slate-50"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.9}
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5"
+                />
+              </svg>
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenPackManager}
-            aria-label="Gerenciar pacotes"
-            title="Gerenciar pacotes"
-            style={{ borderColor: homeBorder }}
-            className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-2xl border bg-white/95 text-slate-700 shadow-sm transition hover:bg-slate-100 active:scale-[0.97]"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              className="h-5 w-5"
+          {homeQuote ? (
+            <blockquote
+              className="border-l-2 pl-3.5 text-sm font-medium leading-relaxed text-slate-700"
+              style={{ borderLeftColor: homeAccent }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5"
-              />
-            </svg>
-          </button>
+              {homeQuote}
+            </blockquote>
+          ) : null}
         </header>
 
         <section
           aria-label="Ofensiva e revisões"
           style={{ borderColor: homeBorder }}
-          className="my-5 rounded-3xl border bg-white/95 p-5 shadow-sm"
+          className="surface-card rounded-2xl border p-5"
         >
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <div
                 aria-hidden="true"
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${
                   visualStreak > 0
-                    ? 'bg-amber-100 text-amber-600'
-                    : 'bg-slate-100 text-slate-500'
+                    ? 'border-amber-200 bg-amber-50 text-amber-600'
+                    : 'border-slate-200 bg-slate-50 text-slate-400'
                 }`}
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="h-7 w-7"
+                  className="h-6 w-6"
                 >
                   <path d="M12.9 2.3a.75.75 0 0 0-1.2-.2C9.5 4.4 7 7.9 7 12.1a5 5 0 0 0 10 0c0-2.4-.9-4.5-2.1-6.2-.3-.5-1.1-.4-1.3.2-.2.7-.6 1.5-1.3 2 .4-1.8.8-3.8.6-5.8Z" />
                 </svg>
               </div>
               <div>
-                <p className="text-2xl font-extrabold leading-none text-slate-900">
-                  {visualStreak}{' '}
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-mono-tabular text-3xl font-bold leading-none tracking-tight text-slate-900">
+                    {visualStreak}
+                  </span>
                   <span className="text-sm font-semibold text-slate-600">
                     {visualStreak === 1 ? 'dia seguido' : 'dias seguidos'}
                   </span>
-                </p>
-                <p className="mt-1 text-xs font-medium text-slate-600">
-                  Recorde: {stats.longestStreak}{' '}
-                  {stats.longestStreak === 1 ? 'dia' : 'dias'} · Sessão{' '}
-                  {stats.sessionNumber}
+                </div>
+                <p className="mt-1 text-xs font-medium text-slate-500">
+                  Recorde:{' '}
+                  <span className="font-mono-tabular font-semibold text-slate-700">
+                    {stats.longestStreak}
+                  </span>{' '}
+                  {stats.longestStreak === 1 ? 'dia' : 'dias'}
                 </p>
               </div>
             </div>
           </div>
 
           <div
-            className="mt-4 grid grid-cols-7 gap-1.5"
+            className="mt-5 grid grid-cols-7 gap-2"
             aria-label="Atividade dos últimos 7 dias"
           >
             {last7Days.map((day) => (
@@ -259,8 +272,8 @@ export function HomeView({
                 className="flex flex-col items-center gap-1.5"
               >
                 <span
-                  className={`text-[11px] font-semibold ${
-                    day.isToday ? 'text-slate-900' : 'text-slate-500'
+                  className={`font-mono-tabular text-[11px] font-semibold ${
+                    day.isToday ? 'text-slate-900' : 'text-slate-400'
                   }`}
                 >
                   {day.weekdayShort}
@@ -270,12 +283,17 @@ export function HomeView({
                   aria-label={`${day.weekdayShort}: ${
                     day.completed ? 'concluído' : 'pendente'
                   }`}
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl border text-xs font-bold ${
+                  style={
+                    !day.completed && day.isToday
+                      ? { borderColor: homeAccent }
+                      : undefined
+                  }
+                  className={`flex h-9 w-full max-w-[40px] items-center justify-center rounded-lg border text-xs font-bold transition-colors ${
                     day.completed
-                      ? 'border-emerald-600 bg-emerald-500 text-white'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
                       : day.isToday
-                        ? 'border-slate-900 bg-slate-100 text-slate-700'
-                        : 'border-slate-200 bg-slate-50 text-slate-400'
+                        ? 'border-2 bg-white text-slate-900'
+                        : 'border-slate-200 bg-slate-50 text-slate-300'
                   }`}
                 >
                   {day.completed ? (
@@ -284,7 +302,7 @@ export function HomeView({
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth={3}
+                      strokeWidth={2.75}
                       className="h-4 w-4"
                     >
                       <path
@@ -301,66 +319,90 @@ export function HomeView({
             ))}
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5">
-            <div className="rounded-xl bg-slate-50 px-3 py-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+          <div
+            className="mt-5 grid grid-cols-2 divide-x border-t pt-4"
+            style={{ borderColor: homeBorder }}
+          >
+            <div className="pr-3">
+              <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Revisão ({microInterval})
               </p>
-              <p className="mt-0.5 text-sm font-bold text-slate-900">
-                {countdown.sessionsUntilMicro === 0
-                  ? 'Nesta sessão'
-                  : countdown.sessionsUntilMicro === 1
-                    ? 'Em 1 sessão'
-                    : `Em ${countdown.sessionsUntilMicro} sessões`}
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                {countdown.sessionsUntilMicro === 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: homeAccent }}
+                  />
+                ) : null}
+                <span>
+                  {countdown.sessionsUntilMicro === 0
+                    ? 'Nesta sessão'
+                    : countdown.sessionsUntilMicro === 1
+                      ? 'Em 1 sessão'
+                      : `Em ${countdown.sessionsUntilMicro} sessões`}
+                </span>
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 px-3 py-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <div className="pl-4" style={{ borderColor: homeBorder }}>
+              <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Geral ({macroInterval})
               </p>
-              <p className="mt-0.5 text-sm font-bold text-slate-900">
-                {countdown.sessionsUntilMacro === 0
-                  ? 'Nesta sessão'
-                  : countdown.sessionsUntilMacro === 1
-                    ? 'Em 1 sessão'
-                    : `Em ${countdown.sessionsUntilMacro} sessões`}
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                {countdown.sessionsUntilMacro === 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: homeAccent }}
+                  />
+                ) : null}
+                <span>
+                  {countdown.sessionsUntilMacro === 0
+                    ? 'Nesta sessão'
+                    : countdown.sessionsUntilMacro === 1
+                      ? 'Em 1 sessão'
+                      : `Em ${countdown.sessionsUntilMacro} sessões`}
+                </span>
               </p>
             </div>
           </div>
 
           {curriculumSummary.total > 0 ? (
-            <div className="mt-4 border-t border-slate-100 pt-3.5">
+            <div
+              className="mt-4 border-t pt-4"
+              style={{ borderColor: homeBorder }}
+            >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
+                <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Trilha de Estudo
                 </p>
-                <div className="flex items-center gap-3 text-[11px] font-bold text-slate-700">
+                <div className="font-mono-tabular flex items-center gap-3 text-[11px] font-semibold text-slate-600">
                   <span className="inline-flex items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-600" />
                     {curriculumSummary.completed}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
                     {curriculumSummary.inProgress}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-slate-500">
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+                  <span className="inline-flex items-center gap-1 text-slate-400">
+                    <span className="h-2 w-2 rounded-full bg-slate-200" />
                     {curriculumSummary.locked}
                   </span>
                 </div>
               </div>
 
               <div
-                className="mt-2 flex gap-1"
+                className="mt-2.5 flex gap-1"
                 aria-label={`${curriculumSummary.completed} de ${curriculumSummary.total} etapas concluídas e ${curriculumSummary.inProgress} em progresso`}
               >
                 {curriculumStatuses.map((topic) => (
                   <span
                     key={topic.topicId}
                     title={`${topic.order}. ${topic.title}`}
-                    className={`h-2.5 flex-1 rounded-full ${
+                    className={`h-2 flex-1 rounded-full transition-colors ${
                       topic.status === 'completed'
-                        ? 'bg-emerald-500'
+                        ? 'bg-emerald-600'
                         : topic.status === 'in_progress'
                           ? 'bg-amber-400'
                           : 'bg-slate-200'
@@ -372,14 +414,34 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => setIsCurriculumOpen(true)}
-                className="mt-3 flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50/90 px-3.5 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100 active:scale-[0.99]"
+                className="btn-tactile group mt-3.5 flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-slate-300 hover:bg-slate-100/80"
               >
                 <span>
-                  {curriculumSummary.completed}/{curriculumSummary.total} concluídas ·{' '}
-                  {curriculumSummary.inProgress} em progresso
+                  <span className="font-mono-tabular font-bold text-slate-900">
+                    {curriculumSummary.completed}/{curriculumSummary.total}
+                  </span>{' '}
+                  concluídas ·{' '}
+                  <span className="font-mono-tabular font-bold text-slate-900">
+                    {curriculumSummary.inProgress}
+                  </span>{' '}
+                  em progresso
                 </span>
-                <span className="text-slate-600 underline-offset-2 hover:underline">
-                  Ver trilha
+                <span className="inline-flex items-center gap-1 font-bold text-slate-700">
+                  <span>Ver trilha</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7.5 5 12.5 10 7.5 15"
+                    />
+                  </svg>
                 </span>
               </button>
             </div>
@@ -388,12 +450,12 @@ export function HomeView({
 
         <section
           aria-label="Ações de estudo"
-          className="mx-auto flex w-[88%] max-w-[420px] flex-col gap-3"
+          className="flex w-full flex-col gap-3"
         >
           {sessionError ? (
             <div
               role="alert"
-              className="rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
+              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
             >
               {sessionError}
             </div>
@@ -404,28 +466,49 @@ export function HomeView({
             disabled={isStartingSession}
             onClick={() => onStartSession('daily', includeCalculations)}
             style={{ backgroundColor: homeAccent }}
-            className="flex min-h-[60px] w-full items-center justify-center rounded-2xl px-5 py-3.5 text-base font-bold text-white shadow-md transition hover:opacity-95 active:scale-[0.99] disabled:opacity-60"
+            className="btn-tactile group flex min-h-[56px] w-full items-center justify-between rounded-xl px-5 py-3.5 text-base font-bold text-white shadow-sm hover:shadow-md disabled:opacity-60"
           >
-            {isStartingSession ? 'Preparando sessão...' : primaryButtonLabel}
+            <span>
+              {isStartingSession ? 'Preparando sessão...' : primaryButtonLabel}
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.2}
+              className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4.5 10h11m-4.5-4.5L15.5 10l-4.5 4.5"
+              />
+            </svg>
           </button>
 
           {hasCalculationQuestions ? (
             <>
               <label
                 style={{ borderColor: homeBorder }}
-                className="flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-2xl border bg-white/95 px-4 py-2 text-sm font-semibold text-slate-800 shadow-xs transition hover:bg-slate-50"
+                className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
               >
-                <input
-                  type="checkbox"
-                  checked={includeCalculations}
-                  disabled={isStartingSession}
-                  onChange={(event) =>
-                    onToggleIncludeCalculations(event.target.checked)
-                  }
-                  style={{ accentColor: homeAccent }}
-                  className="h-5 w-5 shrink-0 rounded"
-                />
-                <span>Incluir contas à mão</span>
+                <span className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={includeCalculations}
+                    disabled={isStartingSession}
+                    onChange={(event) =>
+                      onToggleIncludeCalculations(event.target.checked)
+                    }
+                    style={{ accentColor: homeAccent }}
+                    className="h-5 w-5 shrink-0 cursor-pointer rounded"
+                  />
+                  <span>Incluir contas à mão</span>
+                </span>
+                <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {includeCalculations ? 'Ativo' : 'Off'}
+                </span>
               </label>
 
               <button
@@ -433,7 +516,7 @@ export function HomeView({
                 disabled={isStartingSession}
                 onClick={() => onStartSession('calculation_only', true)}
                 style={{ borderColor: homeAccent, color: homeAccent }}
-                className="flex min-h-[52px] w-full items-center justify-center rounded-2xl border-2 bg-white/95 px-5 py-3 text-sm font-bold transition hover:bg-slate-50 active:scale-[0.99] disabled:opacity-60"
+                className="btn-tactile flex min-h-[52px] w-full items-center justify-center rounded-xl border-[1.5px] bg-white px-5 py-3 text-sm font-bold hover:bg-slate-50 disabled:opacity-60"
               >
                 Apenas Contas à Mão
               </button>

@@ -114,9 +114,28 @@ function renderLatexToHtml(latex: string, displayMode: boolean): string {
 export interface MathTextProps {
   text: string;
   className?: string | undefined;
+  enableBold?: boolean | undefined;
 }
 
-export function MathText({ text, className }: MathTextProps) {
+function renderTextSegment(value: string, enableBold: boolean) {
+  if (!enableBold || !value.includes('**')) {
+    return value;
+  }
+
+  const parts = value.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-bold text-slate-950">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+export function MathText({ text, className, enableBold = false }: MathTextProps) {
   const rendered = useMemo(() => {
     const segments = parseMathSegments(text);
     let hasDisplay = false;
@@ -145,7 +164,7 @@ export function MathText({ text, className }: MathTextProps) {
     <Container className={className}>
       {rendered.nodes.map((node, index) => {
         if (node.kind === 'text') {
-          return <span key={index}>{node.value}</span>;
+          return <span key={index}>{renderTextSegment(node.value, enableBold)}</span>;
         }
         if (node.kind === 'display') {
           return (

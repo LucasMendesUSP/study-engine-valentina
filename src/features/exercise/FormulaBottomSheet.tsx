@@ -50,7 +50,7 @@ export function FormulaBottomSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex max-h-[82dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border-t border-slate-200 bg-white text-slate-900 shadow-2xl"
+        className="flex max-h-[82dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white text-slate-900 shadow-2xl"
       >
         <div className="flex justify-center pt-2.5">
           <span
@@ -79,7 +79,7 @@ export function FormulaBottomSheet({
             type="button"
             onClick={onClose}
             aria-label="Fechar equações"
-            className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 active:scale-[0.98]"
+            className="btn-tactile flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
           >
             <svg
               aria-hidden="true"
@@ -102,7 +102,7 @@ export function FormulaBottomSheet({
           {topicFormulas.formulas.map((formula, index) => (
             <div
               key={`${formula.label}-${index}`}
-              className="rounded-2xl border p-4"
+              className="rounded-xl border p-4"
               style={{
                 backgroundColor: subject.surfaceHex,
                 borderColor: subject.borderHex,

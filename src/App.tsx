@@ -319,9 +319,9 @@ export function App() {
   if (isLoadingPack && !packData) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-6 text-slate-900">
-        <div className="text-center">
-          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-slate-300 border-t-slate-900" />
-          <p className="text-sm font-semibold text-slate-700">
+        <div className="screen-enter text-center">
+          <div className="mx-auto mb-3.5 h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-slate-900" />
+          <p className="text-sm font-semibold tracking-tight text-slate-700">
             Carregando pacote de estudo...
           </p>
         </div>
@@ -331,30 +331,34 @@ export function App() {
 
   if (loadError || !packData) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-slate-50 px-6 text-slate-900">
-        <div className="w-full max-w-md rounded-3xl border border-red-200 bg-red-50 p-5 text-red-950">
-          <h1 className="text-base font-bold">Não foi possível abrir o pacote</h1>
-          <p className="mt-2 text-sm leading-relaxed">
-            {loadError ?? 'Nenhum pacote encontrado.'}
-          </p>
-        </div>
-        <div className="flex w-full max-w-md gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              void loadAndActivatePack();
-            }}
-            className="flex min-h-[48px] flex-1 items-center justify-center rounded-2xl bg-slate-900 px-4 text-sm font-bold text-white"
-          >
-            Tentar novamente
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsPackModalOpen(true)}
-            className="flex min-h-[48px] flex-1 items-center justify-center rounded-2xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900"
-          >
-            Gerenciar pacotes
-          </button>
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-slate-50 px-4 text-slate-900 sm:px-6">
+        <div className="screen-enter w-full max-w-[520px] space-y-4">
+          <div className="rounded-2xl border border-red-200 border-l-4 border-l-red-600 bg-red-50 p-5 text-red-950">
+            <h1 className="text-base font-extrabold tracking-tight">
+              Não foi possível abrir o pacote
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed">
+              {loadError ?? 'Nenhum pacote encontrado.'}
+            </p>
+          </div>
+          <div className="flex w-full gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                void loadAndActivatePack();
+              }}
+              className="btn-tactile flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-bold text-white hover:bg-slate-800"
+            >
+              Tentar novamente
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPackModalOpen(true)}
+              className="btn-tactile flex min-h-[48px] flex-1 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 hover:bg-slate-50"
+            >
+              Gerenciar pacotes
+            </button>
+          </div>
         </div>
 
         <PackManagerModal

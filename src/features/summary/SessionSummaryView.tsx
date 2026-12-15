@@ -44,52 +44,117 @@ export function SessionSummaryView({
 
   const homeBg = pack.config.homeAppearance.backgroundHex ?? '#f8fafc';
   const homeAccent = pack.config.homeAppearance.accentHex ?? '#0f172a';
-  const homeBorder = pack.config.homeAppearance.surfaceBorderHex ?? '#cbd5e1';
+  const homeBorder = pack.config.homeAppearance.surfaceBorderHex ?? '#e2e8f0';
 
   return (
     <div
       className="flex min-h-dvh flex-col text-slate-900 transition-colors duration-300"
       style={{ backgroundColor: homeBg }}
     >
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-10 pt-safe pb-safe">
-        <div className="flex w-full flex-col items-center text-center">
-          <div
-            aria-hidden="true"
-            className="mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-700"
+      <main className="screen-enter mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-between gap-8 px-4 pb-8 pt-10 pt-safe pb-safe sm:px-6">
+        <div className="my-auto flex w-full flex-col gap-6">
+          <section
+            aria-label="Resumo da sessão concluída"
+            style={{ borderColor: homeBorder }}
+            className="surface-card rounded-2xl border p-6"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              className="h-9 w-9"
+            <div className="flex items-center justify-between gap-3">
+              <div className="space-y-1">
+                <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  Sessão #{stats.sessionNumber} concluída
+                </p>
+                <p className="truncate text-xs font-semibold text-slate-600">
+                  {pack.config.title}
+                </p>
+              </div>
+              <div
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  className="h-6 w-6"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m5 13 4 4L19 7"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <h1 className="mt-6 text-5xl font-extrabold leading-none tracking-tight text-slate-900">
+              FIM
+            </h1>
+
+            <blockquote
+              className="mt-5 border-l-2 pl-4 text-sm font-medium leading-relaxed text-slate-700 sm:text-[15px]"
+              style={{ borderLeftColor: homeAccent }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m5 13 4 4L19 7"
-              />
-            </svg>
-          </div>
+              {quoteText}
+            </blockquote>
 
-          <h1 className="text-5xl font-black tracking-tight text-slate-900">
-            FIM
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-[340px] text-center text-sm leading-relaxed text-slate-700 sm:text-base">
-            {quoteText}
-          </p>
+            <div
+              className="mt-6 grid grid-cols-2 divide-x border-t pt-4"
+              style={{ borderColor: homeBorder }}
+            >
+              <div className="pr-3">
+                <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  Sequência atual
+                </p>
+                <p className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-mono-tabular text-2xl font-bold text-slate-900">
+                    {stats.currentStreak}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-600">
+                    {stats.currentStreak === 1 ? 'dia' : 'dias'}
+                  </span>
+                </p>
+              </div>
+              <div className="pl-4" style={{ borderColor: homeBorder }}>
+                <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  Recorde
+                </p>
+                <p className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-mono-tabular text-2xl font-bold text-slate-900">
+                    {stats.longestStreak}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-600">
+                    {stats.longestStreak === 1 ? 'dia' : 'dias'}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
 
-        <div className="mt-10 flex w-[88%] max-w-[420px] flex-col gap-3">
+        <div className="flex w-full flex-col gap-3">
           <button
             type="button"
             disabled={isStartingSession}
             onClick={() => onStartAnother(mode, includeCalculations)}
             style={{ backgroundColor: homeAccent }}
-            className="flex min-h-[52px] w-full items-center justify-center rounded-2xl px-5 py-3.5 text-base font-bold text-white shadow-md transition hover:opacity-95 active:scale-[0.99] disabled:opacity-60"
+            className="btn-tactile group flex min-h-[56px] w-full items-center justify-between rounded-xl px-5 py-3.5 text-base font-bold text-white shadow-sm hover:shadow-md disabled:opacity-60"
           >
-            {isStartingSession ? 'Preparando...' : primaryLabel}
+            <span>{isStartingSession ? 'Preparando...' : primaryLabel}</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.2}
+              className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4.5 10h11m-4.5-4.5L15.5 10l-4.5 4.5"
+              />
+            </svg>
           </button>
 
           <button
@@ -97,7 +162,7 @@ export function SessionSummaryView({
             disabled={isStartingSession}
             onClick={onReturnHome}
             style={{ borderColor: homeBorder }}
-            className="flex min-h-[52px] w-full items-center justify-center rounded-2xl border-2 bg-white px-5 py-3.5 text-base font-bold text-slate-900 transition hover:bg-slate-50 active:scale-[0.99] disabled:opacity-60"
+            className="btn-tactile flex min-h-[52px] w-full items-center justify-center rounded-xl border bg-white px-5 py-3.5 text-base font-bold text-slate-900 shadow-2xs hover:bg-slate-50 disabled:opacity-60"
           >
             Tela inicial
           </button>

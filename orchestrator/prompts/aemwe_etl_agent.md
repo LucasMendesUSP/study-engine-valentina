@@ -18,7 +18,7 @@ Produza um JSON válido compatível com `orchestrator/CONTRACTS.ts` no formato:
 
 ## Regras Rígidas de Contrato e Validação
 1. **`TopicPrimer`:**
-   - `practicalIntuition`: máximo de 2 frases claras conectando a teoria diretamente a fenômenos reais de uma célula AEMWE.
+   - `practicalIntuition`: explicação didática "do zero" (assumindo nível iniciante absoluto em química) dividida em **4 páginas** usando cabeçalhos `### 1. ...`, `### 2. ...`, `### 3. ...`, `### 4. ...` (separadas por `\n\n`), com analogias em callouts `> **Analogia:** ...`, glossário em listas `- **Termo:** ...` e fórmulas traduzidas em português simples.
    - `visual`: diagrama `mermaid` (`flowchart TD`/`LR` ou `mindmap`, máximo 8 nós, labels entre aspas `A["Texto"]`, colchetes balanceados) ou gráfico `chart` (Recharts).
    - `keyAnchors`: **exatamente 3** frases curtas acionáveis.
 2. **`TopicFormulas`:**

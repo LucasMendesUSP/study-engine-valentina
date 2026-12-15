@@ -156,7 +156,7 @@ export function PackManagerModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl sm:rounded-2xl"
       >
         <header className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
@@ -171,7 +171,7 @@ export function PackManagerModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar gerenciador de pacotes"
-            className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 active:scale-[0.98]"
+            className="btn-tactile flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
           >
             <svg
               aria-hidden="true"
@@ -202,7 +202,7 @@ export function PackManagerModal({
               type="button"
               disabled={isImporting}
               onClick={() => fileInputRef.current?.click()}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-900 bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 active:scale-[0.99] disabled:opacity-60"
+              className="btn-tactile flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-900 bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
             >
               <svg
                 aria-hidden="true"
@@ -295,10 +295,10 @@ export function PackManagerModal({
                         onClick={() => {
                           void handleActivatePack(pack.packId);
                         }}
-                        className={`flex min-h-[48px] flex-1 items-center justify-center rounded-2xl px-4 text-sm font-semibold transition ${
+                        className={`btn-tactile flex min-h-[48px] flex-1 items-center justify-center rounded-xl px-4 text-sm font-semibold ${
                           isActive
                             ? 'cursor-default border border-slate-200 bg-slate-100 text-slate-500'
-                            : 'border border-slate-900 bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] disabled:opacity-60'
+                            : 'border border-slate-900 bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-60'
                         }`}
                       >
                         {isActive ? 'Selecionado' : isBusy ? 'Carregando...' : 'Ativar'}
