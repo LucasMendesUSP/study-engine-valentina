@@ -1,0 +1,203 @@
+{
+  "packId": "mechatronics",
+  "version": "1.0.0",
+  "title": "Mecatrônica EESC — Core",
+  "targetSessionSeconds": 1200,
+  "timeBudgetSlackFactor": 0.75,
+  "reviewRules": {
+    "microInterval": 3,
+    "macroInterval": 15,
+    "macroBatchSize": 12
+  },
+  "homeAppearance": {
+    "showMotivationalHeader": false,
+    "backgroundImage": null,
+    "backgroundOpacity": 0.14,
+    "backgroundBlendMode": "luminosity",
+    "defaultIncludeCalculations": true,
+    "fallbackEndQuote": "Sessão concluída. Rigor físico verificado.",
+    "backgroundHex": "#F8FAFC",
+    "accentHex": "#7C3AED",
+    "surfaceBorderHex": "#CBD5E1"
+  },
+  "subjects": {
+    "controle_robotica": {
+      "name": "Controle e Robótica",
+      "primaryHex": "#7C3AED",
+      "surfaceHex": "#F5F3FF",
+      "borderHex": "#DDD6FE",
+      "textOnSurfaceHex": "#5B21B6"
+    },
+    "mecanica_projeto": {
+      "name": "Mecânica e Projeto",
+      "primaryHex": "#0F766E",
+      "surfaceHex": "#F0FDFA",
+      "borderHex": "#99F6E4",
+      "textOnSurfaceHex": "#115E59"
+    },
+    "eletronica_embarcados": {
+      "name": "Eletrônica e Embarcados",
+      "primaryHex": "#1D4ED8",
+      "surfaceHex": "#EFF6FF",
+      "borderHex": "#BFDBFE",
+      "textOnSurfaceHex": "#1E3A8A"
+    },
+    "numerico_sistemas": {
+      "name": "Numérico e Sistemas",
+      "primaryHex": "#B45309",
+      "surfaceHex": "#FFFBEB",
+      "borderHex": "#FDE68A",
+      "textOnSurfaceHex": "#92400E"
+    }
+  },
+  "curriculum": {
+    "unlockThreshold": 0.75,
+    "focusSingleTopic": false,
+    "topics": [
+      {
+        "topicId": "espaco-estados-estabilidade",
+        "order": 1,
+        "stage": "Lote 1 — Controle e Robótica",
+        "prerequisites": []
+      },
+      {
+        "topicId": "resposta-frequencia-robustez",
+        "order": 2,
+        "stage": "Lote 1 — Controle e Robótica",
+        "prerequisites": ["espaco-estados-estabilidade"]
+      },
+      {
+        "topicId": "controle-digital-saturacao",
+        "order": 3,
+        "stage": "Lote 1 — Controle e Robótica",
+        "prerequisites": ["resposta-frequencia-robustez"]
+      },
+      {
+        "topicId": "estimacao-estados-kalman",
+        "order": 4,
+        "stage": "Lote 1 — Controle e Robótica",
+        "prerequisites": ["controle-digital-saturacao"]
+      },
+      {
+        "topicId": "cinematica-jacobiano-singularidades",
+        "order": 5,
+        "stage": "Lote 1 — Controle e Robótica",
+        "prerequisites": ["espaco-estados-estabilidade"]
+      },
+      {
+        "topicId": "controle-otimo-restricoes",
+        "order": 6,
+        "stage": "Lote 1 — Controle e Robótica",
+        "prerequisites": ["estimacao-estados-kalman", "cinematica-jacobiano-singularidades"]
+      },
+      {
+        "topicId": "dcl-dinamica-corpos-rigidos",
+        "order": 7,
+        "stage": "Lote 2 — Mecânica e Projeto",
+        "prerequisites": []
+      },
+      {
+        "topicId": "estados-tensao-criterios-falha",
+        "order": 8,
+        "stage": "Lote 2 — Mecânica e Projeto",
+        "prerequisites": ["dcl-dinamica-corpos-rigidos"]
+      },
+      {
+        "topicId": "fadiga-vida-finita-goodman",
+        "order": 9,
+        "stage": "Lote 2 — Mecânica e Projeto",
+        "prerequisites": ["estados-tensao-criterios-falha"]
+      },
+      {
+        "topicId": "vibracoes-ressonancia-isolamento",
+        "order": 10,
+        "stage": "Lote 2 — Mecânica e Projeto",
+        "prerequisites": ["dcl-dinamica-corpos-rigidos"]
+      },
+      {
+        "topicId": "transmissoes-eixos-casamento-inercia",
+        "order": 11,
+        "stage": "Lote 2 — Mecânica e Projeto",
+        "prerequisites": ["fadiga-vida-finita-goodman"]
+      },
+      {
+        "topicId": "rigidez-flambagem-dfm",
+        "order": 12,
+        "stage": "Lote 2 — Mecânica e Projeto",
+        "prerequisites": ["estados-tensao-criterios-falha"]
+      },
+      {
+        "topicId": "condicionamento-sinais-ampops",
+        "order": 13,
+        "stage": "Lote 3 — Eletrônica e Embarcados",
+        "prerequisites": []
+      },
+      {
+        "topicId": "conversao-adc-amostragem-ruido",
+        "order": 14,
+        "stage": "Lote 3 — Eletrônica e Embarcados",
+        "prerequisites": ["condicionamento-sinais-ampops"]
+      },
+      {
+        "topicId": "acionamento-potencia-pwm-motores",
+        "order": 15,
+        "stage": "Lote 3 — Eletrônica e Embarcados",
+        "prerequisites": ["condicionamento-sinais-ampops"]
+      },
+      {
+        "topicId": "arquitetura-mcu-tempo-real",
+        "order": 16,
+        "stage": "Lote 3 — Eletrônica e Embarcados",
+        "prerequisites": ["conversao-adc-amostragem-ruido"]
+      },
+      {
+        "topicId": "barramentos-comunicacao-fisica",
+        "order": 17,
+        "stage": "Lote 3 — Eletrônica e Embarcados",
+        "prerequisites": ["arquitetura-mcu-tempo-real"]
+      },
+      {
+        "topicId": "energia-termica-protecao-hardware",
+        "order": 18,
+        "stage": "Lote 3 — Eletrônica e Embarcados",
+        "prerequisites": ["acionamento-potencia-pwm-motores"]
+      },
+      {
+        "topicId": "estabilidade-numerica-solvers",
+        "order": 19,
+        "stage": "Lote 4 — Numérico e Sistemas",
+        "prerequisites": []
+      },
+      {
+        "topicId": "incerteza-metrologia-estatistica",
+        "order": 20,
+        "stage": "Lote 4 — Numérico e Sistemas",
+        "prerequisites": ["estabilidade-numerica-solvers"]
+      },
+      {
+        "topicId": "identificacao-sinais-fft",
+        "order": 21,
+        "stage": "Lote 4 — Numérico e Sistemas",
+        "prerequisites": ["incerteza-metrologia-estatistica"]
+      },
+      {
+        "topicId": "modelagem-termica-multifisica",
+        "order": 22,
+        "stage": "Lote 4 — Numérico e Sistemas",
+        "prerequisites": ["estabilidade-numerica-solvers"]
+      },
+      {
+        "topicId": "automacao-fluidos-eventos-discretos",
+        "order": 23,
+        "stage": "Lote 4 — Numérico e Sistemas",
+        "prerequisites": ["modelagem-termica-multifisica"]
+      },
+      {
+        "topicId": "arquitetura-sistemas-fmea-verificacao",
+        "order": 24,
+        "stage": "Lote 4 — Numérico e Sistemas",
+        "prerequisites": ["incerteza-metrologia-estatistica", "automacao-fluidos-eventos-discretos"]
+      }
+    ]
+  }
+}

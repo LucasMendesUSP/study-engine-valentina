@@ -1,0 +1,525 @@
+{
+  "espaco-estados-estabilidade": {
+    "topicId": "espaco-estados-estabilidade",
+    "subjectId": "controle_robotica",
+    "topicTitle": "Modelagem Física, Espaço de Estados e Estabilidade",
+    "formulas": [
+      {
+        "label": "Representação linear em espaço de estados",
+        "latex": "\\dot{x} = Ax + Bu, \\quad y = Cx + Du",
+        "variablesNote": "x: vetor de estados; u: entrada; y: saída"
+      },
+      {
+        "label": "Polinômio característico e autovalores",
+        "latex": "\\det(\\lambda I - A) = 0",
+        "variablesNote": "Autovalores lambda definem os modos naturais"
+      },
+      {
+        "label": "Matriz de controlabilidade",
+        "latex": "\\mathcal{C} = \\begin{bmatrix} B & AB & \\cdots & A^{n-1}B \\end{bmatrix}",
+        "variablesNote": "Sistema controlável se posto(C) = n"
+      },
+      {
+        "label": "Matriz de observabilidade",
+        "latex": "\\mathcal{O} = \\begin{bmatrix} C \\\\ CA \\\\ \\vdots \\\\ CA^{n-1} \\end{bmatrix}",
+        "variablesNote": "Sistema observável se posto(O) = n"
+      }
+    ]
+  },
+  "resposta-frequencia-robustez": {
+    "topicId": "resposta-frequencia-robustez",
+    "subjectId": "controle_robotica",
+    "topicTitle": "Resposta em Frequência, Margens e Robustez",
+    "formulas": [
+      {
+        "label": "Margem de fase",
+        "latex": "M_f = 180^\\circ + \\angle G(j\\omega_{gc})",
+        "variablesNote": "Medida na frequência de cruzamento onde |G(j*omega_gc)| = 1 (0 dB)"
+      },
+      {
+        "label": "Margem de ganho",
+        "latex": "M_g = \\frac{1}{|G(j\\omega_{pc})|}, \\quad M_{g,\\text{dB}} = -20\\log_{10}|G(j\\omega_{pc})|",
+        "variablesNote": "omega_pc: frequência onde a fase cruza -180 graus"
+      },
+      {
+        "label": "Perda de fase por atraso puro de tempo",
+        "latex": "\\Delta\\phi(\\omega) = -\\omega\\tau \\;\\text{rad} = -\\omega\\tau \\frac{180^\\circ}{\\pi}",
+        "variablesNote": "tau: atraso de transporte, rede ou inferência"
+      },
+      {
+        "label": "Atraso máximo tolerado antes de instabilizar",
+        "latex": "\\tau_{\\max} = \\frac{M_f \\cdot (\\pi/180)}{\\omega_{gc}}",
+        "variablesNote": "Margem de fase em graus convertida para radianos"
+      }
+    ]
+  },
+  "controle-digital-saturacao": {
+    "topicId": "controle-digital-saturacao",
+    "subjectId": "controle_robotica",
+    "topicTitle": "Discretização, Tempo Real e Não-Linearidades de Atuador",
+    "formulas": [
+      {
+        "label": "Mapeamento exato de polos s para z",
+        "latex": "z = e^{s T_s}",
+        "variablesNote": "Ts: período de amostragem; estável se |z| < 1"
+      },
+      {
+        "label": "Aproximação de Tustin (bilinear)",
+        "latex": "s \\approx \\frac{2}{T_s}\\frac{z - 1}{z + 1}",
+        "variablesNote": "Preserva estabilidade do semiplano esquerdo no círculo unitário"
+      },
+      {
+        "label": "Atraso efetivo médio do ZOH",
+        "latex": "\\tau_{\\text{ZOH}} \\approx \\frac{T_s}{2}",
+        "variablesNote": "Reduz margem de fase em omega_gc * Ts / 2 rad"
+      },
+      {
+        "label": "Anti-windup por back-calculation",
+        "latex": "\\dot{I} = K_i e + \\frac{1}{T_t}(u_{\\text{sat}} - u)",
+        "variablesNote": "Tt: constante de rastreamento; descarrega o integrador na saturação"
+      }
+    ]
+  },
+  "estimacao-estados-kalman": {
+    "topicId": "estimacao-estados-kalman",
+    "subjectId": "controle_robotica",
+    "topicTitle": "Observadores, Fusão Sensorial e Filtro de Kalman (KF/EKF)",
+    "formulas": [
+      {
+        "label": "Predição de covariância",
+        "latex": "P_{k|k-1} = A P_{k-1|k-1} A^T + Q",
+        "variablesNote": "Q: covariância do ruído de processo (incerteza do modelo)"
+      },
+      {
+        "label": "Ganho ótimo de Kalman",
+        "latex": "K_k = P_{k|k-1} C^T \\left(C P_{k|k-1} C^T + R\\right)^{-1}",
+        "variablesNote": "R: covariância do ruído de medição do sensor"
+      },
+      {
+        "label": "Atualização do estado estimado",
+        "latex": "\\hat{x}_{k|k} = \\hat{x}_{k|k-1} + K_k (y_k - C\\hat{x}_{k|k-1})",
+        "variablesNote": "y_k - C*x_pred é a inovação (resíduo)"
+      },
+      {
+        "label": "Atualização da covariância",
+        "latex": "P_{k|k} = (I - K_k C) P_{k|k-1}",
+        "variablesNote": "P reduz quando a medição traz informação nova"
+      }
+    ]
+  },
+  "cinematica-jacobiano-singularidades": {
+    "topicId": "cinematica-jacobiano-singularidades",
+    "subjectId": "controle_robotica",
+    "topicTitle": "Cinemática de Manipuladores, Jacobiano e Estática",
+    "formulas": [
+      {
+        "label": "Mapeamento de velocidades",
+        "latex": "\\dot{x} = J(q)\\dot{q}",
+        "variablesNote": "x_dot: twist cartesiano; q_dot: velocidades articulares"
+      },
+      {
+        "label": "Dualidade estática força-torque",
+        "latex": "\\tau = J(q)^T F",
+        "variablesNote": "tau: torques nas juntas; F: força/momento na garra"
+      },
+      {
+        "label": "Condição de singularidade (manipulador quadrado)",
+        "latex": "\\det(J(q)) = 0",
+        "variablesNote": "Perda de posto e explosão de J^(-1)"
+      },
+      {
+        "label": "Pseudoinversa amortecida (DLS)",
+        "latex": "J^\\# = J^T (J J^T + \\lambda^2 I)^{-1}",
+        "variablesNote": "lambda: fator de amortecimento próximo a singularidades"
+      }
+    ]
+  },
+  "controle-otimo-restricoes": {
+    "topicId": "controle-otimo-restricoes",
+    "subjectId": "controle_robotica",
+    "topicTitle": "Controle Ótimo (LQR) e Controle Preditivo com Restrições (MPC)",
+    "formulas": [
+      {
+        "label": "Função custo quadrática do LQR",
+        "latex": "J = \\int_0^\\infty \\left(x^T Q x + u^T R u\\right) dt",
+        "variablesNote": "Q >= 0 penaliza erro de estado; R > 0 penaliza esforço"
+      },
+      {
+        "label": "Lei de controle linear ótima",
+        "latex": "u = -K x, \\quad K = R^{-1} B^T P",
+        "variablesNote": "P obtida da Equação Algébrica de Riccati"
+      },
+      {
+        "label": "Formulação MPC em horizonte finito",
+        "latex": "\\min_{u_0,\\dots,u_{N-1}} \\sum_{k=0}^{N-1} \\left(x_k^T Q x_k + u_k^T R u_k\\right) + x_N^T P_f x_N",
+        "variablesNote": "Sujeito a u_min <= u_k <= u_max e x_min <= x_k <= x_max"
+      }
+    ]
+  },
+  "dcl-dinamica-corpos-rigidos": {
+    "topicId": "dcl-dinamica-corpos-rigidos",
+    "subjectId": "mecanica_projeto",
+    "topicTitle": "DCL 3D, Referenciais Móveis e Dinâmica de Corpos Rígidos",
+    "formulas": [
+      {
+        "label": "Aceleração em referencial móvel",
+        "latex": "\\vec{a}_P = \\vec{a}_O + \\dot{\\vec{\\omega}} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r}) + 2\\vec{\\omega} \\times \\vec{v}_{\\text{rel}} + \\vec{a}_{\\text{rel}}",
+        "variablesNote": "2*omega x v_rel: aceleração de Coriolis"
+      },
+      {
+        "label": "Equações de Euler para corpo rígido 3D",
+        "latex": "\\sum \\vec{M}_G = [I]\\dot{\\vec{\\omega}} + \\vec{\\omega} \\times ([I]\\vec{\\omega})",
+        "variablesNote": "[I]: tensor de inércia em torno do centro de massa G"
+      },
+      {
+        "label": "Energia cinética rotacional",
+        "latex": "T_{\\text{rot}} = \\frac{1}{2}\\vec{\\omega}^T [I] \\vec{\\omega}",
+        "variablesNote": "Sempre estritamente positiva para omega != 0"
+      }
+    ]
+  },
+  "estados-tensao-criterios-falha": {
+    "topicId": "estados-tensao-criterios-falha",
+    "subjectId": "mecanica_projeto",
+    "topicTitle": "Tensões Multiaxiais, Círculo de Mohr e Critérios de Falha Estática",
+    "formulas": [
+      {
+        "label": "Tensões principais no estado plano",
+        "latex": "\\sigma_{1,2} = \\frac{\\sigma_x + \\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}",
+        "variablesNote": "Planos principais têm cisalhamento nulo"
+      },
+      {
+        "label": "Tensão equivalente de von Mises (estado plano)",
+        "latex": "\\sigma'_{\\text{vM}} = \\sqrt{\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2}",
+        "variablesNote": "Para materiais dúcteis: sigma_vM <= Sy / n"
+      },
+      {
+        "label": "Critério de Mohr-Coulomb frágil",
+        "latex": "\\frac{\\sigma_1}{S_{ut}} - \\frac{\\sigma_3}{S_{uc}} = \\frac{1}{n}",
+        "variablesNote": "Sut: limite à tração; Suc: módulo do limite à compressão"
+      }
+    ]
+  },
+  "fadiga-vida-finita-goodman": {
+    "topicId": "fadiga-vida-finita-goodman",
+    "subjectId": "mecanica_projeto",
+    "topicTitle": "Fadiga Mecânica, Curva S-N e Critérios de Tensão Média",
+    "formulas": [
+      {
+        "label": "Tensões alternada e média",
+        "latex": "\\sigma_a = \\frac{\\sigma_{\\max} - \\sigma_{\\min}}{2}, \\quad \\sigma_m = \\frac{\\sigma_{\\max} + \\sigma_{\\min}}{2}",
+        "variablesNote": "Considerar concentrador de fadiga Kf"
+      },
+      {
+        "label": "Limite de fadiga corrigido (Marin)",
+        "latex": "S_e = k_a k_b k_c k_d k_e S'_e",
+        "variablesNote": "ka: superfície, kb: tamanho, kc: carga, kd: temp., ke: confiabilidade"
+      },
+      {
+        "label": "Critério de Goodman modificado",
+        "latex": "\\frac{\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_{ut}} = \\frac{1}{n}",
+        "variablesNote": "Vida infinita para tensão média trativa"
+      },
+      {
+        "label": "Dano acumulado de Palmgren-Miner",
+        "latex": "D = \\sum_{i} \\frac{n_i}{N_i} \\ge 1 \\;\\text{(falha)}",
+        "variablesNote": "ni: ciclos aplicados no nível i; Ni: vida na curva S-N"
+      }
+    ]
+  },
+  "vibracoes-ressonancia-isolamento": {
+    "topicId": "vibracoes-ressonancia-isolamento",
+    "subjectId": "mecanica_projeto",
+    "topicTitle": "Vibrações Mecânicas, Ressonância e Transmissibilidade",
+    "formulas": [
+      {
+        "label": "Frequência natural e razão de amortecimento",
+        "latex": "\\omega_n = \\sqrt{\\frac{k}{m}}, \\quad \\zeta = \\frac{c}{2\\sqrt{km}}",
+        "variablesNote": "k: rigidez; m: massa; c: amortecimento viscoso"
+      },
+      {
+        "label": "Decremento logarítmico",
+        "latex": "\\delta = \\ln\\left(\\frac{x_1}{x_2}\\right) = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}",
+        "variablesNote": "Permite identificar zeta experimentalmente pela resposta livre"
+      },
+      {
+        "label": "Transmissibilidade de base/força",
+        "latex": "TR = \\sqrt{\\frac{1 + (2\\zeta r)^2}{(1 - r^2)^2 + (2\\zeta r)^2}}, \\quad r = \\frac{\\omega}{\\omega_n}",
+        "variablesNote": "Isolamento (TR < 1) exige r > sqrt(2)"
+      }
+    ]
+  },
+  "transmissoes-eixos-casamento-inercia": {
+    "topicId": "transmissoes-eixos-casamento-inercia",
+    "subjectId": "mecanica_projeto",
+    "topicTitle": "Transmissões, Eixos sob Flexotorção e Casamento de Inércia",
+    "formulas": [
+      {
+        "label": "Inércia equivalente refletida ao motor",
+        "latex": "J_{\\text{eq}} = J_m + \\frac{J_L}{N^2}",
+        "variablesNote": "Jm: inércia do motor; JL: da carga; N: razão de redução"
+      },
+      {
+        "label": "Razão de redução ótima para aceleração máxima",
+        "latex": "N^* = \\sqrt{\\frac{J_L}{J_m}}",
+        "variablesNote": "Ocorre quando a inércia refletida iguala Jm"
+      },
+      {
+        "label": "Tensão de flexotorção em eixo circular",
+        "latex": "\\sigma = \\frac{32 M}{\\pi d^3}, \\quad \\tau = \\frac{16 T}{\\pi d^3}",
+        "variablesNote": "M: momento fletor; T: torque; d: diâmetro do eixo"
+      }
+    ]
+  },
+  "rigidez-flambagem-dfm": {
+    "topicId": "rigidez-flambagem-dfm",
+    "subjectId": "mecanica_projeto",
+    "topicTitle": "Rigidez Estrutural, Flambagem e Tolerâncias de Manufatura (DFM)",
+    "formulas": [
+      {
+        "label": "Flecha máxima de viga engastada com carga na ponta",
+        "latex": "\\delta_{\\max} = \\frac{F L^3}{3 E I}",
+        "variablesNote": "E: módulo de Young; I: momento de inércia de área"
+      },
+      {
+        "label": "Carga crítica de flambagem de Euler",
+        "latex": "P_{cr} = \\frac{\\pi^2 E I}{(K L)^2}",
+        "variablesNote": "Le = K*L: comprimento efetivo conforme apoios"
+      },
+      {
+        "label": "Momento de inércia de seção retangular",
+        "latex": "I = \\frac{b h^3}{12}",
+        "variablesNote": "h: altura na direção da flexão (impacto cúbico)"
+      }
+    ]
+  },
+  "condicionamento-sinais-ampops": {
+    "topicId": "condicionamento-sinais-ampops",
+    "subjectId": "eletronica_embarcados",
+    "topicTitle": "Condicionamento de Sinais, Amp-Ops e Filtros Anti-Aliasing",
+    "formulas": [
+      {
+        "label": "Frequência de corte do filtro RC passa-baixas",
+        "latex": "f_c = \\frac{1}{2\\pi R C}",
+        "variablesNote": "Atenuação de -3 dB em fc e -20 dB/década acima de fc"
+      },
+      {
+        "label": "Produto ganho-largura de banda (GBW)",
+        "latex": "\\text{GBW} = |G_{\\text{MF}}| \\cdot f_{-3\\text{dB}}",
+        "variablesNote": "Ganho alto reduz a largura de banda útil proporcionalmente"
+      },
+      {
+        "label": "Limite de frequência sem distorção por Slew Rate",
+        "latex": "f_{\\max} = \\frac{\\text{SR}}{2\\pi V_p}",
+        "variablesNote": "SR: slew rate em V/s; Vp: amplitude de pico da saída"
+      }
+    ]
+  },
+  "conversao-adc-amostragem-ruido": {
+    "topicId": "conversao-adc-amostragem-ruido",
+    "subjectId": "eletronica_embarcados",
+    "topicTitle": "Conversão ADC/DAC, Quantização, Nyquist e Integridade de Sinal",
+    "formulas": [
+      {
+        "label": "Resolução (1 LSB) do ADC",
+        "latex": "1\\;\\text{LSB} = \\frac{V_{\\text{ref}}}{2^N}",
+        "variablesNote": "N: resolução em bits; erro ideal de quantização = +/- 0,5 LSB"
+      },
+      {
+        "label": "SNR ideal de quantização senoidal",
+        "latex": "\\text{SNR}_{\\text{dB}} = 6{,}02 N + 1{,}76",
+        "variablesNote": "Cada bit extra adiciona cerca de 6,02 dB"
+      },
+      {
+        "label": "Frequência de aliasing",
+        "latex": "f_{\\text{alias}} = \\left| f - k f_s \\right|, \\quad k \\in \\mathbb{Z}",
+        "variablesNote": "Para k que traz f_alias ao intervalo [0, fs/2]"
+      }
+    ]
+  },
+  "acionamento-potencia-pwm-motores": {
+    "topicId": "acionamento-potencia-pwm-motores",
+    "subjectId": "eletronica_embarcados",
+    "topicTitle": "Eletrônica de Potência, Ponte H, PWM e Motores CC/BLDC",
+    "formulas": [
+      {
+        "label": "Tensão média em carga com PWM",
+        "latex": "V_{\\text{avg}} = D \\cdot V_{\\text{bus}}, \\quad D = \\frac{t_{\\text{on}}}{T_{\\text{PWM}}}",
+        "variablesNote": "D: ciclo de trabalho (duty cycle) entre 0 e 1"
+      },
+      {
+        "label": "Perda por condução no MOSFET",
+        "latex": "P_{\\text{cond}} = I_{\\text{rms}}^2 R_{DS(\\text{on})}",
+        "variablesNote": "Cresce com o quadrado da corrente e com a temperatura"
+      },
+      {
+        "label": "Equação eletromecânica do motor CC",
+        "latex": "V = I R_a + L_a \\frac{dI}{dt} + K_e \\omega, \\quad T = K_t I",
+        "variablesNote": "No travamento (omega = 0), I_stall = V / Ra"
+      }
+    ]
+  },
+  "arquitetura-mcu-tempo-real": {
+    "topicId": "arquitetura-mcu-tempo-real",
+    "subjectId": "eletronica_embarcados",
+    "topicTitle": "Microcontroladores, Interrupções, Timers, DMA e RTOS",
+    "formulas": [
+      {
+        "label": "Utilização total de CPU",
+        "latex": "U = \\sum_{i=1}^{n} \\frac{C_i}{T_i}",
+        "variablesNote": "Ci: tempo de execução; Ti: período da tarefa i"
+      },
+      {
+        "label": "Limite de escalonabilidade Rate-Monotonic",
+        "latex": "U \\le n\\left(2^{1/n} - 1\\right)",
+        "variablesNote": "Limite assintótico ~0,693 (69,3%) para n grande"
+      }
+    ]
+  },
+  "barramentos-comunicacao-fisica": {
+    "topicId": "barramentos-comunicacao-fisica",
+    "subjectId": "eletronica_embarcados",
+    "topicTitle": "Barramentos Embarcados (CAN, SPI, I2C, UART) e Camada Física",
+    "formulas": [
+      {
+        "label": "Tempo de subida em linha I2C",
+        "latex": "t_r \\approx 0{,}8473 \\, R_{\\text{pull-up}} C_{\\text{bus}}",
+        "variablesNote": "Entre 30% e 70% de VDD; limitado pela especificação I2C"
+      },
+      {
+        "label": "Carga do barramento CAN (Bus Load)",
+        "latex": "\\text{BusLoad} = \\frac{\\sum_i N_{\\text{bits},i} \\cdot f_i}{\\text{Bitrate}}",
+        "variablesNote": "Manter tipicamente <= 70% para limitar latência de baixa prioridade"
+      }
+    ]
+  },
+  "energia-termica-protecao-hardware": {
+    "topicId": "energia-termica-protecao-hardware",
+    "subjectId": "eletronica_embarcados",
+    "topicTitle": "Conversores DC-DC, Dissipação Térmica e Estados Seguros (Fail-Safe)",
+    "formulas": [
+      {
+        "label": "Potência dissipada e eficiência de LDO",
+        "latex": "P_{\\text{LDO}} = (V_{\\text{in}} - V_{\\text{out}}) I_{\\text{out}}, \\quad \\eta_{\\text{LDO}} \\approx \\frac{V_{\\text{out}}}{V_{\\text{in}}}",
+        "variablesNote": "Toda a queda de tensão vira calor"
+      },
+      {
+        "label": "Temperatura de junção estacionária",
+        "latex": "T_j = T_a + P_d \\left(R_{\\theta JC} + R_{\\theta CS} + R_{\\theta SA}\\right)",
+        "variablesNote": "Ta: ambiente; R_thetaJA é a soma das resistências térmicas"
+      },
+      {
+        "label": "Queda de tensão da bateria sob pico de corrente",
+        "latex": "V_{\\text{bat}} = V_{\\text{oc}} - I R_{\\text{int}}",
+        "variablesNote": "R_int alta provoca brownout na partida de motores"
+      }
+    ]
+  },
+  "estabilidade-numerica-solvers": {
+    "topicId": "estabilidade-numerica-solvers",
+    "subjectId": "numerico_sistemas",
+    "topicTitle": "Estabilidade Numérica, Condicionamento e Solvers de EDOs Rígidas",
+    "formulas": [
+      {
+        "label": "Estabilidade do método de Euler explícito",
+        "latex": "|1 + \\lambda \\Delta t| \\le 1",
+        "variablesNote": "Para lambda real negativo: dt <= 2 / |lambda|"
+      },
+      {
+        "label": "Estabilidade do método de Euler implícito",
+        "latex": "\\left|\\frac{1}{1 - \\lambda \\Delta t}\\right| \\le 1",
+        "variablesNote": "A-estável: válido para qualquer dt > 0 quando Re(lambda) < 0"
+      },
+      {
+        "label": "Número de condição de matriz",
+        "latex": "\\kappa(A) = \\|A\\| \\, \\|A^{-1}\\|",
+        "variablesNote": "Amplifica erros relativos dos dados em Ax = b"
+      }
+    ]
+  },
+  "incerteza-metrologia-estatistica": {
+    "topicId": "incerteza-metrologia-estatistica",
+    "subjectId": "numerico_sistemas",
+    "topicTitle": "Propagação de Incerteza, Metrologia Industrial e Validação Estatística",
+    "formulas": [
+      {
+        "label": "Propagação de incerteza combinada",
+        "latex": "u_c(y) = \\sqrt{\\sum_{i=1}^{m} \\left(\\frac{\\partial f}{\\partial x_i} u(x_i)\\right)^2}",
+        "variablesNote": "Válido para variáveis de entrada independentes"
+      },
+      {
+        "label": "Erro padrão da média amostral",
+        "latex": "\\sigma_{\\bar{x}} = \\frac{s}{\\sqrt{n}}",
+        "variablesNote": "s: desvio padrão amostral; n: número de medições"
+      }
+    ]
+  },
+  "identificacao-sinais-fft": {
+    "topicId": "identificacao-sinais-fft",
+    "subjectId": "numerico_sistemas",
+    "topicTitle": "Identificação Experimental, Análise Espectral (FFT) e Overfitting",
+    "formulas": [
+      {
+        "label": "Resolução em frequência da FFT",
+        "latex": "\\Delta f = \\frac{f_s}{N} = \\frac{1}{T_{\\text{total}}}",
+        "variablesNote": "Depende exclusivamente do tempo total de janela T_total"
+      },
+      {
+        "label": "Equação normal dos Mínimos Quadrados",
+        "latex": "\\hat{\\theta} = (X^T X)^{-1} X^T y",
+        "variablesNote": "Com regularização Ridge adiciona-se + lambda*I a X^T*X"
+      }
+    ]
+  },
+  "modelagem-termica-multifisica": {
+    "topicId": "modelagem-termica-multifisica",
+    "subjectId": "numerico_sistemas",
+    "topicTitle": "Balanços Termodinâmicos, Transferência de Calor e Circuitos Térmicos",
+    "formulas": [
+      {
+        "label": "Circuito térmico RC de 1ª ordem",
+        "latex": "C_{\\text{th}} \\frac{dT}{dt} = P_{\\text{perdas}} - \\frac{T - T_{\\text{amb}}}{R_\\theta}",
+        "variablesNote": "Constante de tempo térmica tau_th = R_theta * C_th"
+      },
+      {
+        "label": "Resistências térmicas de condução e convecção",
+        "latex": "R_{\\text{cond}} = \\frac{L}{k A}, \\quad R_{\\text{conv}} = \\frac{1}{h A}",
+        "variablesNote": "k: condutividade térmica; h: coeficiente convectivo"
+      }
+    ]
+  },
+  "automacao-fluidos-eventos-discretos": {
+    "topicId": "automacao-fluidos-eventos-discretos",
+    "subjectId": "numerico_sistemas",
+    "topicTitle": "Atuação Hidráulica/Pneumática (HiPA) e Sistemas a Eventos Discretos",
+    "formulas": [
+      {
+        "label": "Vazão em orifício / válvula proporcional",
+        "latex": "Q_v = C_d A \\sqrt{\\frac{2\\,\\Delta P}{\\rho}}",
+        "variablesNote": "Queda de pressão cresce com o quadrado da vazão (Delta P ~ Q^2)"
+      },
+      {
+        "label": "Força teórica em cilindro",
+        "latex": "F = P \\cdot A_{\\text{efetiva}}",
+        "variablesNote": "No retorno, subtrair a área da haste da área do êmbolo"
+      }
+    ]
+  },
+  "arquitetura-sistemas-fmea-verificacao": {
+    "topicId": "arquitetura-sistemas-fmea-verificacao",
+    "subjectId": "numerico_sistemas",
+    "topicTitle": "Engenharia de Sistemas, V-Model, Requisitos e Análise FMEA",
+    "formulas": [
+      {
+        "label": "Número de Prioridade de Risco (FMEA)",
+        "latex": "\\text{RPN} = S \\times O \\times D",
+        "variablesNote": "S: Severidade, O: Ocorrência, D: Detecção (escalas 1 a 10)"
+      },
+      {
+        "label": "Confiabilidade em série de n subsistemas",
+        "latex": "R_{\\text{sys}} = \\prod_{i=1}^{n} R_i",
+        "variablesNote": "A confiabilidade total é menor que a do elo mais fraco"
+      }
+    ]
+  }
+}

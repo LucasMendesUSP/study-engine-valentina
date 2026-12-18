@@ -1,0 +1,386 @@
+{
+  "espaco-estados-estabilidade": {
+    "topicId": "espaco-estados-estabilidade",
+    "subjectId": "controle_robotica",
+    "title": "Modelagem Física, Espaço de Estados e Estabilidade",
+    "practicalIntuition": "### 1. A ideia física central\n\nEm vez de olhar só para a saída final de uma máquina, o espaço de estados acompanha todas as variáveis que guardam energia dentro dela (como posição, velocidade, corrente em indutor ou tensão em capacitor). Se você conhece o valor dessas variáveis agora e o comando que está aplicando, consegue prever todo o futuro do sistema.\n\n> **Analogia:** Pense num carro em movimento. Saber apenas onde ele está no GPS não basta; você precisa saber também a velocidade para prever se ele vai parar antes do muro.\n\n### 2. Dicionário do tópico\n\n- **Vetor de estados ($x$):** Lista mínima de grandezas (posição, velocidade, corrente) que resume a memória física do sistema.\n- **Matriz dinâmica ($A$) e autovalores ($\\lambda$):** Os autovalores de $A$ ditam o ritmo natural de resposta. Parte real negativa significa decaimento estável; parte real positiva significa explosão.\n- **Controlabilidade e observabilidade:** Controlabilidade diz se os atuadores conseguem empurrar todos os estados. Observabilidade diz se os sensores conseguem enxergar todos os estados.\n\n### 3. Como funciona por dentro\n\nPartimos das leis físicas (Newton, Lagrange, Kirchhoff) e escrevemos equações de primeira ordem: $\\dot{x} = Ax + Bu$ e $y = Cx + Du$. Se o sistema é não linear (como um pêndulo com $\\sin\\theta$), linearizamos em torno de um ponto de equilíbrio calculando as derivadas parciais (matrizes Jacobianas).\n\nEssa aproximação só vale para pequenos desvios ao redor do ponto de operação. Longe dali, termos não lineares voltam a dominar.\n\n### 4. Onde a IA/simulação erra na prática\n\nModelos gerados por IA frequentemente erram um sinal na força restauradora ou ignoram um modo não observável. Um sinal trocado vira um autovalor positivo que o código não acusa até o motor disparar na bancada. Outro erro clássico é posicionar um sensor num nó simétrico onde dois modos se cancelam, tornando o sistema cego (não observável).",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Leis Fisicas\"] --> B[\"Linearizacao no Equilibrio\"]\n  B --> C[\"Matrizes A, B, C\"]\n  C --> D[\"Autovalores de A\"]\n  D --> E[\"Estabilidade e Modos\"]",
+      "caption": "Da física de primeiros princípios até a leitura de estabilidade pelos autovalores de A."
+    },
+    "keyAnchors": [
+      "Autovalores de A com parte real estritamente negativa garantem estabilidade assintótica local no modelo linearizado.",
+      "A linearização só vale para pequenas perturbações ao redor do ponto de equilíbrio.",
+      "Se um modo não é controlável nem observável, nenhum ganho de malha fechada consegue corrigi-lo."
+    ]
+  },
+  "resposta-frequencia-robustez": {
+    "topicId": "resposta-frequencia-robustez",
+    "subjectId": "controle_robotica",
+    "title": "Resposta em Frequência, Margens e Robustez",
+    "practicalIntuition": "### 1. A ideia física central\n\nQuando você empurra um balanço com uma senoide em várias frequências, o sistema responde com uma amplitude e um atraso de fase próprios. O diagrama de Bode mostra exatamente como a planta amplifica ou atenua cada frequência e quanto tempo ela atrasa a resposta.\n\n> **Analogia:** Se você tenta corrigir a direção de um carro olhando por uma câmera com atraso de 1 segundo, sua correção chega tarde e vira zigue-zague cada vez maior.\n\n### 2. Dicionário do tópico\n\n- **Frequência de cruzamento de ganho ($\\omega_{gc}$):** Frequência onde o ganho em malha aberta vale $1$ ($0\\text{ dB}$).\n- **Margem de fase ($M_f$):** Quantos graus faltam para a fase atingir $-180^\\circ$ em $\\omega_{gc}$. Mede a folga contra oscilação e atrasos.\n- **Margem de ganho ($M_g$):** Por quanto você ainda pode multiplicar o ganho antes de cruzar $0\\text{ dB}$ na fase de $-180^\\circ$.\n\n### 3. Como funciona por dentro\n\nEm malha fechada com realimentação negativa, se o sinal retorna com atraso de $180^\\circ$ e ganho unitário, a realimentação negativa vira positiva. O erro passa a se somar a si mesmo, gerando oscilação sustentada ou instabilidade.\n\nUm atraso puro de tempo $e^{-\\tau s}$ não muda a curva de magnitude, mas subtrai fase igual a $\\omega\\tau$ radianos. Quanto maior a largura de banda desejada, mais letal é o atraso.\n\n### 4. Onde a IA/simulação erra na prática\n\nControladores sintonizados por IA em modelos nominais ignoram latência de rede CAN, tempo de inferência de visão e modos flexíveis de alta frequência. Na bancada, esses atrasos consomem a margem de fase e fazem o atuador vibrar violentamente.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Atraso de Rede ou Inferencia\"] --> B[\"Subtrai Fase: omega * tau\"]\n  B --> C[\"Consome Margem de Fase Mf\"]\n  C --> D[\"Fase atinge -180 graus\"]\n  D --> E[\"Realimentacao vira Positiva\"]",
+      "caption": "Como a latência digital consome margem de fase e instabiliza a malha fechada."
+    },
+    "keyAnchors": [
+      "Atraso puro e^(-tau*s) preserva a magnitude em dB, mas reduz a fase linearmente com a frequência.",
+      "Margem de fase segura na prática costuma ficar entre 45 graus e 60 graus para absorver incertezas.",
+      "Aumentar o ganho sem checar modos de alta frequência pode excitar ressonâncias não modeladas."
+    ]
+  },
+  "controle-digital-saturacao": {
+    "topicId": "controle-digital-saturacao",
+    "subjectId": "controle_robotica",
+    "title": "Discretização, Tempo Real e Não-Linearidades de Atuador",
+    "practicalIntuition": "### 1. A ideia física central\n\nUm microcontrolador não controla o mundo continuamente; ele lê sensores em passos discretos $T_s$, calcula um comando e segura esse valor constante até o próximo ciclo (ZOH). Além disso, motores reais têm limite físico de tensão e corrente: eles saturam.\n\n> **Analogia:** Dirigir tirando fotos a cada $T_s$ segundos e mantendo o volante travado entre as fotos. Se a foto demora demais, você perde a curva.\n\n### 2. Dicionário do tópico\n\n- **Período de amostragem ($T_s$):** Intervalo entre leituras e atualizações de controle.\n- **Mapeamento $z = e^{s T_s}$:** Regra exata que leva polos estáveis do semiplano esquerdo ($\\text{Re}(s)<0$) para dentro do círculo unitário ($|z|<1$).\n- **Integrator windup:** Acúmulo descontrolado do termo integral do PID enquanto o atuador já está travado no limite máximo.\n\n### 3. Como funciona por dentro\n\nO segurador de ordem zero (ZOH) introduz na prática um atraso médio de meio período de amostragem ($T_s/2$), reduzindo a margem de fase. Se $T_s$ for grande perto da dinâmica da planta, o sistema discreto oscila mesmo que o projeto contínuo fosse perfeito.\n\nNa saturação, o atuador ignora comandos acima do limite físico. Sem anti-windup, o integrador continua somando erro e demora muito para descarregar quando o alvo é alcançado, causando enorme overshoot.\n\n### 4. Onde a IA/simulação erra na prática\n\nSimulações lineares deixam o comando subir a valores irreais como $500\\text{ V}$ num motor de $24\\text{ V}$ e discretizam com $T_s$ arbitrário. No hardware real, sem anti-windup e sem respeitar a banda de Nyquist, o robô bate no batente.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Erro Grande\"] --> B[\"Atuador Satura no Limite\"]\n  B --> C[\"Integrador Continua Somando\"]\n  C --> D[\"Windup Acumulado\"]\n  D --> E[\"Overshoot Severo na Reversao\"]",
+      "caption": "Mecanismo do integrator windup quando o atuador real atinge seu limite físico."
+    },
+    "keyAnchors": [
+      "Estabilidade discreta exige todos os polos dentro do círculo unitário: |z| < 1.",
+      "O ZOH adiciona atraso médio de Ts/2, exigindo frequência de amostragem bem acima da banda do sistema.",
+      "Todo controlador com ação integral em hardware real precisa de esquema anti-windup."
+    ]
+  },
+  "estimacao-estados-kalman": {
+    "topicId": "estimacao-estados-kalman",
+    "subjectId": "controle_robotica",
+    "title": "Observadores, Fusão Sensorial e Filtro de Kalman (KF/EKF)",
+    "practicalIntuition": "### 1. A ideia física central\n\nNem todo estado tem sensor direto ou sinal limpo. O Filtro de Kalman combina duas fontes imperfeitas: a previsão do modelo físico (que deriva com o tempo) e a medição do sensor (que tem ruído instantâneo).\n\n> **Analogia:** Navegar num túnel misturando o velocímetro do carro (previsão) com placas de quilometragem vistas no escuro (medição).\n\n### 2. Dicionário do tópico\n\n- **Covariância do processo ($Q$):** Quanto você desconfia do seu modelo físico (forças não modeladas, atrito incerto).\n- **Covariância da medição ($R$):** Quanto ruído o seu sensor tem.\n- **Ganho de Kalman ($K_k$):** Peso entre $0$ e $1$ que decide se o filtro confia mais na previsão ou na leitura nova do sensor.\n\n### 3. Como funciona por dentro\n\nO filtro roda em duas etapas cíclicas: **Predição** (avança estado e incerteza $P$ usando $A$, $B$ e $Q$) e **Atualização** (corrige usando o resíduo da medição e $R$). Quando $R$ é muito menor que $Q$, o ganho $K_k$ sobe e o filtro segue o sensor de perto. Quando $R$ é alto, $K_k$ cai e o filtro confia no modelo.\n\nNo EKF (Filtro de Kalman Estendido), linearizamos funções não lineares a cada passo usando Jacobianos.\n\n### 4. Onde a IA/simulação erra na prática\n\nUm erro comum é zerar $Q$ achando que o modelo está perfeito. Com $Q \\approx 0$, o filtro fica cego às novas medições e diverge do estado real assim que surge qualquer perturbação não modelada.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Predicao pelo Modelo + Q\"] --> B[\"Inovacao: Medicao - Predicao\"]\n  B --> C[\"Ganho K pondera Q vs R\"]\n  C --> D[\"Estado Estimado Atualizado\"]\n  D --> A",
+      "caption": "Ciclo predição-atualização do Filtro de Kalman ponderando incerteza do modelo (Q) e ruído (R)."
+    },
+    "keyAnchors": [
+      "Q alto faz o filtro confiar mais no sensor; R alto faz o filtro confiar mais no modelo.",
+      "Zerar Q torna o filtro arrogante e faz a estimativa divergir quando o modelo tem pequenas falhas.",
+      "O EKF depende de linearização local e pode divergir se o passo inicial estiver longe do real."
+    ]
+  },
+  "cinematica-jacobiano-singularidades": {
+    "topicId": "cinematica-jacobiano-singularidades",
+    "subjectId": "controle_robotica",
+    "title": "Cinemática de Manipuladores, Jacobiano e Estática",
+    "practicalIntuition": "### 1. A ideia física central\n\nUm robô pensa em coordenadas cartesianas da garra ($x, y, z$), mas seus motores giram ângulos de junta ($q_1, q_2, \\dots$). A matriz Jacobiana $J(q)$ é a ponte instantânea entre o mundo das juntas e o mundo cartesiano.\n\n> **Analogia:** Esticar o braço totalmente reto para alcançar uma xícara. Nessa posição esticada, você não consegue empurrar a xícara mais para frente sem mover o tronco.\n\n### 2. Dicionário do tópico\n\n- **Jacobiano geométrico ($J(q)$):** Mapeia velocidades das juntas em velocidades da garra: $\\dot{x} = J(q)\\dot{q}$.\n- **Dualidade estática:** O mesmo Jacobiano transposto converte forças externas na garra em torques nos motores: $\\tau = J(q)^T F$.\n- **Singularidade ($\\det J = 0$):** Configuração onde o robô perde um grau de liberdade cartesiano e a inversa $J^{-1}$ explode.\n\n### 3. Como funciona por dentro\n\nUsamos transformações homogêneas (como Denavit-Hartenberg) para encadear elos da base até a ferramenta. Derivando a posição da garra em relação aos ângulos $q$, obtemos $J(q)$.\n\nPerto de uma singularidade, um movimento pequeno na garra exige velocidade articular $\\dot{q} = J^{-1}\\dot{x}$ gigantesca. Em contrapartida, forças alinhadas à direção bloqueada são sustentadas pela estrutura com torque quase zero nos motores.\n\n### 4. Onde a IA/simulação erra na prática\n\nPlanejadores de trajetória gerados por IA costumam cruzar perto de singularidades sem usar amortecimento (DLS) ou checar limites de $\\dot{q}$. No manipulador real, os motores disparam e acionam falha de sobrecorrente.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Configuracao q perto de Singularidade\"] --> B[\"det(J) tende a zero\"]\n  B --> C[\"Inversa J(-1) explode\"]\n  C --> D[\"Velocidade articular q_dot satura\"]\n  D --> E[\"Perda de Rastreamento Cartesiano\"]",
+      "caption": "Por que cruzar singularidades sem proteção derruba manipuladores reais."
+    },
+    "keyAnchors": [
+      "Velocidades seguem x_dot = J(q)*q_dot, enquanto torques estáticos seguem tau = J(q)^T * F.",
+      "Na singularidade (det J = 0), o manipulador perde mobilidade em pelo menos uma direção.",
+      "Perto de singularidades, velocidades articulares explodem; usa-se pseudoinversa amortecida (DLS)."
+    ]
+  },
+  "controle-otimo-restricoes": {
+    "topicId": "controle-otimo-restricoes",
+    "subjectId": "controle_robotica",
+    "title": "Controle Ótimo (LQR) e Controle Preditivo com Restrições (MPC)",
+    "practicalIntuition": "### 1. A ideia física central\n\nEm sistemas com vários motores e estados acoplados, ajustar vários PIDs separados vira tentativa e erro. O controle ótimo escolhe automaticamente os ganhos minimizando uma função de custo que equilibra precisão contra gasto de energia.\n\n> **Analogia:** O LQR é um motorista que sabe a melhor reação para qualquer desvio; o MPC é um motorista que olha 20 metros à frente sabendo exatamente onde está o limite da pista.\n\n### 2. Dicionário do tópico\n\n- **Matriz $Q$:** Penalidade sobre o erro dos estados. Aumentar $Q$ deixa o sistema mais rápido e rígido.\n- **Matriz $R$:** Penalidade sobre o esforço dos atuadores. Aumentar $R$ poupa bateria e evita saturação.\n- **Horizonte de predição ($N_p$) no MPC:** Quantos passos futuros o otimizador simula a cada ciclo antes de aplicar só o primeiro comando.\n\n### 3. Como funciona por dentro\n\nO LQR resolve a equação de Riccati para gerar uma lei linear fixa $u = -Kx$. Ele é ótimo para o caso irrestrito, mas não sabe que o motor satura em $24\\text{ V}$.\n\nO MPC resolve um problema de otimização a cada passo de amostragem respeitando explicitamente restrições rígidas ($u_{\\min} \\le u \\le u_{\\max}$ e limites de estado). Assim ele freia antes de bater no limite físico.\n\n### 4. Onde a IA/simulação erra na prática\n\nColocar $R$ minúsculo num LQR gera ganhos enormes que parecem perfeitos na simulação sem limites, mas queimam o driver no primeiro degrau. No MPC, escolher um horizonte curto demais torna a ação míope frente a atrasos ou freagens.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Pesos Q (erro) e R (energia)\"] --> B[\"LQR: Ganho fixo u = -Kx\"]\n  A --> C[\"MPC: Otimiza com Restricoes\"]\n  C --> D[\"Aplica apenas u_0\"]\n  D --> E[\"Repete no proximo passo\"]",
+      "caption": "Comparação entre lei fixa LQR e otimização em horizonte deslizante no MPC."
+    },
+    "keyAnchors": [
+      "No LQR, apenas a razão relativa entre Q e R importa para definir o ganho K.",
+      "LQR não trata restrições de atuador explicitamente; o MPC inclui limites físicos na otimização.",
+      "MPC exige tempo de resolução menor que o período de amostragem Ts para rodar em tempo real."
+    ]
+  },
+  "dcl-dinamica-corpos-rigidos": {
+    "topicId": "dcl-dinamica-corpos-rigidos",
+    "subjectId": "mecanica_projeto",
+    "title": "DCL 3D, Referenciais Móveis e Dinâmica de Corpos Rígidos",
+    "practicalIntuition": "### 1. A ideia física central\n\nUm corpo rígido no espaço 3D não apenas translada; ele gira em torno de eixos que podem estar acoplados. Além disso, medir velocidades a partir de uma peça girando faz surgir acelerações aparentes que geram forças reais nos mancais.\n\n> **Analogia:** Tentar caminhar em linha reta sobre um carrossel girando: você sente um empurrão lateral forte (Coriolis) que tenta derrubá-lo.\n\n### 2. Dicionário do tópico\n\n- **Aceleração de Coriolis ($2\\vec{\\omega} \\times \\vec{v}_{\\text{rel}}$):** Termo que aparece sempre que há velocidade relativa dentro de um referencial em rotação.\n- **Tensor de inércia ($[I]$):** Matriz $3\\times 3$ que relaciona velocidade angular $\\vec{\\omega}$ e momento angular $\\vec{H}$. Se há produtos de inércia não nulos, girar num eixo gera torque nos outros.\n- **Momento giroscópico:** Torque necessário para inclinar o eixo de um rotor girando rápido.\n\n### 3. Como funciona por dentro\n\nSeparamos um corpo no Diagrama de Corpo Livre (DCL) e aplicamos as equações de Newton-Euler: $\\sum \\vec{F} = m\\vec{a}_G$ e $\\sum \\vec{M}_G = [I]\\dot{\\vec{\\omega}} + \\vec{\\omega} \\times ([I]\\vec{\\omega})$. O termo cruzado $\\vec{\\omega} \\times ([I]\\vec{\\omega})$ explica por que rotores desbalanceados vibram os rolamentos mesmo em velocidade constante.\n\n### 4. Onde a IA/simulação erra na prática\n\nArquivos URDF ou modelos multicorpo gerados automaticamente costumam vir com tensores de inércia definidos no referencial errado ou sem produtos de inércia, além de sinais trocados em termos de Coriolis.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"DCL 3D Completo\"] --> B[\"Newton: Somatorio F = m*aG\"]\n  A --> C[\"Euler: Somatorio M = I*alpha + w x Iw\"]\n  C --> D[\"Acoplamento Giroscopico\"]\n  D --> E[\"Reacoes Reais nos Mancais\"]",
+      "caption": "Equações de Newton-Euler revelando reações dinâmicas em mancais e elos."
+    },
+    "keyAnchors": [
+      "Aceleração de Coriolis surge sempre que um ponto se move em relação a um referencial girante.",
+      "Produtos de inércia não nulos geram momentos reativos nos mancais mesmo em rotação constante.",
+      "Todo sanity check de URDF/MuJoCo começa checando massa, centro de massa e positividade da matriz de inércia."
+    ]
+  },
+  "estados-tensao-criterios-falha": {
+    "topicId": "estados-tensao-criterios-falha",
+    "subjectId": "mecanica_projeto",
+    "title": "Tensões Multiaxiais, Círculo de Mohr e Critérios de Falha Estática",
+    "practicalIntuition": "### 1. A ideia física central\n\nNa prática, um eixo ou braço robótico raramente sofre apenas tração pura. Ele sofre flexão, torção e carga axial ao mesmo tempo. Para saber se a peça vai escoar ou quebrar, precisamos combinar essas tensões num único valor equivalente.\n\n> **Analogia:** O Círculo de Mohr é um tradutor de ângulos: ele gira o elemento de material até achar onde a tração e o cisalhamento são máximos.\n\n### 2. Dicionário do tópico\n\n- **Tensões principais ($\\sigma_1, \\sigma_2$):** Tensões normais máxima e mínima em planos onde o cisalhamento é zero.\n- **Tensão de von Mises ($\\sigma'_{\\text{vM}}$):** Energia de distorção equivalente para comparar estado multiaxial com o limite de escoamento $S_y$ de materiais dúcteis.\n- **Concentrador de tensão ($K_t$):** Fator geométrico causado por furos, rasgos de chaveta ou cantos vivos.\n\n### 3. Como funciona por dentro\n\nEm materiais dúcteis (aço, alumínio), a falha estática ocorre por escoamento devido ao cisalhamento; por isso usamos von Mises ($\\sigma'_{\\text{vM}} \\le S_y / n$). Em materiais frágeis (ferro fundido, cerâmicas), a resistência à compressão é muito maior que à tração; por isso usamos Mohr-Coulomb.\n\n### 4. Onde a IA/simulação erra na prática\n\nAnálises de Elementos Finitos (FEA) geram picos infinitos de tensão em cantos vivos perfeitos (singularidade numérica de malha). Sem critério físico, o engenheiro ou a IA superdimensiona a peça inteira ou ignora um concentrador real.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Carregamento Combinado\"] --> B[\"Tensores sigma_x, sigma_y, tau_xy\"]\n  B --> C[\"Circulo de Mohr -> sigma_1, sigma_2\"]\n  C --> D{\"Material Ductil ou Fragil?\"}\n  D -->|Ductil| E[\"Criterio de von Mises\"]\n  D -->|Fragil| F[\"Mohr-Coulomb\"]",
+      "caption": "Fluxo de auditoria de tensões multiaxiais até o critério de falha adequado."
+    },
+    "keyAnchors": [
+      "Materiais dúcteis falham por cisalhamento/distorção (critério de von Mises usando Sy).",
+      "Materiais frágeis têm resistência assimétrica entre tração e compressão (Mohr-Coulomb).",
+      "Picos pontuais de FEA em cantos vivos sem raio são singularidades numéricas de malha, não resistência real."
+    ]
+  },
+  "fadiga-vida-finita-goodman": {
+    "topicId": "fadiga-vida-finita-goodman",
+    "subjectId": "mecanica_projeto",
+    "title": "Fadiga Mecânica, Curva S-N e Critérios de Tensão Média",
+    "practicalIntuition": "### 1. A ideia física central\n\nA maioria das peças de máquinas e robôs não quebra na primeira carga, mas sim após milhares ou milhões de ciclos com tensões bem abaixo do escoamento $S_y$. Trincas microscópicas nascem em entalhes e crescem a cada ciclo até a fratura súbita.\n\n> **Analogia:** Dobrar um clipe de papel para frente e para trás: uma dobra não quebra, mas dez dobras partem o metal.\n\n### 2. Dicionário do tópico\n\n- **Tensão alternada ($\\sigma_a$) e média ($\\sigma_m$):** $\\sigma_a$ é metade da variação total no ciclo; $\\sigma_m$ é o valor médio em torno do qual ela oscila.\n- **Limite de fadiga corrigido ($S_e$):** Limite do corpo de prova ($S_e'$) reduzido pelos fatores de Marin (acabamento superficial, tamanho, temperatura, confiabilidade).\n- **Sensibilidade ao entalhe ($K_f$):** Versão atenuada de $K_t$ que mede quanto um furo realmente reduz a vida à fadiga.\n\n### 3. Como funciona por dentro\n\nTração média positiva ($\\sigma_m > 0$) ajuda a abrir a trinca e reduz a amplitude alternada admissível. A linha de Goodman modificada liga $\\sigma_a / S_e + \\sigma_m / S_{ut} = 1/n$ para garantir vida infinita.\n\nQuando o equipamento trabalha em blocos de carga variáveis, somamos as frações de vida consumidas pela regra de Palmgren-Miner: $D = \\sum n_i / N_i \\le 1$.\n\n### 4. Onde a IA/simulação erra na prática\n\nDesigns generativos otimizados apenas para carga estática removem material até deixar cantos ásperos de impressão 3D ou usinagem sem acabamento, quebrando por fadiga em poucas horas de teste.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Carga Ciclica + Entalhe Kf\"] --> B[\"Parcelas sigma_a e sigma_m\"]\n  B --> C[\"Fatores de Marin reduzem Se\"]\n  C --> D[\"Linha de Goodman\"]\n  D --> E[\"Vida Infinita ou Regra de Miner\"]",
+      "caption": "Avaliação de fadiga considerando entalhe, acabamento superficial e tensão média."
+    },
+    "keyAnchors": [
+      "Peças aprovadas em análise estática podem romper por fadiga abaixo de Sy sob carregamento cíclico.",
+      "Fatores de Marin reduzem drasticamente o limite de fadiga ideal por acabamento superficial e tamanho.",
+      "Tensão média trativa reduz a resistência à fadiga, exigindo verificação via Goodman."
+    ]
+  },
+  "vibracoes-ressonancia-isolamento": {
+    "topicId": "vibracoes-ressonancia-isolamento",
+    "subjectId": "mecanica_projeto",
+    "title": "Vibrações Mecânicas, Ressonância e Transmissibilidade",
+    "practicalIntuition": "### 1. A ideia física central\n\nToda estrutura real tem massa e elasticidade; logo, ela possui frequências naturais de oscilação. Se um motor ou atuador empurrar a estrutura na mesma frequência natural ($r = \\omega/\\omega_n \\approx 1$), a amplitude dispara mesmo com forças pequenas.\n\n> **Analogia:** Empurrar uma criança no balanço exatamente no compasso certo faz ela subir muito alto com pouquíssima força.\n\n### 2. Dicionário do tópico\n\n- **Frequência natural ($\\omega_n = \\sqrt{k/m}$):** Ritmo próprio de vibração do sistema sem forças externas.\n- **Fator de amortecimento ($\\zeta$):** Mede quanto da energia vibratória é dissipada por ciclo; pode ser medido em bancada via decremento logarítmico ($\\delta$).\n- **Transmissibilidade ($TR$):** Fração da força ou vibração que atravessa um coxim isolador até a base.\n\n### 3. Como funciona por dentro\n\nAbaixo de $r = \\sqrt{2}$, um coxim elástico na verdade amplifica ou pouco atenua a vibração em relação a uma fixação rígida. O isolamento efetivo ($TR < 1$) só começa quando a frequência de excitação supera $\\sqrt{2}\\,\\omega_n$.\n\nAlém disso, aumentar muito o amortecimento ajuda a segurar o pico na ressonância, mas piora o isolamento em altas frequências.\n\n### 4. Onde a IA/simulação erra na prática\n\nEstruturas superleves geradas por IA têm $\\omega_n$ baixa. Se $\\omega_n$ cair dentro da largura de banda do controlador de posição, o próprio controlador excita a estrutura e entra em vibração destrutiva.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Razao r = omega / omega_n\"] --> B{\"r menor que sqrt(2)?\"}\n  B -->|Sim| C[\"Amplificacao: TR >= 1\"]\n  B -->|Nao| D[\"Isolamento Passivo: TR < 1\"]\n  C --> E[\"Risco de Ressonancia em r = 1\"]",
+      "caption": "Regimes de amplificação e isolamento passivo em função da razão de frequências r."
+    },
+    "keyAnchors": [
+      "Ressonância ocorre em r = omega/omega_n = 1, limitada apenas pelo amortecimento zeta.",
+      "Isolamento passivo de vibrações (TR < 1) só existe na região r > sqrt(2).",
+      "A frequência estrutural mais baixa deve ficar bem acima da largura de banda do controlador."
+    ]
+  },
+  "transmissoes-eixos-casamento-inercia": {
+    "topicId": "transmissoes-eixos-casamento-inercia",
+    "subjectId": "mecanica_projeto",
+    "title": "Transmissões, Eixos sob Flexotorção e Casamento de Inércia",
+    "practicalIntuition": "### 1. A ideia física central\n\nMotores elétricos giram rápido com pouco torque, enquanto juntas de robôs precisam de muito torque em baixa velocidade. O redutor multiplica torque por $N$, mas também reflete a inércia da carga dividida por $N^2$ para o eixo do motor.\n\n> **Analogia:** Subir uma ladeira de bicicleta na marcha errada: pesada demais o ciclista não acelera; leve demais o ciclista gira no vazio sem ganhar velocidade.\n\n### 2. Dicionário do tópico\n\n- **Inércia equivalente ($J_{\\text{eq}} = J_m + J_L/N^2$):** Inércia total sentida pelo motor considerando o quadrado da redução $N$.\n- **Razão ótima ($N^* = \\sqrt{J_L / J_m}$):** Redução exata que maximiza a aceleração da carga para um motor dado.\n- **Backlash:** Folga angular entre dentes de engrenagens que gera zona morta no controle.\n\n### 3. Como funciona por dentro\n\nSe $N$ é muito pequeno, o motor sofre para acelerar a carga pesada $J_L$. Se $N$ é gigante, o motor gasta todo o seu torque apenas para acelerar o próprio rotor $J_m$. O equilíbrio ótimo ocorre quando a inércia refletida da carga iguala a do motor ($J_L/N^2 = J_m$).\n\nNos eixos que sustentam essas engrenagens, forças radiais e axiais criam momentos fletores combinados com torque, exigindo checagem conjunta por fadiga (ASME/Goodman).\n\n### 4. Onde a IA/simulação erra na prática\n\nSimulações puramente cinemáticas ignoram a inércia refletida $J_L/N^2$, a eficiência do redutor em reversão (*backdrivability*) e a folga mecânica (*backlash*) que causa ciclo-limite no PID.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Inercia da Carga JL\"] --> B[\"Refletida pelo Redutor: JL / N^2\"]\n  B --> C[\"J_eq = Jm + JL / N^2\"]\n  C --> D[\"Casamento Otimo: N* = sqrt(JL / Jm)\"]\n  D --> E[\"Aceleracao Maxima da Carga\"]",
+      "caption": "Reflexão quadrática de inércia pelo redutor e critério de casamento de inércia."
+    },
+    "keyAnchors": [
+      "A inércia da carga é refletida ao eixo do motor dividida por N^2.",
+      "A aceleração máxima da carga ocorre quando a inércia refletida iguala a inércia do rotor (N* = sqrt(JL/Jm)).",
+      "Eixos de transmissão sofrem flexão alternada e torção simultânea, exigindo análise de fadiga combinada."
+    ]
+  },
+  "rigidez-flambagem-dfm": {
+    "topicId": "rigidez-flambagem-dfm",
+    "subjectId": "mecanica_projeto",
+    "title": "Rigidez Estrutural, Flambagem e Tolerâncias de Manufatura (DFM)",
+    "practicalIntuition": "### 1. A ideia física central\n\nUma peça pode ser forte o bastante para não quebrar e mesmo assim ser inútil por entortar demais (falta de rigidez) ou dobrar subitamente sob compressão (flambagem). Além disso, na oficina real nenhuma peça sai com a medida exata do CAD.\n\n> **Analogia:** Uma régua de plástico fina aguenta muita tração sem rasgar, mas se você apertar as pontas ela dobra para o lado de repente (flambagem).\n\n### 2. Dicionário do tópico\n\n- **Rigidez flexional ($EI$):** Produto do módulo de elasticidade ($E$) pelo momento de inércia de área ($I$). Controla quanto uma viga deflete.\n- **Carga crítica de Euler ($P_{\\text{cr}}$):** Força de compressão na qual uma coluna esbelta perde estabilidade lateral.\n- **Tolerance stack-up:** Soma das variações dimensionais de várias peças montadas em série, que pode travar rolamentos ou criar folgas excessivas.\n\n### 3. Como funciona por dentro\n\nA tensão de escoamento depende da resistência do material, mas a deflexão depende de $E$ e da geometria ($I$). Trocar aço comum por aço de ultra-alta resistência não reduz a flecha porque ambos têm $E \\approx 210\\text{ GPa}$!\n\nNa flambagem, colunas longas seguem a fórmula de Euler (proporcional a $EI/L_e^2$), enquanto colunas intermediárias seguem a parábola de Johnson limitada por $S_y$.\n\n### 4. Onde a IA/simulação erra na prática\n\nModelos CAD gerados por IA usam dimensões nominais exatas, paredes finas não usináveis e furos sem folga de montagem. Na montagem física, a soma de tolerâncias trava o eixo e a flecha destrói a repetibilidade do robô.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Projeto CAD Nominal\"] --> B{\"Indice de Esbeltez Le/r\"}\n  B -->|Alto| C[\"Flambagem Elastica de Euler\"]\n  B -->|Intermediario| D[\"Flambagem de Johnson\"]\n  A --> E[\"Acúmulo de Tolerancias\"]\n  E --> F[\"Risco de Interferencia em Mancais\"]",
+      "caption": "Verificações de estabilidade estrutural (Euler/Johnson) e viabilidade de montagem (DFM)."
+    },
+    "keyAnchors": [
+      "Trocar para um aço mais resistente (maior Sy) não aumenta a rigidez; a flecha depende de E e de I.",
+      "Dobrar a espessura ou altura de uma seção retangular aumenta I ao cubo, multiplicando a rigidez.",
+      "Acúmulo de tolerâncias no pior caso pode consumir toda a folga de projeto e travar conjuntos montados."
+    ]
+  },
+  "condicionamento-sinais-ampops": {
+    "topicId": "condicionamento-sinais-ampops",
+    "subjectId": "eletronica_embarcados",
+    "title": "Condicionamento de Sinais, Amp-Ops e Filtros Anti-Aliasing",
+    "practicalIntuition": "### 1. A ideia física central\n\nSensores reais entregam sinais minúsculos (milivolts), cheios de ruído eletromagnético e com impedância alta. Antes que o microcontrolador leia o dado no ADC, o circuito analógico precisa amplificar o sinal útil, rejeitar ruído comum e cortar frequências altas.\n\n> **Analogia:** Tentar ouvir um sussurro numa sala barulhenta usando um microfone sem pré-amplificador: se você gravar só ruído ou estourar o volume, nenhum software salva o áudio.\n\n### 2. Dicionário do tópico\n\n- **CMRR (Rejeição em Modo Comum):** Capacidade de um amplificador diferencial ignorar ruído que entra igual nos dois fios do sensor.\n- **Slew rate e GBW:** Velocidade máxima com que a saída do amp-op consegue subir ($\\text{V}/\\mu\\text{s}$) e o limite entre ganho e largura de banda.\n- **Schmitt trigger:** Comparador com histerese (dois limiares de chaveamento) para evitar múltiplos disparos por ruído.\n\n### 3. Como funciona por dentro\n\nUm filtro passa-baixas RC ou Sallen-Key colocado antes do ADC atenua frequências acima da metade da taxa de amostragem ($f_s/2$), evitando que ruído de alta frequência se disfarce de sinal lento (*aliasing*).\n\nAlém disso, todo amp-op real é limitado pelos trilhos de alimentação ($V_{CC}$, *rail-to-rail*) e pelo produto ganho-largura de banda ($\\text{GBW} = G \\cdot f_c$): pedir ganho $100$ reduz a banda útil em $100\\times$.\n\n### 4. Onde a IA/simulação erra na prática\n\nSoftware de IA trata leituras de sensores como dados perfeitos. Se o front-end analógico saturou no trilho ou não teve filtro anti-aliasing, nenhum filtro de Kalman ou rede neural consegue reconstruir o sinal original.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Sensor (mV + Ruido)\"] --> B[\"Amp. Instrumentacao (CMRR)\"]\n  B --> C[\"Filtro Anti-Aliasing Analogico\"]\n  C --> D[\"Faixa Segura do ADC\"]",
+      "caption": "Cadeia de condicionamento analógico protegendo a qualidade da leitura digital."
+    },
+    "keyAnchors": [
+      "Nenhum algoritmo digital recupera informação perdida por saturação analógica ou aliasing.",
+      "Ganho alto em malha fechada reduz proporcionalmente a largura de banda pelo limite GBW.",
+      "Histerese (Schmitt trigger) evita chaveamentos falsos causados por ruído perto do limiar."
+    ]
+  },
+  "conversao-adc-amostragem-ruido": {
+    "topicId": "conversao-adc-amostragem-ruido",
+    "subjectId": "eletronica_embarcados",
+    "title": "Conversão ADC/DAC, Quantização, Nyquist e Integridade de Sinal",
+    "practicalIntuition": "### 1. A ideia física central\n\nConverter uma tensão contínua em um número binário de $N$ bits exige duas operações físicas: congelar a tensão num pequeno capacitor (*sample-and-hold*) e arredondá-la para o degrau mais próximo.\n\n> **Analogia:** Medir a altura de uma onda usando uma régua com marcações de 1 em 1 cm e tirando fotos em intervalos fixos.\n\n### 2. Dicionário do tópico\n\n- **LSB e erro de quantização:** O menor degrau do ADC vale $V_{\\text{ref}} / 2^N$, gerando erro máximo de $\\pm 0{,}5\\text{ LSB}$.\n- **SNR e ENOB:** Relação sinal-ruído ideal ($6{,}02N + 1{,}76\\text{ dB}$). Na prática, ruído térmico reduz o número efetivo de bits (ENOB).\n- **Aliasing ($f_{\\text{alias}} = |f - k f_s|$):** Fenômeno em que sinais acima de $f_s/2$ reaparecem dobrados como frequências falsas baixas.\n\n### 3. Como funciona por dentro\n\nDurante a janela de aquisição, o sensor precisa carregar o capacitor interno de amostragem do ADC através da sua impedância de saída. Se a impedância da fonte for alta demais e o tempo de amostragem curto, o capacitor não atinge a tensão real e toda leitura sai errada.\n\n### 4. Onde a IA/simulação erra na prática\n\nProjetos gerados sem checar a impedância do divisor resistivo ou a frequência de Nyquist sofrem com *aliasing* de ruído de chaveamento PWM e leituras fantasmas por *ground loops*.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Sinal com f > fs/2\"] --> B[\"Sem Filtro Anti-Aliasing\"]\n  B --> C[\"Amostragem no ADC\"]\n  C --> D[\"Dobramento Espectral f_alias\"]\n  D --> E[\"Sinal Falso de Baixa Frequencia\"]",
+      "caption": "Como uma frequência alta não filtrada vira um sinal falso após a amostragem."
+    },
+    "keyAnchors": [
+      "Cada bit extra no ADC melhora a relação sinal-ruído teórica em cerca de 6 dB.",
+      "Aliasing ocorre sempre que há energia acima de fs/2 no momento da amostragem.",
+      "Impedância de fonte alta exige maior tempo de aquisição no capacitor sample-and-hold ou uso de buffer."
+    ]
+  },
+  "acionamento-potencia-pwm-motores": {
+    "topicId": "acionamento-potencia-pwm-motores",
+    "subjectId": "eletronica_embarcados",
+    "title": "Eletrônica de Potência, Ponte H, PWM e Motores CC/BLDC",
+    "practicalIntuition": "### 1. A ideia física central\n\nPara controlar a velocidade e o sentido de um motor de alta potência sem derreter transistores em modo linear, chaveamos a tensão da bateria totalmente ligada ou totalmente desligada em alta frequência (PWM) através de uma Ponte H.\n\n> **Analogia:** Controlar a temperatura da água ligando e desligando uma torneira muito rápido em vez de deixá-la meio aberta segurando pressão.\n\n### 2. Dicionário do tópico\n\n- **Dead-time ($t_{\\text{dead}}$):** Pequena pausa entre desligar o transistor superior e ligar o inferior do mesmo braço, evitando curto direto da bateria (*shoot-through*).\n- **Corrente de roda-livre (flyback):** Caminho seguro para a corrente do indutor do motor continuar fluindo quando a chave abre, evitando picos destrutivos de $L\\,di/dt$.\n- **Perdas de condução vs. chaveamento:** Aquecimento por $I_{\\text{rms}}^2 R_{DS(\\text{on})}$ versus energia perdida em cada transição de liga/desliga.\n\n### 3. Como funciona por dentro\n\nNum motor CC/BLDC, a corrente gera torque ($T = K_t I$) e a rotação gera tensão contraeletromotriz ($E_b = K_e \\omega$). No travamento (velocidade zero), não há força contraeletromotriz e a corrente atinge seu pico máximo limitado apenas pela resistência do enrolamento.\n\n### 4. Onde a IA/simulação erra na prática\n\nFirmware gerado por IA frequentemente inverte os comandos da Ponte H sem inserir *dead-time* por hardware/timer ou escolhe frequência PWM alta demais sem avaliar perdas térmicas de chaveamento, queimando MOSFETs instantaneamente.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Comando PWM na Ponte H\"] --> B{\"Dead-time adequado?\"}\n  B -->|Nao| C[\"Shoot-through: Curto na Bateria\"]\n  B -->|Sim| D[\"Chaveamento Seguro + Roda-livre\"]\n  D --> E[\"Corrente media controla Torque\"]",
+      "caption": "Proteção contra curto-circuito de braço (shoot-through) e controle de torque via PWM."
+    },
+    "keyAnchors": [
+      "Dead-time é obrigatório em braços de Ponte H para impedir condução simultânea dos dois MOSFETs.",
+      "Interromper corrente indutiva sem caminho de roda-livre gera picos de tensão L*di/dt destrutivos.",
+      "O torque máximo de partida é limitado pela corrente de stall e pela capacidade térmica do estágio."
+    ]
+  },
+  "arquitetura-mcu-tempo-real": {
+    "topicId": "arquitetura-mcu-tempo-real",
+    "subjectId": "eletronica_embarcados",
+    "title": "Microcontroladores, Interrupções, Timers, DMA e RTOS",
+    "practicalIntuition": "### 1. A ideia física central\n\nEm controle embarcado, chegar à resposta certa tarde demais equivale a errar. Um sistema de tempo real garante determinismo: a malha de controle roda exatamente a cada $T_s$, com variação mínima de atraso (*jitter*).\n\n> **Analogia:** Um maestro regendo uma orquestra com metrônomo. Não basta tocar as notas certas; tocar fora do tempo destrói a música.\n\n### 2. Dicionário do tópico\n\n- **ISR (Rotina de Interrupção):** Código curto e urgente disparado por hardware (timer/pino). Nunca deve conter `delay`, `printf` ou alocações bloqueantes.\n- **DMA (Acesso Direto à Memória):** Periférico que move dados do ADC/UART direto para a RAM sem ocupar a CPU.\n- **Inversão de prioridade e Rate-Monotonic:** Tarefa de baixa prioridade segurando um recurso trava uma tarefa crítica de alta prioridade. No escalonamento RMS, tarefas mais frequentes recebem maior prioridade.\n\n### 3. Como funciona por dentro\n\nPelo critério de Liu & Layland, um conjunto de $n$ tarefas periódicas escalonadas por Rate-Monotonic tem garantia de cumprir todos os prazos se a utilização total $U = \\sum C_i/T_i \\le n(2^{1/n}-1)$ (cerca de $69\\%$ para muitos processos).\n\nPara proteger contra travamentos silenciosos, um *watchdog timer* reinicia o sistema ou coloca atuadores em estado seguro se o código parar de responder.\n\n### 4. Onde a IA/simulação erra na prática\n\nCódigo embarcado escrito por IA costuma colocar laços de espera, chamadas de impressão serial dentro de ISRs e variáveis globais compartilhadas sem proteção atômica, gerando *race conditions* e *jitter* severo.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Timer de Hardware\"] --> B[\"Dispara Leitura ADC + DMA\"]\n  B --> C[\"CPU livre durante transferencia\"]\n  C --> D[\"ISR curta sinaliza Tarefa RTOS\"]\n  D --> E[\"Controle Deterministico sem Jitter\"]",
+      "caption": "Arquitetura determinística usando Timer + DMA + ISR curta em RTOS."
+    },
+    "keyAnchors": [
+      "ISRs devem ser curtíssimas e nunca bloquear ou usar I/O lento como printf.",
+      "DMA libera a CPU de transferências repetitivas de ADC e comunicação, reduzindo jitter.",
+      "No limite de Liu & Layland, manter utilização abaixo de ~69% garante escalonabilidade Rate-Monotonic."
+    ]
+  },
+  "barramentos-comunicacao-fisica": {
+    "topicId": "barramentos-comunicacao-fisica",
+    "subjectId": "eletronica_embarcados",
+    "title": "Barramentos Embarcados (CAN, SPI, I2C, UART) e Camada Física",
+    "practicalIntuition": "### 1. A ideia física central\n\nRobôs e veículos conectam dezenas de sensores e drivers por fios sujeitos a ruído de motores e capacitâncias parasitas. Protocolos digitais falham primeiro na camada elétrica antes de falharem na lógica.\n\n> **Analogia:** Conversar num galpão barulhento. O protocolo é o idioma, mas a camada física é o volume da voz e o eco nas paredes.\n\n### 2. Dicionário do tópico\n\n- **I2C (dreno aberto + pull-up):** Fios puxados ao nível alto por resistores $R_{\\text{pull-up}}$. Se o cabo tem muita capacitância $C_{\\text{bus}}$, o sinal sobe devagar ($\\tau = R_{\\text{pull-up}}C_{\\text{bus}}$) e corrompe bits.\n- **CAN (diferencial + arbitragem por ID):** Usa par trançado com dois resistores de terminação de $120\\,\\Omega$ nas pontas para evitar reflexões. IDs menores vencem a disputa sem perder tempo.\n- **SPI vs. UART:** SPI é síncrono e rápido (curta distância na placa); UART é assíncrono ponto a ponto.\n\n### 3. Como funciona por dentro\n\nNum barramento CAN sem os dois resistores de $120\\,\\Omega$ (equivalente paralelo de $60\\,\\Omega$), pulsos rápidos batem no fim do cabo e voltam refletidos, deformando os bits. Além disso, se a ocupação do barramento (*bus load*) passar de ~70–80%, mensagens de baixa prioridade sofrem atrasos imprevisíveis.\n\n### 4. Onde a IA/simulação erra na prática\n\nBibliotecas prontas assumem comunicação perfeita. Na bancada, usar I2C em cabos longos sem reduzir o *pull-up*, ou esquecer a terminação de $120\\,\\Omega$ no CAN, gera travamentos aleatórios impossíveis de reproduzir em simulação.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Falha Intermitente no Barramento\"] --> B{\"Qual Protocolo?\"}\n  B -->|I2C| C[\"Constante R_pullup * C_bus lenta\"]\n  B -->|CAN| D[\"Falta Terminacao 120 Ohm ou Bus Load alto\"]\n  B -->|UART| E[\"Descasamento de Clock / Baud Rate\"]",
+      "caption": "Diagnóstico físico rápido das causas reais de falha em barramentos embarcados."
+    },
+    "keyAnchors": [
+      "No I2C, capacitância de cabo alta exige reduzir R_pullup para manter o tempo de subida dentro do padrão.",
+      "Barramento CAN exige dois resistores de 120 Ohm apenas nas duas extremidades físicas da linha.",
+      "Arbitragem CAN é não destrutiva: o menor identificador numérico (bit dominante 0) ganha o barramento."
+    ]
+  },
+  "energia-termica-protecao-hardware": {
+    "topicId": "energia-termica-protecao-hardware",
+    "subjectId": "eletronica_embarcados",
+    "title": "Conversores DC-DC, Dissipação Térmica e Estados Seguros (Fail-Safe)",
+    "practicalIntuition": "### 1. A ideia física central\n\nToda ineficiência elétrica vira calor. Um regulador ou transistor que dissipa mais calor do que consegue jogar para o ambiente sobe de temperatura até destruir sua junção de silício.\n\n> **Analogia:** Encher um balde furado. A potência dissipada ($P_d$) é a água entrando; a resistência térmica ($R_{\\theta JA}$) mede quão estreito é o furo de saída para o ar.\n\n### 2. Dicionário do tópico\n\n- **LDO vs. Buck:** Um regulador linear (LDO) reduz tensão jogando a diferença fora como calor: $P_d = (V_{\\text{in}} - V_{\\text{out}})I$. Um conversor chaveado (Buck) transfere energia em pacotes mantendo eficiência de 85–95%.\n- **Modelo térmico estacionário:** $T_j = T_a + P_d \\cdot R_{\\theta JA}$. Cada componente tem limite rígido $T_{j,\\max}$ (geralmente $125\\text{–}150\\,^\\circ\\text{C}$).\n- **Estado seguro (fail-safe):** Comportamento físico garantido por hardware (resistores *pull-down*, freio mecânico) quando o MCU trava ou a energia cai.\n\n### 3. Como funciona por dentro\n\nMesmo com um transistor classificado para $50\\text{ A}$ a $25\\,^\\circ\\text{C}$, o aumento da temperatura ambiente reduz a potência máxima admissível (*derating* térmico). Além disso, na partida de atuadores, a resistência interna da bateria ($R_{\\text{int}}$) derruba a tensão do barramento ($V_{\\text{bat}} = V_{\\text{oc}} - I R_{\\text{int}}$), podendo causar *brownout* no microcontrolador.\n\n### 4. Onde a IA/simulação erra na prática\n\nCódigos de alto nível não enxergam queda de tensão da bateria nem *derating* térmico. Sem *fail-safe* físico (como *pull-downs* nos *gates*), um reboot do MCU pode deixar um motor ligado a 100%.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Potencia Dissipada Pd\"] --> B[\"Resistencia Termica R_thetaJA\"]\n  B --> C[\"Temperatura de Juncao Tj\"]\n  C --> D{\"Tj > Tj_max?\"}\n  D -->|Sim| E[\"Derating ou Queima do Silicio\"]\n  D -->|Nao| F[\"Operacao Termica Segura\"]",
+      "caption": "Relação entre perdas elétricas, resistência térmica e limite de junção."
+    },
+    "keyAnchors": [
+      "Reguladores lineares (LDO) têm eficiência próxima de Vout/Vin; para quedas grandes e correntes altas, use Buck.",
+      "A temperatura de junção vale Tj = Ta + Pd * R_thetaJA e exige derating quando Ta sobe.",
+      "Estados seguros (fail-safe) devem ser garantidos por hardware passivo, não apenas por software."
+    ]
+  },
+  "estabilidade-numerica-solvers": {
+    "topicId": "estabilidade-numerica-solvers",
+    "subjectId": "numerico_sistemas",
+    "title": "Estabilidade Numérica, Condicionamento e Solvers de EDOs Rígidas",
+    "practicalIntuition": "### 1. A ideia física central\n\nUm computador não resolve equações contínuas com precisão infinita; ele avança em passos discretos $\\Delta t$ e usa ponto flutuante finito. Se o passo for grande demais para o modo mais rápido do sistema, o método numérico explode mesmo que o sistema físico real seja totalmente estável.\n\n> **Analogia:** Tentar fotografar as pás de um ventilador com câmera lenta demais: a imagem sai borrada ou mostra o ventilador girando para trás.\n\n### 2. Dicionário do tópico\n\n- **Sistema rígido (*stiff*):** Sistema que mistura um fenômeno muito rápido (ex.: elétrica em $\\mu\\text{s}$) e um lento (ex.: térmica em segundos).\n- **Euler explícito vs. implícito:** Euler explícito só é estável se $|1 + \\lambda \\Delta t| \\le 1$. Euler implícito é incondicionalmente estável para qualquer $\\text{Re}(\\lambda) < 0$.\n- **Número de condição $\\kappa(A)$:** Mede quanto um erro minúsculo nos dados de entrada amplifica no resultado de um sistema linear $Ax = b$.\n\n### 3. Como funciona por dentro\n\nReduzir $\\Delta t$ diminui o erro de truncamento do método, mas se $\\Delta t$ ficar pequeno demais, o acúmulo de milhões de somas em ponto flutuante faz crescer o erro de arredondamento ($\\epsilon_{\\text{mach}}$). Em sistemas lineares mal-condicionados ($\\kappa(A) \\gg 1$), pequenas incertezas de sensor geram soluções completamente absurdas.\n\n### 4. Onde a IA/simulação erra na prática\n\nSimulações geradas com `ode45`/RK4 explícito em sistemas rígidos (como contato rígido de robô ou circuitos chaveados) travam com passo minúsculo ou divergem numericamente por violação de estabilidade.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Sistema Rigido (Stiff)\"] --> B{\"Metodo Explicito ou Implicito?\"}\n  B -->|Explicito com dt grande| C[\"Divergencia Numerica\"]\n  B -->|Implicito| D[\"Estavel para modos rapidos\"]\n  A --> E[\"Passo dt minusculo\"]\n  E --> F[\"Aumento de Erro de Arredondamento\"]",
+      "caption": "Trade-off entre estabilidade em sistemas rígidos e erro numérico."
+    },
+    "keyAnchors": [
+      "Euler explícito diverge em EDOs rígidas se o passo dt ultrapassar 2/|lambda| para autovalores reais negativos.",
+      "Reduzir demais dt reduz erro de truncamento, mas aumenta erro de arredondamento e custo computacional.",
+      "Um número de condição kappa(A) alto significa que ruído pequeno nos dados explode na solução."
+    ]
+  },
+  "incerteza-metrologia-estatistica": {
+    "topicId": "incerteza-metrologia-estatistica",
+    "subjectId": "numerico_sistemas",
+    "title": "Propagação de Incerteza, Metrologia Industrial e Validação Estatística",
+    "practicalIntuition": "### 1. A ideia física central\n\nNenhuma medição física é exata. Quando calculamos uma grandeza indireta (como potência $P = V \\cdot I$ ou fator de segurança), as incertezas de cada sensor se combinam e se propagam para o resultado final.\n\n> **Analogia:** Calcular a área de uma mesa usando uma trena elástica e imprecisa: o erro do comprimento e o erro da largura se somam em quadratura na área.\n\n### 2. Dicionário do tópico\n\n- **Exatidão vs. precisão:** Exatidão é acertar perto do valor verdadeiro; precisão (repetibilidade) é os tiros caírem todos juntos, mesmo que fora do alvo.\n- **Incerteza combinada ($u_c$):** Raiz da soma dos quadrados das incertezas ponderadas pelas derivadas parciais ($\\partial f / \\partial x_i$).\n- **Erro padrão da média ($\\sigma / \\sqrt{n}$):** Incerteza da média cai com a raiz do número de amostras $n$ (para cortar o erro pela metade, você precisa de $4\\times$ mais amostras).\n\n### 3. Como funciona por dentro\n\nNa propagação linear de incerteza, variáveis elevadas a potências grandes (como $v^2$ na energia cinética ou $d^4$ na rigidez) dominam o orçamento de erro, porque seu coeficiente de sensibilidade é muito maior.\n\nPara validar uma melhoria em bancada, testes estatísticos comparam a diferença observada contra a variabilidade natural da amostra.\n\n### 4. Onde a IA/simulação erra na prática\n\nModelos estatísticos e de ML treinados sem propagar incerteza de calibração ou com vazamento de dados (*data leakage*) entre treino e teste reportam precisão falsa que desaparece na planta real.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Incerteza dos Sensores u_i\"] --> B[\"Sensibilidade df/dx_i\"]\n  B --> C[\"Soma em Quadratura -> u_c\"]\n  C --> D[\"Orcamento de Erro do Projeto\"]",
+      "caption": "Propagação de incertezas de medição até a decisão de engenharia."
+    },
+    "keyAnchors": [
+      "O erro padrão da média diminui proporcionalmente a 1/sqrt(n), exigindo 4x amostras para reduzir à metade.",
+      "Incertezas independentes combinam-se em quadratura (raiz da soma dos quadrados), não por soma simples.",
+      "Grandezas com maior expoente na fórmula dominam a incerteza final do resultado."
+    ]
+  },
+  "identificacao-sinais-fft": {
+    "topicId": "identificacao-sinais-fft",
+    "subjectId": "numerico_sistemas",
+    "title": "Identificação Experimental, Análise Espectral (FFT) e Overfitting",
+    "practicalIntuition": "### 1. A ideia física central\n\nPara descobrir as frequências de vibração ou ajustar um modelo a partir de dados reais de bancada, transformamos o sinal do tempo para a frequência (FFT) e ajustamos parâmetros por mínimos quadrados.\n\n> **Analogia:** Ouvir uma música e identificar cada instrumento separadamente pelas notas (frequências) que ele toca.\n\n### 2. Dicionário do tópico\n\n- **Resolução em frequência ($\\Delta f = f_s / N = 1/T_{\\text{janela}}$):** Depende apenas do tempo total de coleta, não de aumentar a taxa de amostragem.\n- **Vazamento espectral (*spectral leakage*):** Espalhamento de energia quando o sinal não fecha um número inteiro de ciclos na janela; reduzido com janelamento (Hann/Hamming).\n- **Overfitting:** Modelo complexo demais que decora o ruído dos dados de treino e erra feio em dados novos.\n\n### 3. Como funciona por dentro\n\nSe você precisa distinguir dois picos próximos (por exemplo, $50\\text{ Hz}$ e $50{,}5\\text{ Hz}$), precisa gravar pelo menos $2\\text{ segundos}$ ($\\Delta f = 0{,}5\\text{ Hz}$). Preencher com zeros (*zero-padding*) deixa o gráfico mais liso, mas não cria resolução física real.\n\nDa mesma forma, ajustar um polinômio de grau 15 a 16 pontos zera o erro de treino, mas explode entre os pontos.\n\n### 4. Onde a IA/simulação erra na prática\n\nDiferenciar numericamente posições ruidosas amplifica ruído de alta frequência proporcionalmente a $\\omega$, e modelos caixa-preta de IA ajustados sem validação cruzada falham fora do envelope de treino.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Sinal no Tempo (N amostras a fs)\"] --> B[\"Janela Hann reduz Leakage\"]\n  B --> C[\"FFT: Resolucao df = fs/N\"]\n  C --> D[\"Identificacao Fisica com Regularizacao\"]",
+      "caption": "Fluxo correto de análise espectral evitando vazamento e overfitting."
+    },
+    "keyAnchors": [
+      "A resolução em frequência da FFT vale df = 1/T_total; só melhora gravando por mais tempo.",
+      "Janelamento (Hann/Hamming) atenua vazamento espectral quando o sinal não é periódico na janela.",
+      "Diferenciação numérica amplifica ruído de alta frequência; filtre ou use observador antes."
+    ]
+  },
+  "modelagem-termica-multifisica": {
+    "topicId": "modelagem-termica-multifisica",
+    "subjectId": "numerico_sistemas",
+    "title": "Balanços Termodinâmicos, Transferência de Calor e Circuitos Térmicos",
+    "practicalIntuition": "### 1. A ideia física central\n\nMotores, drivers e baterias não quebram apenas por sobrecorrente instantânea; eles acumulam calor ao longo do tempo até o verniz do cobre ou o silício falhar. Podemos modelar esse aquecimento exatamente como um circuito elétrico RC.\n\n> **Analogia:** Fluxo de calor ($\\dot{Q}$) é como corrente elétrica; temperatura ($T$) é como tensão; resistência térmica ($R_\\theta$) é um resistor; massa térmica ($C_{\\text{th}}$) é um capacitor.\n\n### 2. Dicionário do tópico\n\n- **Resistência térmica ($R_\\theta$):** Dificuldade para o calor sair (em $\\text{K/W}$ ou $^\\circ\\text{C/W}$).\n- **Capacitância térmica ($C_{\\text{th}} = m c_p$):** Energia necessária para subir $1\\,^\\circ\\text{C}$ do componente.\n- **Constante de tempo térmica ($\\tau_{\\text{th}} = R_\\theta C_{\\text{th}}$):** Tempo característico de aquecimento; leva cerca de $3\\tau_{\\text{th}}$ a $5\\tau_{\\text{th}}$ para atingir o regime permanente.\n\n### 3. Como funciona por dentro\n\nA equação do circuito térmico de primeira ordem é $C_{\\text{th}}\\dot{T} = P_{\\text{perdas}} - (T - T_{\\text{amb}})/R_\\theta$. Por causa da capacitância térmica, um motor pode suportar picos curtos de corrente $3\\times$ acima da nominal por alguns segundos sem atingir a temperatura limite.\n\nNa interface entre o chip e o dissipador, microbolhas de ar criam enorme resistência de contato, corrigida com pasta térmica.\n\n### 4. Onde a IA/simulação erra na prática\n\nModelos puramente eletromecânicos assumem resistência de bobina constante e ignoram o aquecimento transiente, superaquecendo atuadores em ciclos de trabalho contínuos.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Perdas Eletricas P = I^2*R\"] --> B[\"Capacitancia Termica C_th\"]\n  B --> C[\"Resistencia Termica R_theta\"]\n  C --> D[\"Ambiente T_amb\"]\n  B --> E[\"Constante de Tempo tau = R*C\"]",
+      "caption": "Analogia elétrica RC aplicada ao aquecimento transiente de atuadores e potência."
+    },
+    "keyAnchors": [
+      "No circuito térmico equivalente, fluxo de calor equivale à corrente e temperatura equivale à tensão.",
+      "A constante de tempo térmica tau = R_theta * C_th permite picos curtos acima da corrente contínua.",
+      "Pasta térmica reduz a resistência de contato entre o encapsulamento e o dissipador metálico."
+    ]
+  },
+  "automacao-fluidos-eventos-discretos": {
+    "topicId": "automacao-fluidos-eventos-discretos",
+    "subjectId": "numerico_sistemas",
+    "title": "Atuação Hidráulica/Pneumática (HiPA) e Sistemas a Eventos Discretos",
+    "practicalIntuition": "### 1. A ideia física central\n\nNa automação industrial e pesada, atuadores hidráulicos e pneumáticos entregam forças enormes sem engrenagens, mas obedecem a dinâmicas de fluidos não lineares e precisam de lógica de estados segura para não colidir.\n\n> **Analogia:** A pneumática usa uma mola invisível (ar compressível); a hidráulica usa um bastão quase rígido (óleo), mas fechá-lo rápido demais cria um tranco violento (golpe de aríete).\n\n### 2. Dicionário do tópico\n\n- **Perda de carga ($\\Delta P \\propto Q_v^2$):** Queda de pressão em válvulas e restrições cresce com o quadrado da vazão.\n- **Compressibilidade:** Ar comprimido armazena energia elástica e sofre atraso/mola; óleo hidráulico tem alto módulo volumétrico (*bulk modulus*).\n- **GRAFCET / FSM:** Máquina de estados finitos que garante transições seguras com intertravamentos físicos.\n\n### 3. Como funciona por dentro\n\nPara controlar a velocidade de um cilindro pneumático sob carga variável, regula-se a saída do ar (*meter-out*) para criar contrapressão estável, evitando que a haste dê saltos.\n\nNa lógica discreta (CLP/GRAFCET), cada avanço de atuador exige confirmação física por sensor de fim de curso antes de liberar a próxima etapa, com intertravamento contra comandos conflitantes.\n\n### 4. Onde a IA/simulação erra na prática\n\nLógicas sequenciais geradas por IA frequentemente usam temporizadores fixos em vez de sensores de confirmação e ignoram picos de pressão no fechamento brusco de válvulas.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Estado S1: Avanca Cilindro\"] --> B[\"Sensor Fim de Curso S1\"]\n  B --> C{\"Intertravamento OK?\"}\n  C -->|Sim| D[\"Estado S2: Atua Garra\"]\n  C -->|Nao| E[\"Bloqueio Seguro\"]",
+      "caption": "Transição segura baseada em confirmação de sensor físico e intertravamento."
+    },
+    "keyAnchors": [
+      "A queda de pressão em orifícios e válvulas cresce com o quadrado da vazão volumétrica.",
+      "Controle de velocidade pneumática usa estrangulamento na exaustão (meter-out) para evitar saltos.",
+      "Automação segura exige confirmação por sensor físico e intertravamentos, nunca apenas timers cegos."
+    ]
+  },
+  "arquitetura-sistemas-fmea-verificacao": {
+    "topicId": "arquitetura-sistemas-fmea-verificacao",
+    "subjectId": "numerico_sistemas",
+    "title": "Engenharia de Sistemas, V-Model, Requisitos e Análise FMEA",
+    "practicalIntuition": "### 1. A ideia física central\n\nUm robô ou produto mecatrônico raramente falha porque uma peça isolada foi mal calculada; ele falha nas interfaces entre mecânica, eletrônica, térmica e software. Engenharia de sistemas organiza requisitos, verificação e análise de risco antes da montagem.\n\n> **Analogia:** Não basta ter motor de Ferrari e pneus de bicicleta; cada subsistema precisa respeitar o orçamento de massa, potência e interface do conjunto.\n\n### 2. Dicionário do tópico\n\n- **Verificação vs. Validação:** Verificação pergunta \"construímos o sistema conforme a especificação?\"; Validação pergunta \"construímos o sistema que resolve o problema real do usuário?\".\n- **V-Model:** Modelo que liga cada nível de projeto (requisitos, arquitetura, módulo) a um nível equivalente de teste (aceite, integração, unitário).\n- **FMEA e RPN:** Análise de Modos de Falha e Efeitos; o índice de prioridade de risco vale $\\text{RPN} = \\text{Severidade} \\times \\text{Ocorrência} \\times \\text{Detecção}$.\n\n### 3. Como funciona por dentro\n\nCorrigir um erro de requisito na fase de conceito custa $1\\times$; corrigir o mesmo erro depois da placa fabricada e do código integrado custa $100\\times$. No FMEA, falhas com alta Severidade exigem mitigação de projeto mesmo que a Ocorrência pareça baixa.\n\n### 4. Onde a IA/simulação erra na prática\n\nA IA acelera módulos isolados, mas não fecha orçamentos globais de corrente de pico, dissipação térmica no gabinete fechado nem define testes de integração hardware-in-the-loop (HIL).",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Requisitos de Sistema\"] --> B[\"Arquitetura e Orcamentos\"]\n  B --> C[\"Modulos Mec/Elet/SW\"]\n  C --> D[\"Testes de Integracao HIL\"]\n  D --> E[\"Validacao no Hardware Real\"]",
+      "caption": "Ciclo V-Model ligando requisitos e orçamentos de interface aos testes de integração."
+    },
+    "keyAnchors": [
+      "Verificação checa conformidade com a especificação; validação checa se atende ao uso real.",
+      "RPN no FMEA combina Severidade x Ocorrência x Detecção; alta severidade exige atenção prioritária.",
+      "A maioria das falhas de integração mecatrônica nasce nas interfaces de energia, massa, calor e tempo real."
+    ]
+  }
+}

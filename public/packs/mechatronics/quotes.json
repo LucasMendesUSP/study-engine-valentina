@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mec-q01",
+    "order": 1,
+    "placement": "end_session",
+    "text": "A simulação aceita qualquer premissa; o hardware cobra a conta na primeira partida."
+  },
+  {
+    "id": "mec-q02",
+    "order": 2,
+    "placement": "end_session",
+    "text": "Antes de ajustar um ganho no código, confira se o sensor não saturou ou sofreu aliasing."
+  },
+  {
+    "id": "mec-q03",
+    "order": 3,
+    "placement": "any",
+    "text": "Ordem de grandeza, unidades e conservação de energia são o melhor detector de alucinações."
+  },
+  {
+    "id": "mec-q04",
+    "order": 4,
+    "placement": "end_session",
+    "text": "Atraso de rede e saturação de atuador derrubam qualquer controlador ótimo mal verificado."
+  },
+  {
+    "id": "mec-q05",
+    "order": 5,
+    "placement": "any",
+    "text": "Fadiga, ressonância e aquecimento não aparecem em análise estática nominal."
+  },
+  {
+    "id": "mec-q06",
+    "order": 6,
+    "placement": "end_session",
+    "text": "Quem domina os primeiros princípios audita a IA em vez de apenas copiar código."
+  },
+  {
+    "id": "mec-q07",
+    "order": 7,
+    "placement": "any",
+    "text": "Toda simplificação de modelo é um contrato: saiba exatamente onde ela deixa de valer."
+  },
+  {
+    "id": "mec-q08",
+    "order": 8,
+    "placement": "end_session",
+    "text": "Sessão concluída. Rigor físico e critério de bancada verificados."
+  }
+]
