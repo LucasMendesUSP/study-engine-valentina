@@ -68,28 +68,28 @@ export interface ChartDataPoint {
 
 export type VisualMedia =
   | {
-      type: 'none';
-    }
+    type: 'none';
+  }
   | {
-      type: 'image';
-      src: string;      // Caminho relativo dentro de /packs/<packId>/media/
-      alt: string;
-      caption?: string;
-    }
+    type: 'image';
+    src: string;      // Caminho relativo dentro de /packs/<packId>/media/
+    alt: string;
+    caption?: string;
+  }
   | {
-      type: 'mermaid';
-      payload: string;  // Código Mermaid (flowchart, mindmap, etc.)
-      caption?: string;
-    }
+    type: 'mermaid';
+    payload: string;  // Código Mermaid (flowchart, mindmap, etc.)
+    caption?: string;
+  }
   | {
-      type: 'chart';
-      chartKind: 'line' | 'bar' | 'area';
-      xLabel: string;
-      yLabel: string;
-      seriesName: string;
-      data: ChartDataPoint[];
-      caption?: string;
-    };
+    type: 'chart';
+    chartKind: 'line' | 'bar' | 'area';
+    xLabel: string;
+    yLabel: string;
+    seriesName: string;
+    data: ChartDataPoint[];
+    caption?: string;
+  };
 
 /* ============================================================================
  * 3. INTRODUÇÃO DE TÓPICOS NOVOS (topic_primers.json)
@@ -99,7 +99,7 @@ export interface TopicPrimer {
   topicId: string;
   subjectId: string;          // Deve existir em DomainConfig.subjects
   title: string;
-  practicalIntuition: string; // Máx. 2 frases conectando teoria ao contexto prático (ex: biomedicina)
+  practicalIntuition: string; // Máx. 4 páginas conectando teoria ao contexto prático (ex: biomedicina)
   visual: VisualMedia;        // Mapa mental, fluxograma ou gráfico introdutório
   keyAnchors: [string, string, string]; // Exatamente 3 âncoras rápidas de memorização
 }

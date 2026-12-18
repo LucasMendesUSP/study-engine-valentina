@@ -1,0 +1,135 @@
+{
+  "packId": "guepardo_plan",
+  "version": "1.0.0",
+  "title": "EESC-USP Guepardo — Plano Estratégico 2027",
+  "targetSessionSeconds": 900,
+  "timeBudgetSlackFactor": 0.75,
+  "reviewRules": {
+    "microInterval": 4,
+    "macroInterval": 12,
+    "macroBatchSize": 12
+  },
+  "homeAppearance": {
+    "showMotivationalHeader": true,
+    "backgroundImage": null,
+    "backgroundOpacity": 0.14,
+    "backgroundBlendMode": "luminosity",
+    "defaultIncludeCalculations": false,
+    "fallbackEndQuote": "Sessão concluída. Processo blindado, moto confiável na pista.",
+    "backgroundHex": "#F8FAFC",
+    "accentHex": "#1E3A5F",
+    "surfaceBorderHex": "#CBD5E1"
+  },
+  "subjects": {
+    "projetos_cronograma": {
+      "name": "Projetos, Cronograma e Dual-Bike",
+      "primaryHex": "#1E3A5F",
+      "surfaceHex": "#EFF6FF",
+      "borderHex": "#BFDBFE",
+      "textOnSurfaceHex": "#1E3A8A"
+    },
+    "governanca_financas_pessoas": {
+      "name": "Governança, Finanças e Pessoas",
+      "primaryHex": "#B45309",
+      "surfaceHex": "#FFFBEB",
+      "borderHex": "#FDE68A",
+      "textOnSurfaceHex": "#92400E"
+    },
+    "qualidade_lean_oficina": {
+      "name": "Qualidade, Lean e Manufatura",
+      "primaryHex": "#0F766E",
+      "surfaceHex": "#F0FDFA",
+      "borderHex": "#99F6E4",
+      "textOnSurfaceHex": "#115E59"
+    },
+    "sistemas_subsistemas_ar3": {
+      "name": "Sistemas, PLM e Subsistemas AR3",
+      "primaryHex": "#9F1239",
+      "surfaceHex": "#FFF1F2",
+      "borderHex": "#FECDD3",
+      "textOnSurfaceHex": "#881337"
+    }
+  },
+  "curriculum": {
+    "unlockThreshold": 0.75,
+    "focusSingleTopic": false,
+    "topics": [
+      {
+        "topicId": "baseline-auditoria-conflitos",
+        "order": 1,
+        "stage": "Eixo 1 — Projetos, Cronograma e Dual-Bike",
+        "prerequisites": []
+      },
+      {
+        "topicId": "estrategia-dual-bike-gates",
+        "order": 2,
+        "stage": "Eixo 1 — Projetos, Cronograma e Dual-Bike",
+        "prerequisites": ["baseline-auditoria-conflitos"]
+      },
+      {
+        "topicId": "ccpm-buffers-capacidade",
+        "order": 3,
+        "stage": "Eixo 1 — Projetos, Cronograma e Dual-Bike",
+        "prerequisites": ["estrategia-dual-bike-gates"]
+      },
+      {
+        "topicId": "raci-bus-factor-treinamentos",
+        "order": 4,
+        "stage": "Eixo 2 — Governança, Finanças e Pessoas",
+        "prerequisites": ["baseline-auditoria-conflitos"]
+      },
+      {
+        "topicId": "financas-suprimentos-canais",
+        "order": 5,
+        "stage": "Eixo 2 — Governança, Finanças e Pessoas",
+        "prerequisites": ["estrategia-dual-bike-gates"]
+      },
+      {
+        "topicId": "governanca-ssot-lgpd-aduana",
+        "order": 6,
+        "stage": "Eixo 2 — Governança, Finanças e Pessoas",
+        "prerequisites": ["raci-bus-factor-treinamentos"]
+      },
+      {
+        "topicId": "blameless-causa-raiz-fmea",
+        "order": 7,
+        "stage": "Eixo 3 — Qualidade, Lean e Manufatura",
+        "prerequisites": ["baseline-auditoria-conflitos"]
+      },
+      {
+        "topicId": "lean-poka-yoke-pcp-ehs",
+        "order": 8,
+        "stage": "Eixo 3 — Qualidade, Lean e Manufatura",
+        "prerequisites": ["blameless-causa-raiz-fmea"]
+      },
+      {
+        "topicId": "engenharia-sistemas-plm-dfma",
+        "order": 9,
+        "stage": "Eixo 4 — Sistemas, PLM e Subsistemas AR3",
+        "prerequisites": ["estrategia-dual-bike-gates", "blameless-causa-raiz-fmea"]
+      },
+      {
+        "topicId": "subsistemas-mecanicos-ar3",
+        "order": 10,
+        "stage": "Eixo 4 — Sistemas, PLM e Subsistemas AR3",
+        "prerequisites": ["engenharia-sistemas-plm-dfma", "lean-poka-yoke-pcp-ehs"]
+      },
+      {
+        "topicId": "subsistemas-propulsao-aero-eletrica",
+        "order": 11,
+        "stage": "Eixo 4 — Sistemas, PLM e Subsistemas AR3",
+        "prerequisites": ["engenharia-sistemas-plm-dfma"]
+      },
+      {
+        "topicId": "roadmap-ondas-operacao-pista",
+        "order": 12,
+        "stage": "Eixo 4 — Sistemas, PLM e Subsistemas AR3",
+        "prerequisites": [
+          "ccpm-buffers-capacidade",
+          "subsistemas-mecanicos-ar3",
+          "subsistemas-propulsao-aero-eletrica"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "baseline-auditoria-conflitos": {
+    "topicId": "baseline-auditoria-conflitos",
+    "subjectId": "projetos_cronograma",
+    "title": "Auditoria de Baseline, 7 Conflitos e WBS em 6 Trilhas",
+    "practicalIntuition": "### 1. A ideia central\n\nUm cronograma sem auditoria contra a física da oficina, o número real de membros e os prazos de fornecedores é apenas uma lista de desejos. Auditar a **Baseline** (plano congelado) antes de executar revelou 7 conflitos fatais no plano antigo de 2027.\n\n> **Analogia:** Planejar uma viagem de carro considerando apenas a velocidade máxima na estrada, ignorando pedágios, obras e tanque de combustível.\n\n### 2. Os 7 Conflitos e a WBS\n\n- **Inversão de fases e manufatura pré-CAD:** Cortar tubos antes de congelar o projeto gera sucata em cascata.\n- **Omissão de suprimentos e efetivo real:** Contar 19 membros ativos como 50 e ignorar 33 dias de corte a laser (DALMAK) ou 60 a 120 dias da USP trava o caminho crítico.\n- **WBS em 6 Trilhas (A–F):** Quebra o ano em frentes paralelas (Projeto, Suprimentos, Manufatura, PSel/Treino, Corridas e Gestão/Caixa) para que nenhuma entrega fique órfã.\n\n### 3. Regra de Ouro\n\nFerramenta serve à equipe, nunca o contrário. Na Guepardo, a AR3 segue uma **Arquitetura Evoluída Controlada**: mantém peças comerciais comprovadas da AR2 e concentra inovação onde há efetivo real (Chassi, Powertrain e Aero).",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Baseline 2027.1\"] --> B[\"Auditoria 7 Conflitos\"]\n  B --> C[\"Precedencia Rigida G0-G2\"]\n  B --> D[\"WBS em 6 Trilhas A-F\"]\n  C --> E[\"Zero Retrabalho em Oficina\"]\n  D --> E",
+      "caption": "Da auditoria da Baseline até a organização em 6 Trilhas paralelas com precedência rígida."
+    },
+    "keyAnchors": [
+      "Auditar a Baseline contra física, efetivo real (19 ativos), caixa e lead times evita colapso no 1º semestre.",
+      "A WBS em 6 Trilhas (A–F) dá dono e entregável claro até para frentes invisíveis como compras e PSel.",
+      "Nenhuma manufatura estrutural começa antes do congelamento e revisão formal do lote correspondente."
+    ]
+  },
+  "estrategia-dual-bike-gates": {
+    "topicId": "estrategia-dual-bike-gates",
+    "subjectId": "projetos_cronograma",
+    "title": "Estratégia Dual-Bike (AR2 vs. AR3) e Stage-Gates",
+    "practicalIntuition": "### 1. A ideia central\n\nTentar estrear uma moto nova (AR3) no meio do ano com equipe reduzida cria uma armadilha dupla: a AR3 vai para a pista sem testes e quebra, enquanto a AR2 fica parada sem revisão.\n\n> **Analogia:** Continuar atendendo clientes com o carro atual revisado enquanto o novo protótipo passa por testes rigorosos na pista fechada.\n\n### 2. Como funciona a Dual-Bike e os Portões\n\n- **AR2 (Pista e T-Car):** Corre os testes de Maio/Junho e as Etapas 1 a 3 (Jul–Set), entregando retorno a patrocinadores; depois do Cutover, vira moto reserva (T-Car).\n- **AR3 (Engenharia sem Atalhos):** Cumpre CAD, compras, montagem nas férias de Julho e Shakedown em Ago–Set, estreando certificada na Etapa 4 (Outubro).\n- **Stage-Gates Binários (G0–G6, Gate Trainee e G-FIN):** Portões de Passa ou Não Passa. Se faltar um único requisito obrigatório, a fase seguinte não abre.\n\n### 3. Erro clássico evitado\n\nAfrouxar um Gate para 'não atrasar a data' apenas empurra um defeito barato no CAD para uma falha cara ou insegura na pista.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"AR2: Testes Mai-Jun + Etapas 1-3\"] --> B[\"Gate G6: Cutover em Setembro\"]\n  C[\"AR3: G0 Fev -> G1/G2 Mar-Abr -> G4 Jul -> G5 Ago\"] --> B\n  B --> D[\"AR3 Titular Etapas 4-6\"]\n  B --> E[\"AR2 em Prontidao T-Car\"]",
+      "caption": "Desacoplamento Dual-Bike: AR2 sustenta a temporada enquanto AR3 amadurece até o Cutover em G6."
+    },
+    "keyAnchors": [
+      "Dual-Bike separa o compromisso comercial de pista (AR2) do ciclo completo de engenharia sem atalhos (AR3).",
+      "Stage-Gates usam critério binário (Passa/Não Passa): um requisito ausente mantém o portão fechado.",
+      "Após o Cutover em G6, a AR2 permanece montada e revisada como T-Car (backup) para as etapas finais."
+    ]
+  },
+  "ccpm-buffers-capacidade": {
+    "topicId": "ccpm-buffers-capacidade",
+    "subjectId": "projetos_cronograma",
+    "title": "CCPM, 5 Buffers, Semáforo S1 e Fatores FDA/IMO",
+    "practicalIntuition": "### 1. A ideia central\n\nEm cronogramas tradicionais, cada líder pede o dobro do tempo 'por precaução'. Essa gordura oculta some na **Síndrome do Estudante** (começar na véspera) e na **Lei de Parkinson** (o trabalho se expande para ocupar todo o prazo).\n\n> **Analogia:** Para pegar um voo às 18h, você não dobra o tempo de cada etapa em casa; você cria um pulmão explícito de 1h30 no aeroporto e monitora o trânsito.\n\n### 2. CCPM, Buffers e Fatores Reais\n\n- **5 Buffers Visíveis:** FB-SUP (+18–20d compras), FB-OFC (+10d solda EESC), PB-INT (2 sem integração), PB-RACE (3 sem estreia AR3) e RB-OPS (4 dias úteis Seg–Qui pré-corrida).\n- **Semáforo na RG de S1:** Verde (0–33% consumido), Amarelo (34–66%, plano de recuperação) e Vermelho (>66%, contingência imediata).\n- **FDA e IMO:** Ajustam horas reais para provas (0,35x em P1/P2), feriados/TUSCA (0,20x), férias (2,0x) e mentoria de bixos (-25% nos veteranos em Mar–Abr).\n\n### 3. Sacada do calendário\n\nAs compras acontecem em Abr–Jun justamente porque os prazos dos fornecedores absorvem as semanas de P1/P2, deixando a montagem pesada para as férias de Julho.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Tarefas Enxutas 50%\"] --> B[\"5 Buffers Visiveis\"]\n  B --> C[\"Semaforo Mensal S1\"]\n  C --> D[\"Verde 0-33%: Normal\"]\n  C --> E[\"Amarelo 34-66%: Recuperacao\"]\n  C --> F[\"Vermelho >66%: Contingencia\"]",
+      "caption": "Lógica CCPM: tarefas enxutas protegidas por buffers monitorados mensalmente no Semáforo S1."
+    },
+    "keyAnchors": [
+      "CCPM elimina gordura escondida (Síndrome do Estudante / Lei de Parkinson) e a concentra em 5 Buffers visíveis.",
+      "O Semáforo S1 aciona plano de recuperação no Amarelo (34–66%) e contingência imediata no Vermelho (>66%).",
+      "FDA e IMO calibram o cronograma à realidade da USP: compras absorvem P1/P2 (0,35x) e montagem vai para Julho (2,0x)."
+    ]
+  },
+  "raci-bus-factor-treinamentos": {
+    "topicId": "raci-bus-factor-treinamentos",
+    "subjectId": "governanca_financas_pessoas",
+    "title": "Matriz RACI, Bus Factor, PSel Cirúrgico e Funil de 12 Semanas",
+    "practicalIntuition": "### 1. A ideia central\n\nProjetos perfeitos no computador travam quando ninguém sabe quem aprova uma peça ou quando apenas um veterano sabe soldar ou crimpar chicote.\n\n> **Analogia:** Um time de futebol em que dois jogadores acham que são o técnico e só um atleta sabe bater pênalti.\n\n### 2. Clareza de Papéis e Resiliência\n\n- **Matriz RACI:** R (executa), A (aprovador único — regra de ouro: exatamente 1 'A' por linha), C (consultado) e I (informado).\n- **SPOF e Bus Factor >= 3:** Se 1 pessoa faltar trava a área, há um SPOF. A meta é ter no mínimo 3 operadores certificados por processo crítico via Cross-Training.\n- **PSel Cirúrgico e Funil 12 Semanas:** Recrutamento focado nos gargalos (SUS/FRE, FIN, CHI/TEL), com Trava de Dreno de Veteranos, Regra das 4 Semanas, Peça-Escola e Cases Sabotados baseados em erros da AR2.\n\n### 3. Sucessão e Handover\n\nCada gerente escolhe e mentora seu sucessor com 1 semestre de antecedência e realiza um Checklist de Handover de 30 minutos na troca de gestão.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"PSel Cirurgico\"] --> B[\"S1-3: Tronco Comum + EHS\"]\n  B --> C[\"S4-6: Metrologia e CAD\"]\n  C --> D[\"S7-9: Cases Sabotados AR2\"]\n  D --> E[\"S10-12: Peca-Escola + Cross-Training\"]\n  E --> F[\"Gate Trainee: Bus Factor >= 3\"]",
+      "caption": "Funil prático de 12 semanas transformando calouros em membros certificados sem drenar veteranos."
+    },
+    "keyAnchors": [
+      "Na Matriz RACI, cada processo pode ter vários executores (R), mas exige exatamente um único dono aprovador (A).",
+      "Bus Factor >= 3 elimina SPOFs por meio de Cross-Training e certificação prática fora da área principal.",
+      "Cases Sabotados e Peça-Escola treinam calouros em erros reais da AR2 sem colocar matéria-prima cara da AR3 em risco."
+    ]
+  },
+  "financas-suprimentos-canais": {
+    "topicId": "financas-suprimentos-canais",
+    "subjectId": "governanca_financas_pessoas",
+    "title": "CAPEX vs. OPEX, Gate G-FIN e 3 Canais de Suprimentos",
+    "practicalIntuition": "### 1. A ideia central\n\nMisturar dinheiro de corrida (OPEX) com compra de peças da moto nova (CAPEX) faz a equipe gastar o orçamento inteiro nas primeiras viagens e paralisar a fabricação da AR3 no meio do ano.\n\n> **Analogia:** Usar o dinheiro reservado para comprar os equipamentos novos de uma padaria para pagar a conta de luz e a farinha do mês.\n\n### 2. Blindagem Financeira e 3 Canais\n\n- **Gate Financeiro (G-FIN):** 30 dias antes de cada etapa, o saldo conciliado precisa cobrir 100% do OPEX + 20% a 25% de contingência sem violar o centro de custo da AR3.\n- **Regra de Substituição de Etapa Cara:** Se o caixa entrar na Zona Vermelha 30 dias antes de Itu ou Tuiuti, substitui-se a viagem por um dia de teste em Araraquara.\n- **3 Canais de Suprimentos:** Canal Rápido (Fundo Rotativo para consumíveis), Canal Industrial (parceiros/permutas) e Canal Institucional USP (PCA/COCs/ETP apenas para itens que toleram 60–120 dias).\n\n### 3. Decisão Make vs. Buy e CRM\n\nItens padronizados (COTS) são comprados prontos para focar engenharia no que gera ganho real; o CRM centraliza patrocínios e metas de OTD medem pontualidade.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Lista de Materiais BOM\"] --> B{\"Canal de Compra\"}\n  B -->|\"Urgente / Consumivel\"| C[\"Canal Rapido: Fundo Rotativo\"]\n  B -->|\"Parceria / Permuta\"| D[\"Canal Industrial: Ex. Champion\"]\n  B -->|\"Long-Lead 60-120d\"| E[\"Canal Institucional USP: PCA/COCs\"]",
+      "caption": "Segregação de compras em 3 Canais para nunca travar a oficina esperando licitação lenta."
+    },
+    "keyAnchors": [
+      "Blindagem de Centro de Custo impede usar verba CAPEX da AR3 para cobrir viagens de corrida (OPEX) da AR2.",
+      "G-FIN exige 100% do OPEX + 20–25% de reserva 30 dias antes; na Zona Vermelha, troca etapa cara por teste em Araraquara.",
+      "Consumíveis baratos vão pelo Fundo Rotativo (24h), nunca pelo PCA/COCs da USP (60–120 dias)."
+    ]
+  },
+  "governanca-ssot-lgpd-aduana": {
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "subjectId": "governanca_financas_pessoas",
+    "title": "SSOT, RBAC, LGPD e Logística Aduaneira (MotoStudent)",
+    "practicalIntuition": "### 1. A ideia central\n\nQuando existem cinco cópias da mesma planilha e pastas abertas para qualquer pessoa, o financeiro diverge do RH e dados pessoais ficam expostos. Na logística internacional, um papel errado retém a moto na alfândega.\n\n> **Analogia:** Um hospital onde cada médico anota a dose do paciente num bloco pessoal em vez de consultar um único prontuário oficial com acesso controlado.\n\n### 2. Governança Digital e Aduaneira\n\n- **SSOT e Lei de Miller:** 4 planilhas oficiais espelhadas por IMPORTRANGE, árvore de 5 a 9 pastas por nível (máximo 3 níveis) e datas no padrão ISO 8601.\n- **RBAC, LGPD e ISO 15489-1:** Acesso pelo Menor Privilégio conforme o cargo, dados sensíveis (CPF, RG, saúde) isolados em pastas restritas e Tabela de Temporalidade para arquivo morto.\n- **Red Teaming e Aduana Espanha:** Simulações de crise testam processos antes do embarque, que exige ATA Carnet, Commercial Invoice, Packing List, NCM, UN38.3 (baterias de lítio) e madeira carimbada ISPM-15.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"4 Planilhas SSOT\"] --> B[\"IMPORTRANGE Sem Duplicacao\"]\n  C[\"RBAC Menor Privilegio\"] --> D[\"Pastas _RESTRITO LGPD\"]\n  E[\"Red Teaming\"] --> F[\"Kit Aduaneiro: ATA Carnet + UN38.3 + ISPM-15\"]",
+      "caption": "Pilares de governança documental, proteção de dados e preparo aduaneiro sem bloqueios."
+    },
+    "keyAnchors": [
+      "SSOT elimina divergências mantendo uma única fonte oficial por dado crítico espelhada via IMPORTRANGE.",
+      "RBAC (Menor Privilégio) e pastas restritas protegem CPF, RG e fichas médicas em conformidade com a LGPD.",
+      "Embarcar para a Espanha exige preparo 3–6 meses antes: ATA Carnet, NCM, UN38.3 (lítio) e caixa ISPM-15."
+    ]
+  },
+  "blameless-causa-raiz-fmea": {
+    "topicId": "blameless-causa-raiz-fmea",
+    "subjectId": "qualidade_lean_oficina",
+    "title": "Cultura Blameless, 5 Porquês/6M e FMEA (RPN)",
+    "practicalIntuition": "### 1. A ideia central\n\nApontar culpados ('Fulano errou o CAD') faz os membros esconderem falhas pequenas até a moto quebrar na curva. A engenharia de confiabilidade ataca a barreira do processo que falhou, nunca a pessoa.\n\n> **Analogia:** Na aviação, quando ocorre um incidente, muda-se o desenho do painel ou o checklist da cabine para que nenhum piloto possa repetir aquele erro.\n\n### 2. Diagnóstico e Prevenção Quantitativa\n\n- **Cultura Blameless e Post-Mortem:** Relatório pós-falha focado em fatos e barreiras ausentes.\n- **5 Porquês e Ishikawa (6M):** Separam sintoma de causa raiz analisando Método, Máquina, Material, Mão de Obra, Medida e Meio Ambiente.\n- **FMEA e RPN:** Ranqueia riscos antes de fabricar multiplicando Severidade (S), Ocorrência (O) e Detecção (D), exigindo bloqueio preventivo para RPN alto.\n\n### 3. Regra do Prompt Mestre\n\nSão proibidas recomendações genéricas como 'melhorar comunicação'. Toda ação corretiva deve definir O QUÊ fazer, QUAL artefato criar, QUEM é o dono, QUANDO validar (Gate) e COMO medir (KPI).",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Sintoma na Oficina\"] --> B[\"5 Porques + Ishikawa 6M Blameless\"]\n  B --> C[\"Causa Raiz de Processo\"]\n  C --> D[\"FMEA: RPN = S x O x D\"]\n  D --> E[\"Bloqueio Preventivo com Dono, Gate e KPI\"]",
+      "caption": "Fluxo Blameless de investigação de causa raiz até o bloqueio preventivo no FMEA."
+    },
+    "keyAnchors": [
+      "Cultura Blameless substitui caça às bruxas pela pergunta: qual barreira do sistema faltou para esse erro não passar?",
+      "Ishikawa 6M e 5 Porquês impedem tratar apenas o sintoma e garantem atuação na causa raiz corrigível.",
+      "FMEA prioriza riscos pelo RPN (S x O x D); ações corretivas exigem O Quê, Artefato, Dono, Gate e KPI."
+    ]
+  },
+  "lean-poka-yoke-pcp-ehs": {
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "subjectId": "qualidade_lean_oficina",
+    "title": "Lean (5S, Kanban, TOC), Poka-Yoke, PCP e Segurança EHS",
+    "practicalIntuition": "### 1. A ideia central\n\nPedir para estudantes cansados 'prestarem mais atenção' em semana de prova não evita erros. Travas físicas e digitais tornam impossível errar por distração, enquanto o fluxo Lean protege o gargalo da oficina.\n\n> **Analogia:** O pino chanfrado do chip do celular que só encaixa na posição certa (Poka-Yoke) e o app do banco que bloqueia transferência sem valor digitado.\n\n### 2. Travas, Fluxo e Segurança\n\n- **Poka-Yoke Físico e Digital:** Gabaritos assimétricos, conectores codificados, Protected Ranges e PIX bloqueado sem Nota Fiscal.\n- **5S, Kanban e TOC:** Organização com regra da caixinha no S5, cartão vermelho nos 30% de estoque para reposição em 24h e proteção da fila de solda/usinagem (gargalo pela Teoria das Restrições).\n- **PCP, Curva ABC, Qualidade > Prazo e EHS:** Peças Classe A exigem Part Traveller, WPS e RNC; peças fora de tolerância são retidas (48h de replanejamento permitido); NR-06/NR-12 e máscaras PFF2/P3 protegem vidas.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Recebimento: Regra do Paquimetro\"] --> B[\"Kitting + Part Traveller\"]\n  B --> C[\"Manufatura Protegida por TOC e Poka-Yoke\"]\n  C --> D{\"QC / Inspecao\"}\n  D -->|\"OK\"| E[\"Aprovado para Montagem\"]\n  D -->|\"Fora de Tolerancia\"| F[\"RNC + Replanejar 48h\"]",
+      "caption": "Fluxo de controle de chão de fábrica do recebimento com paquímetro até a inspeção de qualidade."
+    },
+    "keyAnchors": [
+      "Poka-Yoke cria travas físicas ou digitais que bloqueiam erros bobos mesmo sob cansaço ou pressão.",
+      "Kanban aciona cartão vermelho aos 30% de estoque; pela TOC, a velocidade da oficina depende do seu maior gargalo.",
+      "Regra Qualidade > Prazo autoriza replanejar em 48h, mas proíbe liberar peça desalinhada para bater data."
+    ]
+  },
+  "engenharia-sistemas-plm-dfma": {
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "title": "Engenharia de Sistemas (Modelo V), Matriz N², PLM e DFMA/GD&T",
+    "practicalIntuition": "### 1. A ideia central\n\nA maioria dos problemas graves na oficina não nasce dentro de uma peça isolada, mas no encontro entre subsistemas diferentes. A Engenharia de Sistemas trata a moto como um organismo único conectado por contratos formais.\n\n> **Analogia:** Antes de subir paredes num prédio, o arquiteto trava onde passam os pilares e define exatamente onde o encanador entrega o tubo para o banheiro.\n\n### 2. Modelo V, Interfaces e PLM\n\n- **Modelo V e Top-Down:** Desce dos requisitos do regulamento (SRR) ao Master Skeleton (Hardpoints e Keep-Out Zones) e peças (CDR); fabrica na base; sobe testando peça, moto integrada (G4–G5) e pista (G6).\n- **Matriz N² e ICD:** Cruzam todos os subsistemas (linha emite requisito, coluna recebe impacto) gerando contratos formais de folga e fixação.\n- **PLM Enxuto e DFMA/GD&T:** Estados WIP/CHK/REL/OBS, Tripé da Rastreabilidade (BOM, Ficha Técnica, Relatório REL), ECR/ECO para mudanças pós-CDR, folga real nos gabaritos e medição As-Built para alimentar o Digital Twin.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Requisitos SRR\"] --> B[\"Master Skeleton + N2/ICD\"]\n  B --> C[\"CAD + DFMA + GD&T CDR\"]\n  C --> D[\"Pasta RELEASED_FOR_MANUFACTURING\"]\n  D --> E[\"Fabricacao + Medicao As-Built\"]\n  E --> F[\"Digital Twin + Validacao em Pista\"]",
+      "caption": "Integração entre Modelo V, contratos de interface, controle PLM e fechamento do Digital Twin."
+    },
+    "keyAnchors": [
+      "Matriz N² e ICD transformam fronteiras entre subsistemas em contratos claros antes de cortar qualquer peça.",
+      "No PLM enxuto, é proibido fabricar arquivo do WhatsApp; alterações em peças REL exigem ECR/ECO formal.",
+      "Comparar As-Designed vs. As-Built fecha o Digital Twin e corrige desvios reais como o cáster da AR2."
+    ]
+  },
+  "subsistemas-mecanicos-ar3": {
+    "topicId": "subsistemas-mecanicos-ar3",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "title": "Chassi, Suspensão e Freios — Lições AR2 e Controles AR3",
+    "practicalIntuition": "### 1. A ideia central\n\nNa AR1 e na AR2, atrasos e desvios geométricos em Chassi, Suspensão e Freios vieram de gabaritos sem folga, ausência de acesso para solda, medição errada de rosca e geometria definida tarde demais.\n\n> **Analogia:** Tentar montar móveis planejados medindo a parede no olho e sem testar se a furadeira cabe dentro do armário.\n\n### 2. Controles Específicos da AR3\n\n- **Chassi:** Triangulação fechada (B.3.2.1), gabarito modular 2D+3D com folga padrão de 0,5 mm e travamento em X, modelo 3D da tocha TIG no CAD, quadrado de calibração 50×50 mm na impressão 1:1, sobremetal de dobra (+60 mm) e WPS alternado com placa 'SOLDANDO — NÃO INTERROMPER'.\n- **Suspensão:** Hardpoints congelados no Gate PDR, volumes do curso validados para B.2.1, ajustes ISO H7/g6 ou H7/k6 e medição experimental de CG e curva força×deslocamento.\n- **Freios:** Tabela laminada de roscas (medir vale, nunca crista), protótipo barato em PLA antes de usinar alumínio 7075, suporte vertical 'NÃO INVERTER', torque stripe e safety wire.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Chassi: Folga 0,5mm + Tocha TIG 360 + 50x50mm\"] --> D[\"Rolling Chassis Rigidez 250/300kg\"]\n  B[\"Suspensao: Hardpoints PDR + B.2.1 + ISO H7\"] --> D\n  C[\"Freios: Prototipo PLA + Pente Rosca + Nao Inverter\"] --> D",
+      "caption": "Controles preventivos nos três subsistemas mecânicos convergindo para o Rolling Chassis."
+    },
+    "keyAnchors": [
+      "Gabarito modular com folga de 0,5 mm, acesso 360° da tocha TIG no CAD e quadrado 50×50 mm eliminam retrabalho no chassi.",
+      "Hardpoints da suspensão travam no PDR respeitando altura >= 100 mm, inclinação >= 50° e folga pneu >= 15 mm.",
+      "Protótipo em PLA antes de usinar alumínio e tabela de roscas (evitando erro crista vs. vale) blindam os Freios."
+    ]
+  },
+  "subsistemas-propulsao-aero-eletrica": {
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "title": "Powertrain, Aerodinâmica e Elétrica — Camadas e Desacoplamento",
+    "practicalIntuition": "### 1. A ideia central\n\nUm erro clássico de equipes universitárias é o **salto de complexidade**: tentar desenvolver telemetria avançada em Rust ou apêndices aerodinâmicos complexos antes de ter um chicote confiável e um motor ligando de primeira.\n\n> **Analogia:** Instalar som automotivo de competição num carro cujo motor de arranque e bateria ainda não dão partida de forma confiável.\n\n### 2. Desacoplamento e Camadas na AR3\n\n- **Powertrain:** Divisão em 3 células com donos claros, bloqueio no PDR sem Packaging 3D e folga térmica >= 15 mm, além de bancada independente (Engine Test Stand) para validar motor + elétrica fora do chassi.\n- **Aerodinâmica:** Fibra de vidro modular e reparável em quedas como padrão, carbono só quando a Matriz de Decisão justificar, fechos rápidos (< 3 min), Ficha de Laminação obrigatória, Tuft Test e Coast-Down Test.\n- **Elétrica:** Regra de Maturidade em 3 Camadas (Camada 1 essencial de pista -> Camada 2 AiM/ECU -> Camada 3 expansão), RapidHarness, Formboard 1:1, crimpagem com catraca (sem solda estanho sob vibração) e corte físico só após chassi e motor montados.",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Powertrain: Bancada Independente\"] --> D[\"Camada 1: Moto Liga, Anda e Freia\"]\n  B[\"Eletrica: RapidHarness + Formboard 1:1\"] --> D\n  C[\"Aero: Fibra Modular + Matriz Decisao\"] --> D\n  D --> E[\"Camada 2: ECU/AiM\"]\n  E --> F[\"Camada 3: Telemetria Avancada\"]",
+      "caption": "Desacoplamento de gargalos e progressão estrita em 3 camadas garantindo a base antes da expansão."
+    },
+    "keyAnchors": [
+      "A bancada independente (Test Stand) desacopla a validação de motor e elétrica da manufatura estrutural do chassi.",
+      "Na Elétrica, a Camada 3 (telemetria avançada) é proibida de atrasar a Camada 1 (chicote confiável de pista).",
+      "Carbono na Aero só entra com justificativa matemática na Matriz de Decisão; laminação exige Layup Sheet e EPIs."
+    ]
+  },
+  "roadmap-ondas-operacao-pista": {
+    "topicId": "roadmap-ondas-operacao-pista",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "title": "Roadmap em 4 Ondas, Scope Lock e Operação de Pista (S1–S4)",
+    "practicalIntuition": "### 1. A ideia central\n\nSem implantação sequencial, um plano diretor vira um arquivo esquecido no Drive. Sem trava de escopo (Scope Lock) e disciplina de pista, ideias de última hora destroem a confiabilidade na véspera da corrida.\n\n> **Analogia:** Uma linha aérea só decola após cumprir etapas em solo na ordem certa e fecha o embarque antes da decolagem sem aceitar bagagens de última hora.\n\n### 2. Ondas, Scope Lock e Ciclo S1–S4\n\n- **4 Ondas Auditáveis:** Onda 1 (1–30d: Saneamento, SSOT, RACI, Kanban), Onda 2 (31–75d: SRR/PDR, N², Cases Sabotados), Onda 3 (76–120d: CDR, compras 60d), Onda 4 (Manufatura controlada com PRR e testes escalonados).\n- **Scope Lock e Backlog AR4:** Ideias brilhantes após o congelamento não entram na AR3; são registradas no Backlog da AR4.\n- **Ciclo de Pista e Box 48h:** S1 (Buffers/G-FIN), S2 (Oficina/Spares), S3 (Hard Freeze na sexta — proibido testar peça nova), S4 (RB-OPS Seg–Qui, Caixa de Spares lacrada na Quarta e Checklist de Box 48h antes).",
+    "visual": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Onda 1: Saneamento 1-30d\"] --> B[\"Onda 2: Interfaces 31-75d\"]\n  B --> C[\"Onda 3: CDR e Compras 76-120d\"]\n  C --> D[\"Onda 4: Manufatura e Pista\"]\n  D --> E[\"Ciclo S1-S4: Hard Freeze S3 + Checklist 48h\"]",
+      "caption": "Implantação sequencial em 4 Ondas culminando na operação repetível de pista."
+    },
+    "keyAnchors": [
+      "As 4 Ondas são auditáveis: a equipe só avança de onda quando as entregas estruturantes da onda anterior estão de pé.",
+      "Scope Lock barra a síndrome do 'já que estamos mexendo'; melhorias tardias vão para o Backlog da AR4.",
+      "Hard Freeze na sexta da S3 e Checklist de Box 48h antes garantem corridas sem virar noite nem improvisar."
+    ]
+  }
+}

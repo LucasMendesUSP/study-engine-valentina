@@ -106,6 +106,28 @@ export function computeUpdatedStreak(
 }
 
 /**
+ * Computes the updated `sessionNumber` after completing a session on `todayLocal`.
+ * Increments by 1 only when at least 1 calendar day has elapsed since
+ * `lastCompletedDate` (or on the very first completed session), so multiple
+ * sessions on the same day (e.g. conceptual + calculations) count as 1 session.
+ */
+export function computeUpdatedSessionNumber(
+  stats: Pick<UserStats, 'sessionNumber' | 'lastCompletedDate'>,
+  todayLocal: string,
+): number {
+  if (stats.lastCompletedDate === null) {
+    return stats.sessionNumber + 1;
+  }
+
+  const deltaDays = diffInCalendarDays(todayLocal, stats.lastCompletedDate);
+  if (deltaDays > 0) {
+    return stats.sessionNumber + 1;
+  }
+
+  return stats.sessionNumber;
+}
+
+/**
  * Returns the streak count to display on Home: resets visually to 0 if more than
  * 1 calendar day has elapsed since `lastCompletedDate`.
  */

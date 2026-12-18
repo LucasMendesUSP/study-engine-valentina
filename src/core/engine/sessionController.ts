@@ -17,7 +17,11 @@ import {
   startSessionState,
   submitAnswerState,
 } from './sessionMachine';
-import { computeUpdatedStreak, formatLocalDate } from './streak';
+import {
+  computeUpdatedSessionNumber,
+  computeUpdatedStreak,
+  formatLocalDate,
+} from './streak';
 
 export interface AtomicSessionCommitInput {
   packId: string;
@@ -119,7 +123,11 @@ export class SessionController {
     ]);
 
     this.seenTopicIds = new Set(seenTopics);
-    this.activeSessionNumber = stats.sessionNumber + 1;
+    const todayLocal = formatLocalDate(this.now());
+    this.activeSessionNumber = Math.max(
+      1,
+      computeUpdatedSessionNumber(stats, todayLocal),
+    );
 
     const { sessionType, questions } = selectSessionBatch(
       pack,
@@ -136,6 +144,7 @@ export class SessionController {
       sessionType,
       includeCalculations,
       this.seenTopicIds,
+      this.rng,
     );
 
     this.setState(next);
@@ -236,8 +245,7 @@ export class SessionController {
         const nextStats: UserStats = {
           ...current,
           ...streakUpdate,
-          sessionNumber:
-            mode === 'daily' ? current.sessionNumber + 1 : current.sessionNumber,
+          sessionNumber: computeUpdatedSessionNumber(current, todayLocal),
           endQuoteIndex: nextIndex,
           homeQuoteIndex: current.homeQuoteIndex + 1,
         };

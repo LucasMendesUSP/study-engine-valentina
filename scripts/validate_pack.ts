@@ -484,6 +484,22 @@ function main(): void {
       }
     }
 
+    // Valida distribuição balanceada de correctOptionId (evita gabarito viciado em uma única letra)
+    if (questions.length >= 8) {
+      const correctCounts = new Map<string, number>();
+      for (const q of questions) {
+        correctCounts.set(q.correctOptionId, (correctCounts.get(q.correctOptionId) ?? 0) + 1);
+      }
+      for (const [optId, count] of correctCounts.entries()) {
+        const ratio = count / questions.length;
+        if (ratio > 0.45) {
+          errors.push(
+            `[DISTRIBUIÇÃO] correctOptionId "${optId}" concentra ${(ratio * 100).toFixed(1)}% (${count}/${questions.length}) das questões (máx. permitido: 45%). Balanceie as alternativas.`
+          );
+        }
+      }
+    }
+
     // Valida quotes.json
     const seenQuoteIds = new Set<string>();
     for (const qt of quotes) {

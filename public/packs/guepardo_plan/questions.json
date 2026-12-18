@@ -1,0 +1,3288 @@
+[
+  {
+    "id": "guep-t01-q01",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Por que a equipe Guepardo iniciou o planejamento de 2027 auditando a Baseline 2027.1 antes de abrir a oficina?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para testar se o plano congelado respeita física, efetivo real, lead times e caixa antes da execução.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Para eliminar a necessidade de revisões mensais durante o segundo semestre.",
+        "wrongExplanation": "A auditoria inicial não substitui o acompanhamento mensal. O Semáforo de Buffers e o Gate Financeiro continuam obrigatórios todo mês."
+      },
+      {
+        "id": "c",
+        "text": "Para aumentar o escopo da AR3 aproveitando que o orçamento ainda está aberto.",
+        "wrongExplanation": "Auditar a Baseline busca cortar ilusões e conflitos. Aumentar escopo sem lastro em efetivo ou caixa agrava o risco de colapso."
+      },
+      {
+        "id": "d",
+        "text": "Para substituir os Stage-Gates por um cronograma flexível sem datas de congelamento.",
+        "wrongExplanation": "A auditoria faz exatamente o oposto. Ela cria travas rígidas de congelamento para impedir mudanças tardias durante a manufatura."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Auditar a Baseline confronta o plano ideal com a realidade da equipe (19 ativos, prazos da DALMAK/USP e caixa). Sem essa checagem, os 7 conflitos fariam a oficina repetir retrabalhos da AR2.",
+      "referenceNote": "Caderno 02 (Cap. 1 — Auditoria dos 7 Conflitos) e Caderno 01 (Ficha 01)"
+    }
+  },
+  {
+    "id": "guep-t01-q02",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é o objetivo central de organizar a temporada 2027 em uma WBS (EAP) com 6 Trilhas paralelas (A a F)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Permitir que cada subsistema fabrique peças sem depender das entregas de compras ou financeiro.",
+        "wrongExplanation": "As trilhas são paralelas na estrutura, mas possuem dependências lógicas rígidas. A manufatura continua travada até compras e projetos liberarem os gates."
+      },
+      {
+        "id": "b",
+        "text": "Quebrar o ano em frentes com donos e entregas verificáveis, evitando trabalho invisível ou tarefas órfãs.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Substituir o modelo de projeto da moto por uma divisão puramente administrativa sem metas técnicas.",
+        "wrongExplanation": "A Trilha A concentra o projeto executivo e a Trilha C concentra a manufatura e validação. A WBS integra gestão e engenharia."
+      },
+      {
+        "id": "d",
+        "text": "Concentrar todas as decisões de compra e manufatura sob a responsabilidade exclusiva da Presidência.",
+        "wrongExplanation": "A WBS distribui responsabilidades claras por trilha e subetapa. Centralizar tudo na Presidência criaria um gargalo decisório severo."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "A WBS divide o objetivo anual em 6 Trilhas (Projeto, Suprimentos, Manufatura, PSel, Corridas e Gestão). Assim, frentes antes invisíveis como compras USP e PSel ganham dono e prazo.",
+      "referenceNote": "Caderno 02 (Cap. 4 — As 6 Trilhas WBS) e Caderno 01 (Ficha 02)"
+    }
+  },
+  {
+    "id": "guep-t01-q03",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Na Baseline 2027.1, o plano antigo previa fabricar Chassi e Chicote em Março/Abril enquanto o projeto ainda estava em detalhamento. Qual consequência física direta essa inversão causa?",
+    "media": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Manufatura sem CAD Congelado\"] --> B[\"Alteracao de Geometria\"]\n  B --> C[\"Tubos e Chicote Incompativeis\"]\n  C --> D[\"Sucata e Retrabalho\"]",
+      "caption": "Efeito em cascata da violação de precedência entre projeto e manufatura."
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O chicote ganha folga extra útil e os tubos cortados antecipadamente servem como reserva estratégica.",
+        "wrongExplanation": "Sobras aleatórias ou cabos longos demais geram risco elétrico e interferência mecânica. Na AR2, cortar sem congelamento gerou gabaritos inválidos e sucata."
+      },
+      {
+        "id": "b",
+        "text": "Acelera a certificação do projeto porque os desvios de oficina já corrigem o CAD automaticamente.",
+        "wrongExplanation": "Fabricar antes do CAD congelado gera desvios não documentados e peças perdidas. Isso atrasa a certificação em vez de acelerá-la."
+      },
+      {
+        "id": "c",
+        "text": "Mudanças de geometria no detalhamento invalidam gabaritos, geram sucata estrutural e deixam cabos curtos ou sobrando.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Reduz o lead time da DALMAK porque a empresa recebe os pedidos antes do feriado de Março.",
+        "wrongExplanation": "Enviar arquivos antes da hora para corte a laser apenas garante que o fornecedor corte peças obsoletas. O retrabalho consome muito mais tempo depois."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Cortar tubos ou crimpar chicotes sem CAD congelado viola a precedência física. Quando o projeto muda o roteamento ou a geometria, as peças prontas viram sucata e o chicote não encaixa.",
+      "referenceNote": "Caderno 02 (Cap. 1 — Conflitos 1 e 2)"
+    }
+  },
+  {
+    "id": "guep-t01-q04",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 2,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Para enfrentar o efetivo inicial de 19 membros ativos (com áreas zeradas em Suspensão, Freios e Financeiro), a Trilha A adota a 'Arquitetura Evoluída Controlada'. Qual é o trade-off dessa escolha?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Abandona toda inovação na AR3 e replica integralmente o chassi da AR2 sem alterações.",
+        "wrongExplanation": "A Arquitetura Evoluída Controlada não congela a moto inteira. Ela concentra esforço de inovação justamente onde há efetivo, como Chassi, Powertrain e Aero."
+      },
+      {
+        "id": "b",
+        "text": "Adia o início do projeto de Chassi para o segundo semestre até a equipe atingir 50 membros.",
+        "wrongExplanation": "O Chassi possui efetivo e lidera o caminho crítico já no primeiro semestre. Adiar o Lote 1 destruiria o cronograma da AR3."
+      },
+      {
+        "id": "c",
+        "text": "Delega o projeto completo de Suspensão e Freios para fornecedores externos sem supervisão interna.",
+        "wrongExplanation": "O plano usa alocação interina por Chassi e Projeto até a entrada dos calouros do PSel. Ele não terceiriza a engenharia de subsistemas críticos."
+      },
+      {
+        "id": "d",
+        "text": "Mantém componentes comerciais e pinças comprovados da AR2 sem ganho crítico para concentrar engenharia onde há equipe.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Com 19 ativos, reprojetar tudo do zero causaria colapso. Manter peças COTS e conjuntos aprovados da AR2 preserva capacidade de engenharia para as áreas com maior ganho e efetivo.",
+      "referenceNote": "Caderno 02 (Cap. 1 — Conflito 4 e Cap. 4.1 — Trilha A)"
+    }
+  },
+  {
+    "id": "guep-t01-q05",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "O que distingue a abordagem da Baseline corrigida em relação aos prazos reais da DALMAK (33 dias) e das compras USP (60 a 120 dias)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O plano antigo tratava compras como atividade invisível, enquanto o novo cria a Trilha B e proíbe itens de caminho crítico em edital lento.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "O novo plano assume que parcerias industriais sempre reduzem o corte a laser para 5 dias corridos.",
+        "wrongExplanation": "O plano rejeita esse otimismo irreal. Ele usa os 33 dias históricos da DALMAK como base empírica para calibrar o buffer de suprimentos."
+      },
+      {
+        "id": "c",
+        "text": "O novo plano exige que todas as peças da moto sejam usinadas internamente para eliminar fornecedores externos.",
+        "wrongExplanation": "A equipe depende de corte a laser, peças comerciais e compras institucionais. O foco é gerenciar esses prazos, não tentar fabricar tudo na oficina."
+      },
+      {
+        "id": "d",
+        "text": "O plano antigo proibia compras via USP, enquanto o novo direciona 100% da lista de materiais para editais PCA.",
+        "wrongExplanation": "É o inverso: colocar itens críticos em edital lento de 60 a 120 dias trava a manufatura. O PCA fica restrito a itens que toleram esse prazo."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Omitir compras na Baseline causava atrasos em cascata de 4 a 6 semanas. Criar a Trilha B visível e vetar peças críticas no edital lento da USP resolve o gargalo.",
+      "referenceNote": "Caderno 02 (Cap. 1 — Conflito 5 e Cap. 4.2 — Trilha B)"
+    }
+  },
+  {
+    "id": "guep-t01-q06",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Qual premissa falsa do planejamento antigo fazia os primeiros portões de revisão (Gates) caírem bem no meio de feriados prolongados e vésperas de provas P1?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "A suposição de que o calendário acadêmico da USP permite semanas extras de férias em Abril.",
+        "wrongExplanation": "O calendário de Abril tem semanas letivas normais e proximidade da P1, não férias extras. O erro era ignorar feriados e quedas de disponibilidade."
+      },
+      {
+        "id": "b",
+        "text": "A suposição de que todas as semanas do ano têm a mesma produtividade, ignorando Sexta-Feira Santa, P1/P2 e TUSCA.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "A crença de que os calouros do PSel já produzem em capacidade máxima logo na semana seguinte à matrícula.",
+        "wrongExplanation": "Embora o impacto dos bixos (IMO) também exista, o deslocamento dos Gates para feriados e véspera de P1 decorre de ignorar o calendário acadêmico e o FDA."
+      },
+      {
+        "id": "d",
+        "text": "A decisão de transferir todas as reuniões gerais para os finais de semana de corrida.",
+        "wrongExplanation": "As reuniões gerais seguem cadência semanal, não são transferidas para corridas. O conflito de datas veio da falta de ajuste acadêmico nas semanas."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Tratar todas as semanas como igualmente produtivas ignorava a Sexta-Feira Santa (26/03) e a queda drástica nas provas e TUSCA. Antecipar o Gate G1 e aplicar o FDA corrige essa distorção.",
+      "referenceNote": "Caderno 02 (Cap. 1 — Conflito 7)"
+    }
+  },
+  {
+    "id": "guep-t01-q07",
+    "subjectId": "projetos_cronograma",
+    "topicId": "baseline-auditoria-conflitos",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Aplicando a 'Regra de Ouro do Aprendizado' do Caderno 01, em qual situação uma nova planilha ou checklist deve ser removida da rotina da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Sempre que algum membro considerar o preenchimento cansativo durante a semana de provas.",
+        "wrongExplanation": "Checklists de segurança e qualidade são obrigatórios mesmo sob pressão ou cansaço. Desconforto momentâneo não invalida uma barreira crítica."
+      },
+      {
+        "id": "b",
+        "text": "Sempre que a ferramenta exigir a assinatura de um diretor antes da liberação da peça.",
+        "wrongExplanation": "Aprovação formal em Stage-Gates é um controle essencial contra retrabalho. O problema não é ter aprovador, mas sim burocracia sem retorno prático."
+      },
+      {
+        "id": "c",
+        "text": "Quando o documento não economiza tempo, não evita retrabalho nem protege a segurança do piloto e da equipe.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Quando o subsistema já tiver mais de 10 membros certificados em oficina.",
+        "wrongExplanation": "Equipes maiores precisam ainda mais de padronização para evitar ruído. O critério de corte é utilidade real, não tamanho do grupo."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A Regra de Ouro estabelece que a ferramenta serve à equipe. Se um controle cria apenas papelada sem economizar tempo, evitar retrabalho ou proteger vidas, ele não deve existir.",
+      "referenceNote": "Caderno 01 (Cap. 1 — Regra de Ouro do Aprendizado)"
+    }
+  },
+  {
+    "id": "guep-t02-q01",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual problema central a Estratégia Dual-Bike (AR2 vs. AR3) resolve na temporada 2027 da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Dispensa a realização de testes dinâmicos e Shakedown na AR3 antes da estreia em outubro.",
+        "wrongExplanation": "O grande ganho da estratégia é justamente garantir tempo para First Fire, Shakedown e protocolo completo na AR3 em agosto e setembro."
+      },
+      {
+        "id": "b",
+        "text": "Permite correr com duas motos diferentes ao mesmo tempo em todas as etapas para dobrar os pontos.",
+        "wrongExplanation": "A AR2 corre até a Etapa 3 e depois passa a reserva (T-Car). O objetivo não é pontuar com duas motos juntas, mas proteger o ciclo da AR3."
+      },
+      {
+        "id": "c",
+        "text": "Elimina a necessidade de revisar a AR2 em janeiro porque ela será descartada em maio.",
+        "wrongExplanation": "A AR2 passa por revisão operacional em janeiro justamente porque precisa correr de maio a setembro e ficar pronta como T-Car até dezembro."
+      },
+      {
+        "id": "d",
+        "text": "Evita estrear a AR3 inacabada e sem testes no meio do ano, mantendo a AR2 pontuando e gerando retorno aos patrocinadores.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Desacoplar pista e desenvolvimento evita que a pressa das corridas de Junho/Julho atropele o projeto da AR3. A AR2 assume a pista até Setembro enquanto a AR3 amadurece sem atalhos.",
+      "referenceNote": "Caderno 02 (Cap. 2 — A Virada Estratégica: Dual-Bike)"
+    }
+  },
+  {
+    "id": "guep-t02-q02",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que significa dizer que os Stage-Gates (G0 a G6) funcionam com 'Critério Binário' na Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Que o portão é Passa ou Não Passa: se faltar um único requisito obrigatório, a trilha seguinte permanece travada.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Que o subsistema pode avançar com pendências pequenas desde que prometa corrigi-las na semana seguinte.",
+        "wrongExplanation": "Avançar com pendência transforma o portão em aprovação parcial, justamente o que o critério binário proíbe para evitar retrabalho em cascata."
+      },
+      {
+        "id": "c",
+        "text": "Que cada portão avalia apenas duas variáveis: custo total e massa do subsistema.",
+        "wrongExplanation": "Os portões verificam vários requisitos técnicos, como simulações, desenhos 2D, BOM, DFM Gate, gabaritos e testes dinâmicos."
+      },
+      {
+        "id": "d",
+        "text": "Que apenas dois diretores participam da votação para liberar o avanço da moto.",
+        "wrongExplanation": "Binário refere-se ao resultado do portão (Passa ou Não Passa), não ao número de pessoas na reunião de auditoria."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Critério binário elimina a zona cinzenta do 'mais ou menos aprovado'. Faltando qualquer item obrigatório (como DFM Gate ou ensaio de rigidez), o portão não abre.",
+      "referenceNote": "Caderno 02 (Cap. 3 — Matriz Mestre de Stage-Gates) e Caderno 01 (Ficha 05)"
+    }
+  },
+  {
+    "id": "guep-t02-q03",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual é o papel estratégico da AR2 após o marco de Cutover no Gate G6 em Setembro?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Ser desmontada imediatamente para fornecer peças estruturais e chicote à AR3.",
+        "wrongExplanation": "A AR3 recebe componentes novos e comprados para seu ciclo próprio. Desmontar a AR2 destruiria a função de backup imediato."
+      },
+      {
+        "id": "b",
+        "text": "Permanecer montada e revisada em modo T-Car (Backup) para assumir corridas finais caso a AR3 sofra quebra grave.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Servir exclusivamente como modelo estático de exposição em eventos de patrocínio.",
+        "wrongExplanation": "Embora entregue mídia, seu papel operacional nas Etapas 4 a 6 é estar pronta para rodar na pista se houver imprevisto na AR3."
+      },
+      {
+        "id": "d",
+        "text": "Substituir a AR3 em todas as etapas caso os buffers de suprimentos entrem na Zona Amarela.",
+        "wrongExplanation": "A Zona Amarela aciona plano de recuperação, não substituição da moto. A AR2 entra como backup na pista apenas se a AR3 quebrar ou atrasar criticamente."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "No automobilismo e na estratégia Dual-Bike, T-Car é a moto reserva mantida revisada. Se a AR3 tiver quebra grave entre Outubro e Dezembro, a AR2 garante presença na etapa.",
+      "referenceNote": "Caderno 02 (Cap. 2.1 — Missão de cada moto) e Caderno 01 (Ficha 06)"
+    }
+  },
+  {
+    "id": "guep-t02-q04",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 2,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Na sequência G0, G1 e G2 da AR3, o congelamento ocorre em camadas (Skeleton, Lote 1 Estrutural e Lote 2 Sistemas). Por que não travar tudo de uma só vez?",
+    "media": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"G0 Fev: Master Skeleton\"] --> B[\"G1 Mar: Lote 1 Chassi/Sus/Freio\"]\n  B --> C[\"G2 Abr: Lote 2 Motor/Chi/Aero\"]",
+      "caption": "Congelamento em camadas (Layered Freeze) destravando compras na ordem de precedência."
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para que a oficina comece a soldar o chassi em Março antes mesmo da aprovação do DFM Gate.",
+        "wrongExplanation": "G1 exige parecer DFM Gate assinado por Manufatura antes de qualquer compra ou corte estrutural. A soldagem só ocorre depois do recebimento dos kits."
+      },
+      {
+        "id": "b",
+        "text": "Para permitir que o Lote 1 altere coordenadas do Master Skeleton livremente até o final de Abril.",
+        "wrongExplanation": "As coordenadas do Master Skeleton travam já em G0 (Fevereiro). O Lote 1 detalha a estrutura sobre essas âncoras congeladas."
+      },
+      {
+        "id": "c",
+        "text": "Para liberar compras longas e corte estrutural do Lote 1 mais cedo enquanto sistemas periféricos fecham interferências no Lote 2.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Para dispensar a verificação de interferências dinâmicas no CAD do Lote 2.",
+        "wrongExplanation": "Pelo contrário, G2 exige BOM 100% fechada e zero interferências dinâmicas no Creo antes de liberar as compras do Lote 2."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "O Layered Freeze respeita o caminho crítico. Ele trava as âncoras globais em G0, libera os tubos em G1 (pré-feriado 26/03) e fecha chicote e carenagem em G2.",
+      "referenceNote": "Caderno 02 (Cap. 3 — G0, G1 e G2) e Caderno 01 (Ficha 05)"
+    }
+  },
+  {
+    "id": "guep-t02-q05",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "O que diferencia o escopo de validação do Gate G4 (MRR — Rolling Chassis) em relação ao Gate G5 (PRR — First Fire)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "G4 aprova os desenhos 2D para corte a laser, enquanto G5 aprova o transporte rodoviário para a corrida.",
+        "wrongExplanation": "Desenhos 2D para corte pertencem a G1/G2, e prontidão de corrida pertence a G3 (AR2) e G6 (AR3)."
+      },
+      {
+        "id": "b",
+        "text": "G4 avalia a moto já em pista de competição, enquanto G5 ocorre apenas em bancada de motor fora do chassi.",
+        "wrongExplanation": "A avaliação em pista de competição com protocolo completo é o Gate G6. G4 ocorre no chassi sobre rodas na oficina e G5 libera o Shakedown."
+      },
+      {
+        "id": "c",
+        "text": "G4 certifica os calouros para uso de máquinas, enquanto G5 valida o orçamento anual de patrocínio.",
+        "wrongExplanation": "Certificação de calouros é o Gate Trainee, e validação financeira mensal é o Gate G-FIN."
+      },
+      {
+        "id": "d",
+        "text": "G4 valida chassi soldado com teste de rigidez estática e kits recebidos; G5 valida a moto 100% montada com primeira partida e frenagem estática.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "G4 (MRR) comprova integridade estrutural do chassi (rigidez 250/300 kg) e presença dos kits para integração. G5 (PRR) garante que a moto montada ligou com segurança antes de ir à pista.",
+      "referenceNote": "Caderno 02 (Cap. 3 — G4 e G5) e Caderno 01 (Ficha 25)"
+    }
+  },
+  {
+    "id": "guep-t02-q06",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Em Setembro, no Gate G6, a AR3 passa na frenagem 80-0 km/h e no decibelímetro. Porém, ocorre uma falha Classe A no primeiro dia. Qual decisão o Critério Binário exige?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Reter o portão G6, manter a AR3 em validação absorvida pelo buffer PB-RACE e escalar a AR2 (T-Car) se o Cutover não fechar a tempo.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Aprovar o G6 condicionalmente e estrear a AR3 em Outubro levando ferramentas extras para reparar no box.",
+        "wrongExplanation": "Aprovação condicional viola o Critério Binário. Além disso, o protocolo exige explicitamente 2 dias de pista sem falha Classe A."
+      },
+      {
+        "id": "c",
+        "text": "Encerrar a temporada da equipe em Setembro porque uma falha no G6 invalida todo o trabalho do ano.",
+        "wrongExplanation": "Justamente para não perder corridas por atraso da AR3, a estratégia Dual-Bike mantém a AR2 revisada como T-Car pronta para correr."
+      },
+      {
+        "id": "d",
+        "text": "Rebaixar a falha Classe A para Classe C na planilha para liberar o transporte da AR3 sem atrasar Outubro.",
+        "wrongExplanation": "Alterar classificação de criticidade para burlar um gate destrói a segurança do piloto e viola a regra Qualidade > Prazo."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "G6 exige 2 dias seguidos sem falha Classe A e pacote mínimo de spares. Se falhar, o portão fecha: o buffer PB-RACE absorve a correção ou a AR2 (T-Car) assume a etapa de Outubro.",
+      "referenceNote": "Caderno 02 (Cap. 3 — G6 e Cap. 5 — PB-RACE)"
+    }
+  },
+  {
+    "id": "guep-t02-q07",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Por que a equipe instituiu o 'Gate Trainee' em Maio (S3) antes de abrir a Trilha C de montagem da AR3 nas férias de Julho?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para impedir que veteranos participem da montagem pesada de Julho, deixando o trabalho só com os bixos.",
+        "wrongExplanation": "Veteranos lideram e executam junto na força-tarefa de Julho. O gate existe para habilitar os bixos com segurança e autonomia real."
+      },
+      {
+        "id": "b",
+        "text": "Para garantir que apenas calouros com EHS assinado, frequência validada e Peça-Escola aprovada operem na montagem real sem risco.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Para avaliar exclusivamente o desempenho acadêmico dos calouros nas provas P1 da USP.",
+        "wrongExplanation": "O Gate Trainee audita segurança EHS, frequência nas atividades da equipe e entrega prática da Peça-Escola, não notas de disciplinas."
+      },
+      {
+        "id": "d",
+        "text": "Para substituir a necessidade de gabaritos 3D e checklists de montagem na oficina.",
+        "wrongExplanation": "Treinamento e certificação complementam os dispositivos de qualidade da oficina, nunca substituem gabaritos ou checklists."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Sem certificação prévia de segurança (NR-06/NR-12), presença e habilidade prática na Peça-Escola, calouros geram acidentes e peças perdidas na montagem crítica de Julho.",
+      "referenceNote": "Caderno 02 (Cap. 3 — Gate Trainee e Cap. 4.4 — Trilha D)"
+    }
+  },
+  {
+    "id": "guep-t02-q08",
+    "subjectId": "projetos_cronograma",
+    "topicId": "estrategia-dual-bike-gates",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "A equipe decide abrir a Trilha E (corrida-teste de Junho da AR2) sem aprovação do Gate G3. Qual risco operacional do histórico da AR2 voltaria a acontecer?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O estoque de consumíveis entraria em Kanban vermelho na semana seguinte à corrida.",
+        "wrongExplanation": "A reposição de consumíveis depende do consumo físico em oficina e do Fundo Rotativo, não da ausência do G3."
+      },
+      {
+        "id": "b",
+        "text": "O corte a laser dos tubos do chassi da AR3 seria cancelado automaticamente pela DALMAK.",
+        "wrongExplanation": "O corte a laser da AR3 pertence à Trilha B/G1 e não depende do Gate G3 de prontidão de pista da AR2."
+      },
+      {
+        "id": "c",
+        "text": "A AR2 chegaria à pista com vazamentos ou falhas elétricas e estruturais básicas não detectadas em inspeção prévia.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Os calouros perderiam o direito de realizar a prova prática de metrologia.",
+        "wrongExplanation": "O funil de treinamento da Trilha D é independente do Gate de prontidão de pista da AR2."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Na AR2, ir para a pista sem checklist formal levou à descoberta tardia de falhas elétricas e mecânicas no evento. O G3 exige inspeção, som, chuva e 1 sessão limpa antes da corrida-teste.",
+      "referenceNote": "Caderno 02 (Cap. 3 — G3) e Apostila Prática (Seção 1)"
+    }
+  },
+  {
+    "id": "guep-t03-q01",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é a diferença fundamental entre o cronograma tradicional com 'gordura escondida' e o método CCPM (Corrente Crítica) adotado pela Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O CCPM dobra a duração de todas as tarefas individuais para garantir que ninguém atrase.",
+        "wrongExplanation": "Dobrar cada tarefa é exatamente o método tradicional que esconde folgas e alimenta a procrastinação. O CCPM trabalha com prazos enxutos."
+      },
+      {
+        "id": "b",
+        "text": "O CCPM ignora dependências entre subsistemas e falta de pessoas na oficina.",
+        "wrongExplanation": "Ao contrário do CPM simples, a Corrente Crítica considera explicitamente tanto dependências lógicas quanto restrições de recursos e pessoas."
+      },
+      {
+        "id": "c",
+        "text": "O CCPM elimina totalmente qualquer reserva de tempo do calendário para forçar entregas rápidas.",
+        "wrongExplanation": "Remover toda folga quebraria o projeto diante de qualquer atraso de fornecedor. O CCPM move a folga para pontos estratégicos protegidos."
+      },
+      {
+        "id": "d",
+        "text": "O CCPM planeja tarefas em tempo enxuto (50%) e concentra toda a reserva de prazo em 5 Buffers visíveis e monitorados.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Quando cada tarefa tem folga própria, ela é desperdiçada na Síndrome do Estudante e na Lei de Parkinson. O CCPM enxuga as tarefas e reúne a proteção em 5 pulmões visíveis.",
+      "referenceNote": "Caderno 02 (Cap. 5) e Caderno 01 (Fichas 03 e 04)"
+    }
+  },
+  {
+    "id": "guep-t03-q02",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Para que servem os fatores FDA (Fator de Desaceleração Acadêmica) e IMO (Imposto de Mentoria e Onboarding) no cronograma?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para ajustar realisticamente as horas disponíveis considerando quedas em provas/feriados, picos nas férias e tempo gasto mentorando bixos.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Para medir a resistência mecânica dos tubos do chassi após a soldagem TIG.",
+        "wrongExplanation": "Ensaios estruturais e de rigidez pertencem à engenharia de Chassi, enquanto FDA e IMO modelam capacidade humana de trabalho."
+      },
+      {
+        "id": "c",
+        "text": "Para penalizar financeiramente os membros que faltarem às reuniões gerais.",
+        "wrongExplanation": "FDA e IMO são multiplicadores de capacidade de horas no planejamento, não multas financeiras ou punições disciplinares."
+      },
+      {
+        "id": "d",
+        "text": "Para calcular automaticamente o frete de viagens para Itu, Tuiuti e Araraquara.",
+        "wrongExplanation": "Custos de viagem são tratados no orçamento OPEX e no Gate Financeiro G-FIN, sem relação com FDA ou IMO."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Equipes universitárias não produzem igual o ano todo. O FDA ajusta a queda em P1/P2 (0,35x) e feriados (0,20x) e o salto nas férias (2,0x); o IMO contabiliza o esforço de treinar calouros.",
+      "referenceNote": "Caderno 02 (Cap. 5.1) e Caderno 01 (Ficha 07)"
+    }
+  },
+  {
+    "id": "guep-t03-q03",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Como a 'Síndrome do Estudante' e a 'Lei de Parkinson' destroem cronogramas que embutem folga dentro de cada tarefa individual?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Os membros terminam as tarefas muito antes do prazo e a oficina fica ociosa por falta de peças compradas.",
+        "wrongExplanation": "Na Lei de Parkinson, quem termina antes raramente entrega adiantado; o trabalho se estende para preencher o prazo dado."
+      },
+      {
+        "id": "b",
+        "text": "As pessoas deixam para começar perto do prazo final e o trabalho se expande para consumir todo o tempo disponível, sem gerar adiantamento.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Os fornecedores aumentam o preço dos materiais proporcionalmente ao número de dias colocados no cronograma.",
+        "wrongExplanation": "Esses dois conceitos descrevem comportamentos humanos de gestão de tempo, não políticas de precificação de fornecedores."
+      },
+      {
+        "id": "d",
+        "text": "As reuniões mensais de Semáforo ficam longas demais porque há muitas tarefas adiantadas para auditar.",
+        "wrongExplanation": "O problema real é o oposto: a gordura desaparece sem ninguém perceber e os atrasos se acumulam em cadeia até estourar o prazo final."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Com folga oculta, o atraso na partida (Síndrome do Estudante) soma-se à expansão do trabalho (Lei de Parkinson). Assim, atrasos são repassados adiante e ganhos nunca são acumulados.",
+      "referenceNote": "Caderno 01 (Ficha 03 — CPM vs. CCPM)"
+    }
+  },
+  {
+    "id": "guep-t03-q04",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 2,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Por que o Cronograma Master posiciona o ciclo intenso de compras e terceirização (Trilha B) entre Abril e Junho, deixando a montagem pesada da AR3 para Julho?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque fornecedores como a DALMAK só aceitam pedidos de corte a laser durante os meses de outono.",
+        "wrongExplanation": "A restrição não é sazonalidade do fornecedor, mas sim o casamento inteligente entre o tempo de espera externo e o calendário acadêmico."
+      },
+      {
+        "id": "b",
+        "text": "Porque em Abril e Maio os veteranos têm produtividade dobrada por causa do IMO positivo.",
+        "wrongExplanation": "Em Março e Abril os veteranos perdem -25% de capacidade treinando bixos (IMO), e em Maio/Junho há provas P1/P2 reduzindo a carga horária."
+      },
+      {
+        "id": "c",
+        "text": "Porque as janelas de espera dos fornecedores absorvem os períodos de P1 e P2 (FDA 0,35x), concentrando a montagem nas férias (FDA 2,0x) com bixos treinados.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Porque a oficina da EESC fecha completamente para manutenção durante todo o segundo trimestre.",
+        "wrongExplanation": "A oficina opera para revisão da AR2 e preparação, mas a carga pesada de montagem da AR3 espera os kits chegarem e as férias começarem."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Durante P1 e P2 a equipe tem baixa disponibilidade (FDA 0,35x). Colocar a espera de fornecedores nessa janela permite que o time faça provas enquanto o aço é cortado, chegando pronto para montar em Julho.",
+      "referenceNote": "Caderno 02 (Cap. 2.1) e Caderno 01 (Ficha 07)"
+    }
+  },
+  {
+    "id": "guep-t03-q05",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual é a diferença de propósito entre um Feeding Buffer (FB-SUP / FB-OFC) e um Project Buffer (PB-INT / PB-RACE)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Feeding Buffers existem apenas para a moto AR2 e Project Buffers existem apenas para a AR3.",
+        "wrongExplanation": "A distinção é estrutural na rede do projeto: alimentação de entradas críticas (FB) versus proteção de entrega final e estreia (PB)."
+      },
+      {
+        "id": "b",
+        "text": "Feeding Buffers são usados apenas em despesas financeiras, enquanto Project Buffers medem horas de estudo dos bixos.",
+        "wrongExplanation": "Todos os buffers CCPM são reservas de tempo em dias ou semanas no cronograma físico, não reservas de dinheiro ou notas."
+      },
+      {
+        "id": "c",
+        "text": "Feeding Buffers são acionados somente na Zona Vermelha, enquanto Project Buffers ficam ativos apenas na Zona Verde.",
+        "wrongExplanation": "Todos os buffers ativos têm seu consumo medido mensalmente no Semáforo S1, passando por Verde, Amarelo e Vermelho conforme o desgaste."
+      },
+      {
+        "id": "d",
+        "text": "Feeding Buffers protegem a entrada de suprimentos ou fila de oficina antes de etapas críticas; Project Buffers blindam marcos finais do projeto.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "FB-SUP (+18–20d) e FB-OFC (+10d) protegem a corrente crítica contra atrasos de fornecedores e fila de solda da EESC. PB-INT (2 sem) e PB-RACE (3 sem) blindam a integração e a estreia da AR3.",
+      "referenceNote": "Caderno 02 (Cap. 5.1) e Caderno 01 (Ficha 04)"
+    }
+  },
+  {
+    "id": "guep-t03-q06",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Na Reunião Geral de Semana 1 (S1), a Diretoria constata que o buffer FB-SUP já consumiu metade dos seus dias alocados (Zona Amarela: 34% a 66%). Qual ação obrigatória deve ser tomada?",
+    "media": {
+      "type": "mermaid",
+      "payload": "flowchart TD\n  A[\"Semafoto S1: 34% a 66% Consumido\"] --> B[\"Zona Amarela: Alerta Precoce\"]\n  B --> C[\"Alerta em Ata + Plano de Recuperacao\"]\n  C --> D[\"Simplificar Peca / Make->Buy / Realocar 1-2 Membros\"]",
+      "caption": "Protocolo obrigatório de resposta na Zona Amarela do Semáforo de Buffers."
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Registrar alerta formal em ata e montar plano de recuperação com simplificação de peça, migração Make para Buy ou realocação de membros.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Acionar o Plano de Contingência executivo imediatamente, cortando otimizações e escalando a AR2.",
+        "wrongExplanation": "Essa resposta drástica pertence à Zona Vermelha (acima de 66%). Na Zona Amarela ainda há margem para recuperar o desvio."
+      },
+      {
+        "id": "c",
+        "text": "Manter o cronograma nominal sem nenhuma intervenção até o consumo ultrapassar 66%.",
+        "wrongExplanation": "Esperar o vermelho é ignorar o alerta precoce. A Zona Verde (0–33%) é que dispensa intervenção emergencial."
+      },
+      {
+        "id": "d",
+        "text": "Aumentar artificialmente os dias totais do buffer na planilha para que a porcentagem volte para a Zona Verde.",
+        "wrongExplanation": "Manipular o tamanho do buffer mascara um desvio crescente e destrói a função de alerta antecipado do semáforo."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "A Zona Amarela (34% a 66%) indica desvio crescente ainda recuperável. Diretor Técnico e Gerente devem agir antes do colapso simplificando peças, comprando pronto ou reforçando o gargalo.",
+      "referenceNote": "Caderno 02 (Cap. 5.2 — Semáforo Mensal de Consumo de Buffers)"
+    }
+  },
+  {
+    "id": "guep-t03-q07",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Qual é a função do buffer operacional RB-OPS (4 dias úteis de Segunda a Quinta na Semana 4) no ciclo mensal de corridas?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Permitir que novas peças experimentais sejam projetadas e testadas na semana da viagem.",
+        "wrongExplanation": "Peças experimentais são proibidas após o Hard Freeze da sexta-feira da Semana 3. RB-OPS existe para ajustes finos e logística, não invenções."
+      },
+      {
+        "id": "b",
+        "text": "Absorver pequenos ajustes após o Hard Freeze da S3 e garantir conferência da Caixa de Spares sem virar a noite antes da viagem.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Substituir a auditoria 5S e a regra da caixinha que deveriam acontecer na Semana 5.",
+        "wrongExplanation": "A auditoria 5S pesada, limpeza e reorganização de Kanban pertencem à Semana 5 (Coringa), nos meses com 5 semanas."
+      },
+      {
+        "id": "d",
+        "text": "Aguardar a aprovação financeira do Gate G-FIN na quinta-feira véspera da corrida.",
+        "wrongExplanation": "O Gate Financeiro G-FIN ocorre 30 dias antes de cada etapa (na Semana 1 do mês anterior), nunca na véspera da viagem."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Congelar a moto na sexta da S3 deixa Segunda a Quinta da S4 como pulmão operacional (RB-OPS). Assim, a Caixa de Spares é lacrada na quarta e a equipe viaja descansada.",
+      "referenceNote": "Caderno 02 (Cap. 4.5 — Ciclo Operacional S1–S4 e Cap. 5.1 — RB-OPS)"
+    }
+  },
+  {
+    "id": "guep-t03-q08",
+    "subjectId": "projetos_cronograma",
+    "topicId": "ccpm-buffers-capacidade",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Em Março e Abril, o plano considera o fator IMO de -25% nos veteranos enquanto os calouros ainda rendem 0,0x. O que aconteceria se a equipe ignorasse esse efeito ao alocar entregas?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O custo das corridas da AR2 cairia em 25% devido ao menor uso da oficina.",
+        "wrongExplanation": "O IMO mede redução de horas disponíveis de engenharia dos veteranos por causa da mentoria, não redução de custos de pista."
+      },
+      {
+        "id": "b",
+        "text": "Os calouros assumiriam automaticamente o detalhamento crítico do chassi sem necessidade de supervisão.",
+        "wrongExplanation": "Calouros recém-chegados (0,0x) ainda não dominam CAD, GD&T ou oficina; sem supervisão, geram erros graves de projeto."
+      },
+      {
+        "id": "c",
+        "text": "Os veteranos seriam sobrecarregados tentando cumprir metas irreais e dar mentoria ao mesmo tempo, atrasando os Gates G1 e G2.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "A fila de corte a laser na DALMAK seria reduzida proporcionalmente à entrada dos bixos.",
+        "wrongExplanation": "O lead time externo de fornecedores não diminui pelo número de estudantes em treinamento interno."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Treinar bixos consome tempo real dos veteranos antes de gerar retorno produtivo (que sobe para 0,5x em Mai–Jun e 0,8x em Jul+). Reconhecer o IMO evita superestimar a capacidade na janela de G1/G2.",
+      "referenceNote": "Caderno 02 (Cap. 5.1) e Caderno 01 (Ficha 07)"
+    }
+  },
+  {
+    "id": "guep-t04-q01",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é a regra de ouro inegociável da Matriz RACI usada na Guepardo para acabar com a zona cinzenta de responsabilidades?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Cada processo pode ter vários aprovadores (A), mas apenas um único executor (R).",
+        "wrongExplanation": "É exatamente o oposto. Vários executores podem trabalhar juntos (R), mas múltiplos aprovadores geram conflito e indefinição de autoridade."
+      },
+      {
+        "id": "b",
+        "text": "A letra I (Informed) indica quem tem poder de veto antes da peça ser fabricada.",
+        "wrongExplanation": "Quem é Informado (I) apenas recebe aviso após a decisão ou conclusão. Quem aprova e responde pelo resultado é o Accountable (A)."
+      },
+      {
+        "id": "c",
+        "text": "Todos os membros do subsistema devem ser marcados como C (Consulted) antes de qualquer decisão.",
+        "wrongExplanation": "Consultar todo mundo em toda decisão trava o fluxo. Apenas especialistas relevantes para aquela interface ou critério são marcados como C."
+      },
+      {
+        "id": "d",
+        "text": "Cada linha de processo deve ter exatamente um único A (Accountable — aprovador final), mesmo que haja vários R.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "A regra de ouro exige exatamente um A por linha. Isso garante um dono inequívoco que valida a entrega, evitando o clássico cachorro com dois donos.",
+      "referenceNote": "Caderno 01 (Ficha 09) e Apostila Prática (Parte 1 — Item 9)"
+    }
+  },
+  {
+    "id": "guep-t04-q02",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que significa encontrar um processo crítico na oficina com 'Bus Factor = 1' (SPOF)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Significa que apenas uma pessoa domina aquela competência: se ela faltar por prova ou doença, a área inteira trava.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Significa que a oficina possui apenas um equipamento disponível, mesmo com cinco operadores treinados.",
+        "wrongExplanation": "Embora equipamento único também possa ser gargalo físico, Bus Factor refere-se especificamente ao número de pessoas habilitadas no processo."
+      },
+      {
+        "id": "c",
+        "text": "Significa que o processo é tão simples que pode ser feito por um único calouro no primeiro dia.",
+        "wrongExplanation": "Bus Factor mede vulnerabilidade à ausência de pessoas, não simplicidade da tarefa. Processos críticos como solda TIG exigem alta qualificação."
+      },
+      {
+        "id": "d",
+        "text": "Significa que o processo já atingiu a meta de resiliência da equipe para a temporada.",
+        "wrongExplanation": "A meta de resiliência da Guepardo exige Bus Factor maior ou igual a 3 operadores certificados por processo crítico."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Bus Factor = 1 configura um Ponto Único de Falha (SPOF). Na AR2, depender de um único soldador sobrecarregou esse membro e deixou outros ociosos na oficina.",
+      "referenceNote": "Caderno 01 (Ficha 10) e Apostila Prática (Parte 1 — Item 10)"
+    }
+  },
+  {
+    "id": "guep-t04-q03",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Por que o PSel 2027.1 da Guepardo adota a 'Trava de Dreno de Veteranos' nas ações presenciais de captação (Bandeco e Biblioteca)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para proibir que veteranos participem das dinâmicas de seleção, deixando o RH decidir sozinho os perfis técnicos.",
+        "wrongExplanation": "Veteranos participam de forma organizada, mas em escala rotativa liderada por RH e MKT para não parar o caminho crítico."
+      },
+      {
+        "id": "b",
+        "text": "Para impedir que membros do caminho crítico (Chassi, Powertrain e Projeto) se ausentem dos Gates G1 e G2 para fazer panfletagem.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Para reduzir o número de inscritos no processo seletivo e manter a equipe com apenas 19 membros.",
+        "wrongExplanation": "A meta do PSel é exatamente elevar a equipe de 19 para cerca de 34 a 38 membros, preenchendo áreas zeradas como SUS/FRE e FIN."
+      },
+      {
+        "id": "d",
+        "text": "Para transferir as ações presenciais de divulgação exclusivamente para o segundo semestre.",
+        "wrongExplanation": "A captação cirúrgica precisa ocorrer em Fev–Mar para que os novos membros passem pelo funil antes da montagem de Julho."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Durante Março e Abril ocorre o detalhamento crítico da AR3 (G1/G2). Usar escala rotativa e proibir drenagem do caminho crítico protege as entregas de engenharia.",
+      "referenceNote": "Caderno 02 (Cap. 4.4 — Trilha D: Trava de Dreno de Veteranos)"
+    }
+  },
+  {
+    "id": "guep-t04-q04",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual é a lógica pedagógica dos 'Cases Sabotados' (Engenharia Forense) no novo Funil de Treinamento de 12 Semanas?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Testar a paciência emocional dos calouros escondendo ferramentas da oficina antes das aulas.",
+        "wrongExplanation": "O método não é trote nem sabotagem pessoal. Trata-se de exercício técnico com erros reais históricos plantados em projetos ou bancadas."
+      },
+      {
+        "id": "b",
+        "text": "Substituir o estudo de regulamento e segurança EHS por competições entre os novos membros.",
+        "wrongExplanation": "Regulamento e segurança EHS são obrigatórios já nas Semanas 1 a 3, antes mesmo da fase de Cases Sabotados (Semanas 7 a 9)."
+      },
+      {
+        "id": "c",
+        "text": "Transformar os erros mais caros da AR2 em desafios práticos onde o calouro precisa detectar a falha, achar a causa raiz e propor correção.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Garantir que o calouro decore o glossário de siglas antes de tocar em qualquer paquímetro ou CAD.",
+        "wrongExplanation": "O foco é fechar o abismo entre teoria e oficina com prática forense real, não decorar siglas isoladas."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Em vez de assistir playlists passivas, o ingressante recebe desenhos ou peças com defeitos reais da AR2. Ele precisa diagnosticar a falha de montagem ou chicote e propor correção.",
+      "referenceNote": "Apostila Prática (Parte 2 — Seção 4) e Caderno 01 (Ficha 22)"
+    }
+  },
+  {
+    "id": "guep-t04-q05",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Como a prática da 'Peça-Escola' resolve o dilema entre dar autonomia prática aos calouros e proteger o orçamento da AR3?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Obriga cada calouro a comprar suas próprias ferramentas e consumíveis de oficina.",
+        "wrongExplanation": "Consumíveis são mantidos pelo Fundo Rotativo e Kanban da equipe, não pelo bolso dos membros."
+      },
+      {
+        "id": "b",
+        "text": "Faz os calouros usinarem diretamente os suportes definitivos da AR3 em alumínio 7075 logo na quarta semana.",
+        "wrongExplanation": "Colocar iniciantes direto em matéria-prima cara e definitiva da AR3 é exatamente o risco que a Peça-Escola evita."
+      },
+      {
+        "id": "c",
+        "text": "Limita o treinamento dos calouros apenas a simulações em computador sem contato com máquinas da oficina.",
+        "wrongExplanation": "A Peça-Escola é justamente um exercício físico manufaturado (como treliça em aço 1020 ou peça do subsistema) com relatório dimensional."
+      },
+      {
+        "id": "d",
+        "text": "Permite que os bixos fabriquem uma peça real ou reduzida de treino sem risco à moto oficial, validando metrologia e processo antes de Julho.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Na Peça-Escola, o calouro aplica CAD, gabarito, usinagem/solda e metrologia em ambiente seguro. Só após entregar com folha de metrologia aprovada ele entra na força-tarefa da AR3.",
+      "referenceNote": "Caderno 02 (Cap. 4.4 — D.3) e Caderno 01 (Ficha 22)"
+    }
+  },
+  {
+    "id": "guep-t04-q06",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Por que o RH audita presença nas Reuniões Gerais e oficinas exatamente na Semana 4 pós-PSel ('Regra das 4 Semanas')?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para detectar desengajamento cedo e evitar que a equipe conte com 'membros fantasma' no planejamento da montagem de Julho.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Para aplicar advertências financeiras aos membros que chegarem atrasados na oficina.",
+        "wrongExplanation": "A auditoria tem foco de gestão de capacidade e detecção precoce de evasão, não punição financeira."
+      },
+      {
+        "id": "c",
+        "text": "Para liberar imediatamente os calouros do treinamento de segurança EHS após um mês de equipe.",
+        "wrongExplanation": "O cumprimento de EHS e uso de EPIs é permanente durante toda a permanência na equipe."
+      },
+      {
+        "id": "d",
+        "text": "Para encerrar o ciclo de Cross-Training antes mesmo das Semanas 10 a 12 do funil.",
+        "wrongExplanation": "O Cross-Training e a emissão da Carteirinha de Habilitação ocorrem na fase final do funil de 12 semanas, não na semana 4."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Contar no papel com calouros que já se desengajaram cria ilusão de capacidade nas férias de Julho. Auditar na semana 4 revela a força real de trabalho e permite reposição a tempo.",
+      "referenceNote": "Caderno 02 (Cap. 4.4 — Regra das 4 Semanas)"
+    }
+  },
+  {
+    "id": "guep-t04-q07",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Qual é o efeito combinado das regras de 'Sucessão Planejada' (1 semestre antes) e 'Checklist de Handover' (30 minutos)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Permite que um gerente saia da equipe sem documentar senhas nem contatos, confiando na memória do grupo.",
+        "wrongExplanation": "O Handover existe exatamente para impedir perda de senhas, arquivos, contatos e pendências na troca de gestão."
+      },
+      {
+        "id": "b",
+        "text": "Elimina a perda de conhecimento institucional a cada troca de gestão, evitando que a equipe recomece do zero.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Impede a entrada de calouros em cargos de liderança mesmo após dois anos de formação.",
+        "wrongExplanation": "A sucessão planejada acelera a formação de novos líderes por meio de mentoria antecipada, não bloqueia o crescimento interno."
+      },
+      {
+        "id": "d",
+        "text": "Substitui a Matriz de Habilidades na identificação de quem sabe operar máquinas na oficina.",
+        "wrongExplanation": "A Matriz de Habilidades continua sendo atualizada semestralmente para mapear competências técnicas e detectar SPOFs."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Em equipes universitárias com alta rotatividade (formaturas e estágios), escolher o sucessor um semestre antes e formalizar o Handover impede amnésia organizacional.",
+      "referenceNote": "Caderno 01 (Ficha 10) e Apostila Prática (Parte 1 — Item 10)"
+    }
+  },
+  {
+    "id": "guep-t04-q08",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "raci-bus-factor-treinamentos",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Na Matriz de Habilidades da oficina, a disciplina de Chicote/Crimpagem mostra apenas 1 membro Certificado e 1 em treino (meta >= 3). Qual decisão gerencial imediata essa matriz dispara?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Abolir o uso de conectores selados e retornar para emendas improvisadas sem crimpagem.",
+        "wrongExplanation": "Reduzir o padrão técnico compromete a confiabilidade da moto na chuva e vibração. A solução é ampliar o número de pessoas capacitadas."
+      },
+      {
+        "id": "b",
+        "text": "Transferir o único membro certificado de Chicote para a área de Aerodinâmica.",
+        "wrongExplanation": "Retirar o único especialista agravaria o SPOF e paralisaria completamente a montagem elétrica."
+      },
+      {
+        "id": "c",
+        "text": "Direcionar o próximo ciclo de Cross-Training para habilitar membros de outros subsistemas em crimpagem de chicote.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Reduzir a meta da Matriz de Habilidades para Bus Factor = 1 apenas nos subsistemas elétricos.",
+        "wrongExplanation": "Na auditoria 2027.1, Elétrica e Telemetria já sofriam com SPOF (CHI = 1, TEL = 1). A meta >= 3 é obrigatória para toda competência crítica."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A Matriz de Habilidades funciona como radar visual de risco humano. Quando um processo cai abaixo de 3 certificados, a equipe direciona o Cross-Training para eliminar o SPOF.",
+      "referenceNote": "Apostila Prática (Parte 1 — Matriz 5) e Caderno 01 (Ficha 10)"
+    }
+  },
+  {
+    "id": "guep-t05-q01",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é a diferença estrutural entre CAPEX e OPEX na gestão financeira da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "CAPEX e OPEX devem ficar no mesmo bolo contábil para simplificar o reembolso via PIX.",
+        "wrongExplanation": "Misturar os dois blocos causa o colapso financeiro clássico de gastar a verba de peças da AR3 em viagens de pista."
+      },
+      {
+        "id": "b",
+        "text": "CAPEX refere-se apenas a compras na USP, enquanto OPEX refere-se apenas a doações de patrocinadores.",
+        "wrongExplanation": "A divisão entre CAPEX e OPEX baseia-se na natureza do gasto (investimento patrimonial vs. custeio recorrente), não no canal de compra."
+      },
+      {
+        "id": "c",
+        "text": "CAPEX é usado somente em emergências de corrida, enquanto OPEX paga o maquinário pesado da oficina.",
+        "wrongExplanation": "Isso inverte os conceitos. Maquinário e peças duráveis são investimentos (CAPEX), enquanto inscrições, combustível e hospedagem são operação (OPEX)."
+      },
+      {
+        "id": "d",
+        "text": "CAPEX financia bens duráveis e peças da moto nova (AR3), enquanto OPEX cobre gastos recorrentes de operação e viagens de pista.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Separar CAPEX (patrimônio, moldes, sensores, peças da AR3) de OPEX (corridas, combustível, pneus, frete) impede que despesas recorrentes de pista consumam a verba da moto nova.",
+      "referenceNote": "Caderno 01 (Ficha 11) e Caderno 02 (Cap. 1 — Conflito 6)"
+    }
+  },
+  {
+    "id": "guep-t05-q02",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que o Gate Financeiro Mensal (G-FIN) verifica 30 dias antes de cada etapa da temporada?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Se o saldo em caixa conciliado cobre 100% do OPEX da etapa mais 20% a 25% de reserva, sem violar o centro de custo da AR3.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Se todos os membros já pagaram do próprio bolso os discos de corte usados no mês.",
+        "wrongExplanation": "O plano proíbe o 'fiado' e pagamentos pessoais de consumíveis, que devem ser cobertos pelo Fundo Rotativo."
+      },
+      {
+        "id": "c",
+        "text": "Se a DALMAK já entregou todas as chapas cortadas do próximo trimestre.",
+        "wrongExplanation": "Recebimento e conferência dimensional de chapas pertencem à Trilha B (Recebimento/QC), não ao Gate Financeiro G-FIN."
+      },
+      {
+        "id": "d",
+        "text": "Se a equipe já definiu qual piloto vencerá a bateria na etapa seguinte.",
+        "wrongExplanation": "G-FIN é uma trava orçamentária de viabilidade de viagem e compra, sem relação com previsão de resultado esportivo."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "O G-FIN impede que a equipe confirme viagens ou compras sem lastro real em caixa. Exigir OPEX integral mais contingência protege contra dívidas na metade do ano.",
+      "referenceNote": "Caderno 02 (Cap. 3 — G-FIN e Cap. 4.6 — Trilha F)"
+    }
+  },
+  {
+    "id": "guep-t05-q03",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Por que consumíveis baratos de oficina (discos, brocas, parafusos, argônio) são proibidos de depender do Canal Institucional USP (PCA/COCs)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque a universidade proíbe a entrada de parafusos e discos de corte adquiridos por verba pública.",
+        "wrongExplanation": "O problema não é proibição legal do item, mas a incompatibilidade entre a velocidade de consumo da oficina e os 60 a 120 dias de espera."
+      },
+      {
+        "id": "b",
+        "text": "Porque o trâmite burocrático institucional leva de 60 a 120 dias e é imprevisível, paralisando frentes inteiras e forçando fiado interno.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Porque consumíveis baratos não possuem código comercial nem fornecedor com nota fiscal.",
+        "wrongExplanation": "Parafusos e discos são itens comerciais padronizados (COTS) com ampla oferta; o gargalo é o rito de compra lenta."
+      },
+      {
+        "id": "d",
+        "text": "Porque o Fundo Rotativo só aceita pagar equipamentos caros como osciloscópios e dinamômetros.",
+        "wrongExplanation": "É o inverso: equipamentos caros e itens long-lead vão para PCA/COCs ou parcerias, enquanto consumíveis ágeis usam o Fundo Rotativo."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Na AR2, depender de COCs/PCA para consumíveis básicos travou a oficina e empurrou custos para o bolso dos alunos. A Trilha B separa itens rápidos no Fundo Rotativo com Kanban.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 12) e Caderno 01 (Ficha 13)"
+    }
+  },
+  {
+    "id": "guep-t05-q04",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Se o caixa entrar na Zona Vermelha 30 dias antes de uma etapa distante (como Itu ou Tuiuti, acima de 2.600 reais), qual decisão a Regra de Substituição impõe?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Transferir verba reservada da compra de peças da AR3 para pagar a viagem sem precisar de registro formal.",
+        "wrongExplanation": "Isso viola frontalmente a Blindagem de Centro de Custo, que proíbe desviar verba da AR3 sem aprovação formal em ata de diretoria."
+      },
+      {
+        "id": "b",
+        "text": "Ir para Itu mesmo sem saldo em caixa e parcelar os gastos nos cartões pessoais dos diretores.",
+        "wrongExplanation": "Endividar membros ou gerar dívidas na metade do ano é exatamente o colapso que o G-FIN elimina."
+      },
+      {
+        "id": "c",
+        "text": "Substituir operacionalmente a etapa cara por um dia de teste estruturado em Araraquara (frete de 358 reais), preservando o orçamento.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Cancelar todos os treinos e testes até o final do ano, devolvendo os patrocínios.",
+        "wrongExplanation": "Trocar uma etapa cara por teste próximo e econômico mantém a equipe ativa e entregando valor aos patrocinadores sem quebrar o caixa."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A auditoria de custos mostrou enorme diferença entre etapas distantes (Itu/Tuiuti) e Araraquara. Na Zona Vermelha, a substituição preserva o caixa para as etapas seguintes e para a AR3.",
+      "referenceNote": "Caderno 02 (Cap. 1 — Conflito 6 e Cap. 4.6 — Checklist Financeiro)"
+    }
+  },
+  {
+    "id": "guep-t05-q05",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 2,
+    "estimatedSeconds": 60,
+    "requiresCalculation": false,
+    "statement": "Como a decisão 'Make vs. Buy' e o uso de peças COTS otimizam o desempenho de uma equipe universitária de engenharia?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Substitui-se a lista de materiais (BOM) por compras aleatórias feitas apenas na semana da montagem.",
+        "wrongExplanation": "A análise Make vs. Buy ocorre logo após fechar a BOM em G1/G2, para direcionar cada item ao canal de compra adequado."
+      },
+      {
+        "id": "b",
+        "text": "Fabrica-se cada parafuso e rolamento na oficina da EESC para economizar 100% do orçamento de compras.",
+        "wrongExplanation": "Fabricar itens padronizados consome horas caras de torno/fresa e gera baixa confiabilidade frente a peças normalizadas."
+      },
+      {
+        "id": "c",
+        "text": "Compra-se a motocicleta inteira pronta de fábrica para evitar qualquer trabalho de projeto em CAD.",
+        "wrongExplanation": "O regulamento da competição exige projeto e construção próprios em áreas estruturais e funcionais; COTS aplica-se a componentes comerciais padrão."
+      },
+      {
+        "id": "d",
+        "text": "Compram-se itens padronizados de prateleira (parafusos, rolamentos, conectores) para focar o esforço de projeto e manufatura no que gera diferencial.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Usar peças COTS (Commercial Off-The-Shelf) economiza tempo, dinheiro e risco de falha. A engenharia da equipe concentra-se no chassi, geometria, powertrain e carenagem.",
+      "referenceNote": "Caderno 01 (Ficha 13 — Make vs. Buy e COTS)"
+    }
+  },
+  {
+    "id": "guep-t05-q06",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "De que forma o CRM de Patrocínio e os indicadores OTD (On-Time Delivery) se conectam à viabilidade técnica da AR3?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O CRM estrutura a captação e permutas que financiam o orçamento (22k a 28k reais), enquanto o OTD mede se peças e fornecedores chegam no prazo.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "O CRM substitui a engenharia de sistemas no controle de tolerâncias dos desenhos 2D.",
+        "wrongExplanation": "Tolerâncias 2D pertencem ao GD&T e PLM. O CRM gerencia o relacionamento comercial com patrocinadores e parceiros."
+      },
+      {
+        "id": "c",
+        "text": "O OTD mede apenas a velocidade máxima da moto na reta de Araraquara.",
+        "wrongExplanation": "OTD significa entrega no prazo combinado (On-Time Delivery), medindo pontualidade de manufatura e suprimentos, não velocidade em pista."
+      },
+      {
+        "id": "d",
+        "text": "O CRM restringe o acesso aos dados pessoais dos membros para atender à LGPD.",
+        "wrongExplanation": "Proteção de dados pessoais é feita por RBAC e pastas restritas no Drive, enquanto o CRM gerencia o funil de patrocínios."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Sem funil de patrocínio e permutas industriais organizados no CRM (SSOT), falta verba e corte a laser; sem OTD, a manufatura perde prazos invisivelmente.",
+      "referenceNote": "Caderno 01 (Ficha 12 — CRM, OKRs e OTD)"
+    }
+  },
+  {
+    "id": "guep-t05-q07",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "financas-suprimentos-canais",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Um gerente de subsistema propõe incluir um sensor importado de entrega demorada (Long-Lead) no Lote 2, mas pretende enviar o pedido pelo canal USP apenas em Junho. Por que o plano bloqueia essa decisão?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque sensores importados são proibidos de entrar na planilha de BOM da moto.",
+        "wrongExplanation": "Sensores importados são permitidos desde que respeitem o orçamento, a matriz de camadas e o lead time real de compra."
+      },
+      {
+        "id": "b",
+        "text": "Porque itens institucionais USP exigem 60 a 120 dias e devem ser disparados cedo (Fev–Abr); pedir em Junho estouraria a janela de Julho.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Porque o Gate G2 ocorre somente em Setembro, impedindo qualquer compra em Junho.",
+        "wrongExplanation": "O Gate G2 ocorre em Abril (S4), liberando o Lote 2 em Maio. O problema é usar um canal de 60 a 120 dias tarde demais."
+      },
+      {
+        "id": "d",
+        "text": "Porque a Trilha B proíbe a compra de qualquer componente eletrônico em toda a temporada.",
+        "wrongExplanation": "A Trilha B compra conectores e sensores no Lote 2, mas exige classificação prévia de canal compatível com o prazo do projeto."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Ignorar o Lead Time real é o erro número 1 de cronogramas universitários. Itens institucionais precisam sair no início do semestre (B.1) e nunca podem entrar no caminho crítico de montagem.",
+      "referenceNote": "Caderno 02 (Cap. 4.2 — B.1 e B.3) e Caderno 01 (Ficha 13)"
+    }
+  },
+  {
+    "id": "guep-t06-q01",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que significa adotar o princípio de SSOT (Single Source of Truth) nas planilhas administrativas da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Cada diretoria mantém sua própria cópia local da lista de membros e atualiza quando lembrar.",
+        "wrongExplanation": "Cópias locais independentes criam o caos de dados conflitantes entre RH e Financeiro, exatamente o oposto do SSOT."
+      },
+      {
+        "id": "b",
+        "text": "Salvar todos os arquivos do Drive em formato de imagem para impedir que sejam lidos.",
+        "wrongExplanation": "SSOT busca centralização e confiabilidade dos dados vivos, não conversão em imagens estáticas."
+      },
+      {
+        "id": "c",
+        "text": "Manter apenas uma planilha oficial por dado crítico, espelhada dinamicamente para outras visões via IMPORTRANGE.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Apagar planilhas antigas imediatamente sem seguir nenhuma tabela de guarda documental.",
+        "wrongExplanation": "O ciclo de guarda documental segue a Tabela de Temporalidade (ISO 15489-1) para arquivo morto ou descarte seguro, não exclusão aleatória."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A auditoria de >140 arquivos criou 4 planilhas SSOT (Membros, Fluxo de Caixa, CRM e Cronograma Master). Outras planilhas puxam dados por IMPORTRANGE sem digitação duplicada.",
+      "referenceNote": "Caderno 01 (Ficha 14 — SSOT)"
+    }
+  },
+  {
+    "id": "guep-t06-q02",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é a função prática do modelo RBAC (Controle de Acesso Baseado em Papel) combinado com a LGPD no Google Drive da equipe?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Liberar acesso de edição total a toda a pasta do Drive para qualquer membro recém-chegado.",
+        "wrongExplanation": "Acesso irrestrito viola o Menor Privilégio e expõe dados sensíveis (CPF, RG, saúde) a vazamentos e exclusões acidentais."
+      },
+      {
+        "id": "b",
+        "text": "Substituir o uso de Nota Fiscal nos formulários de reembolso financeiro.",
+        "wrongExplanation": "Nota Fiscal anexada é uma trava Poka-Yoke financeira e não tem relação com remoção de controles de acesso."
+      },
+      {
+        "id": "c",
+        "text": "Proibir o uso de datas no padrão AAAA-MM-DD nos nomes dos documentos oficiais.",
+        "wrongExplanation": "O padrão ISO 8601 (AAAA-MM-DD) é incentivado para manter arquivos em ordem cronológica, não proibido."
+      },
+      {
+        "id": "d",
+        "text": "Restringir o acesso a cada pasta pelo cargo (Menor Privilégio) e isolar dados pessoais sensíveis em pastas restritas.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "RBAC define permissões (Leitor, Comentador, Colaborador, Gestor) conforme a função real, nunca por amizade. Dados de CPF, RG e fichas médicas ficam isolados em pastas _RESTRITO/_CONFID.",
+      "referenceNote": "Caderno 01 (Ficha 14 — RBAC e LGPD)"
+    }
+  },
+  {
+    "id": "guep-t06-q03",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Por que a nova árvore de pastas do Drive limita cada nível a 5 a 9 pastas (Lei de Miller) e no máximo 3 níveis de profundidade?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque o cérebro humano localiza informações rápido dentro dessa faixa; árvores profundas geram arquivos perdidos e duplicados.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Porque o Google Drive bloqueia tecnicamente a criação da décima pasta em qualquer diretório.",
+        "wrongExplanation": "Não existe trava técnica do Google para 10 pastas; o limite vem da psicologia cognitiva humana."
+      },
+      {
+        "id": "c",
+        "text": "Para impedir que desenhos CAD pesados sejam sincronizados no servidor da equipe.",
+        "wrongExplanation": "Arquivos CAD nativos do Creo são mantidos fora do Google Drive (em Windchill/NAS/Git LFS) por questões de corrupção de referências, não pela Lei de Miller."
+      },
+      {
+        "id": "d",
+        "text": "Para forçar todos os membros a guardarem documentos apenas em contas pessoais.",
+        "wrongExplanation": "Contas pessoais destroem o SSOT; todos os arquivos oficiais devem morar no Drive institucional organizado."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Quando um diretório tem dezenas de pastas ou seis subníveis, ninguém encontra o arquivo oficial e cria uma cópia nova. A Lei de Miller (7 +/- 2) mantém a navegação previsível.",
+      "referenceNote": "Caderno 01 (Ficha 14 — Lei de Miller)"
+    }
+  },
+  {
+    "id": "guep-t06-q04",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual é o risco real mitigado pela técnica de 'Red Teaming' aplicada aos processos administrativos e de viagem internacional?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Pintar todas as caixas de transporte de vermelho para facilitar a visualização no aeroporto.",
+        "wrongExplanation": "Red Teaming é uma técnica de simulação adversarial e teste de estresse de planos, não uma regra de cor física."
+      },
+      {
+        "id": "b",
+        "text": "Simular cenários de crise extremos de propósito antes da aprovação para descobrir falhas ocultas antes que ocorram de verdade.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Demitir os membros responsáveis pelo processo caso o plano apresente alguma vulnerabilidade.",
+        "wrongExplanation": "O teste busca fortalecer o sistema antes da crise, em total alinhamento com a Cultura Blameless."
+      },
+      {
+        "id": "d",
+        "text": "Eliminar a exigência de documentos alfandegários usando apenas declarações verbais no embarque.",
+        "wrongExplanation": "O Red Teaming Aduaneiro justamente identificou a necessidade rigorosa de ATA Carnet, NCM, UN38.3 e ISPM-15."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Red Teaming tenta 'quebrar' o próprio plano simulando situações extremas (como auditoria em 48h, bloqueio na alfândega ou perda de celular), criando travas antes da crise real.",
+      "referenceNote": "Caderno 01 (Ficha 19 — Red Teaming e Ficha 15)"
+    }
+  },
+  {
+    "id": "guep-t06-q05",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "No preparo da expedição internacional para a MotoStudent (Espanha), qual combinação de falhas documentais pode reter a moto e as baterias na alfândega?",
+    "media": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Expedicao 3-6 Meses Antes\"] --> B[\"ATA Carnet + NCM + Packing List\"]\n  A --> C[\"Certificado UN38.3 Baterias Litio\"]\n  A --> D[\"Caixa Madeira Carimbo ISPM-15\"]\n  B --> E[\"Desembaraco Sem Multa ou Retencao\"]\n  C --> E\n  D --> E",
+      "caption": "Requisitos aduaneiros integrados para evitar retenção da carga internacional."
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Deixar os desenhos nativos do Creo fora do Google Drive para evitar corrupção de arquivos.",
+        "wrongExplanation": "Manter arquivos CAD pesados em armazenamento adequado é boa prática de PLM, sem impacto na alfândega."
+      },
+      {
+        "id": "b",
+        "text": "Usar o padrão de datas AAAA-MM-DD nos nomes dos arquivos digitais salvos no Drive da equipe.",
+        "wrongExplanation": "Datas ISO 8601 ajudam na organização digital e não causam retenção aduaneira."
+      },
+      {
+        "id": "c",
+        "text": "Enviar bateria de lítio sem certificado UN38.3/DG ou usar caixote de madeira sem tratamento fitossanitário ISPM-15 e sem ATA Carnet.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Incluir uma Commercial Invoice detalhada e o Packing List com peso e dimensões exatos de cada caixa.",
+        "wrongExplanation": "Commercial Invoice detalhada e Packing List exato são exigências obrigatórias que evitam bloqueios, não causas de retenção."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Baterias de lítio exigem certificação UN38.3, madeira exige carimbo ISPM-15 contra pragas e admissão temporária sem imposto exige ATA Carnet preparado com 3 a 6 meses de antecedência.",
+      "referenceNote": "Caderno 01 (Ficha 15 — Logística Aduaneira)"
+    }
+  },
+  {
+    "id": "guep-t06-q06",
+    "subjectId": "governanca_financas_pessoas",
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Para que serve a Tabela de Temporalidade baseada na norma ISO 15489-1 no arquivo administrativo da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para calcular os fatores FDA e IMO de cada semana letiva da USP.",
+        "wrongExplanation": "FDA e IMO pertencem ao cronograma de capacidade CCPM, não à gestão de ciclo de vida de documentos administrativos."
+      },
+      {
+        "id": "b",
+        "text": "Para ordenar os portões de decisão G0 a G6 no calendário da temporada.",
+        "wrongExplanation": "A sequência de Stage-Gates é definida pelo Modelo V e pela Matriz Mestre de Stage-Gates, não por temporalidade arquivística."
+      },
+      {
+        "id": "c",
+        "text": "Para medir o tempo de cura das resinas usadas na laminação das carenagens.",
+        "wrongExplanation": "Tempos de cura de compósitos são registrados na Ficha de Laminação (Layup Sheet), não na norma ISO 15489-1."
+      },
+      {
+        "id": "d",
+        "text": "Para definir objetivamente por quantos anos cada tipo de documento (notas fiscais, atas, contratos) fica ativo, vai para arquivo morto ou é descartado.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Sem regra clara de guarda, o Drive acumula lixo histórico ou apaga comprovantes fiscais necessários. A ISO 15489-1 define prazos objetivos de retenção e descarte seguro.",
+      "referenceNote": "Caderno 01 (Ficha 14 — ISO 15489-1)"
+    }
+  },
+  {
+    "id": "guep-t07-q01",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é o princípio central da Cultura Blameless (Post-Mortem sem culpa) adotada no diagnóstico da AR1 e da AR2?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Investigar qual barreira, checklist ou regra do sistema falhou para que o erro acontecesse, em vez de punir ou humilhar pessoas.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Fingir que o erro não aconteceu para manter o clima amigável na reunião semanal.",
+        "wrongExplanation": "Cultura Blameless não ignora falhas; pelo contrário, usa fatos e medições rigorosas para corrigir o processo definitivamente."
+      },
+      {
+        "id": "c",
+        "text": "Impedir que qualquer membro registre falhas de oficina em relatórios pós-evento.",
+        "wrongExplanation": "O Post-Mortem incentiva o registro transparente em até 7 dias justamente porque os membros perdem o medo de retaliação."
+      },
+      {
+        "id": "d",
+        "text": "Transferir a culpa de todos os problemas da oficina exclusivamente para fornecedores externos.",
+        "wrongExplanation": "Apontar culpados externos também é caça às bruxas. O foco é corrigir controles internos como recebimento, conferência e CAD."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Quando a equipe busca culpados, os membros escondem erros por medo e o processo falho repete o problema no semestre seguinte. Analisar barreiras gera transparência e correção real.",
+      "referenceNote": "Caderno 01 (Ficha 16) e Apostila Prática (Parte 1 — Item 1)"
+    }
+  },
+  {
+    "id": "guep-t07-q02",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Para que serve o cálculo do RPN (Severidade x Ocorrência x Detecção) na matriz FMEA antes de fabricar uma peça?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para calcular o preço final de venda da motocicleta após a competição.",
+        "wrongExplanation": "FMEA e RPN avaliam risco técnico de falhas de projeto ou processo, não precificação comercial."
+      },
+      {
+        "id": "b",
+        "text": "Para ordenar matematicamente os modos de falha mais críticos e atacar primeiro o que ameaça segurança, pista ou cronograma.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Para definir a ordem alfabética das siglas no glossário da equipe.",
+        "wrongExplanation": "O glossário segue ordem alfabética por área temática, sem relação com análise de risco."
+      },
+      {
+        "id": "d",
+        "text": "Para substituir a inspeção dimensional das peças após a chegada na oficina.",
+        "wrongExplanation": "O FMEA frequentemente cria inspeções e barreiras preventivas justamente para derrubar a nota de Detecção (D)."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Com tempo e dinheiro limitados, é impossível resolver cem problemas ao mesmo tempo. O RPN ranqueia riscos sem achismo, exigindo bloqueio preventivo nos itens do topo.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 3) e Caderno 01 (Ficha 18)"
+    }
+  },
+  {
+    "id": "guep-t07-q03",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Na análise da AR2, a equipe precisou refazer a sangria do freio porque entrou ar no circuito. Como o Diagrama de Ishikawa (6M) evita uma conclusão rasa como 'defeito da pinça'?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Ele atribui automaticamente a falha à pessoa que tocou na pinça por último.",
+        "wrongExplanation": "Ishikawa 6M integrado à Cultura Blameless investiga falhas de método, suporte e comunicação, nunca culpados individuais."
+      },
+      {
+        "id": "b",
+        "text": "Ele limita a investigação apenas ao custo financeiro do fluido de freio DOT 4.",
+        "wrongExplanation": "O diagrama 6M investiga causas técnicas e operacionais abrangentes, não apenas custo de material."
+      },
+      {
+        "id": "c",
+        "text": "Ele obriga a checar as 6 famílias (Método, Máquina, Material, Mão de Obra, Medida e Meio) revelando que o conjunto foi deixado invertido sem suporte.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Ele recomenda comprar seis pinças reservas para trocar sempre que houver ar no sistema.",
+        "wrongExplanation": "Trocar pinças seria apenas paliativo caro sobre o sintoma, deixando o método falho intacto."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Separar causas nas 6 caixas (6M) impede parar na superfície do sintoma. No caso do freio, revelou falha de Método e Meio/Comunicação (falta de suporte vertical e etiqueta 'NÃO INVERTER').",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 2) e Caderno 01 (Ficha 17)"
+    }
+  },
+  {
+    "id": "guep-t07-q04",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "No FMEA, por que imprimir um quadrado de calibração de 50x50 mm na folha 1:1 e conferi-lo com paquímetro reduz drasticamente o risco da planificação de tubos?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque altera a escala da impressora automaticamente para compensar erros do CAD.",
+        "wrongExplanation": "O quadrado não corrige a impressora sozinho. Ele funciona apenas como referência visual e dimensional de conferência imediata."
+      },
+      {
+        "id": "b",
+        "text": "Porque elimina a necessidade de usar solda TIG ou gabaritos na montagem do quadro.",
+        "wrongExplanation": "O quadrado 50x50 mm protege a etapa de corte/planificação, mas não substitui gabaritos nem soldagem."
+      },
+      {
+        "id": "c",
+        "text": "Porque reduz a Severidade (S) física de um tubo cortado errado na estrutura do chassi.",
+        "wrongExplanation": "A gravidade de cortar um chassi errado (Severidade S) continua alta; o que muda radicalmente é a facilidade de detectar o erro antes (D)."
+      },
+      {
+        "id": "d",
+        "text": "Porque torna o erro imediatamente perceptível antes de cortar aço, derrubando o fator de Detecção (D) de alto para mínimo.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Na AR2, ninguém notava a olho nu que a impressão 2D estava fora da escala 1:1 (D = 7). Medir um quadrado 50x50 mm antes de colar no tubo derruba D para 1, bloqueando o erro a custo zero.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 3 e Matriz 2)"
+    }
+  },
+  {
+    "id": "guep-t07-q05",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 2,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "O Prompt Mestre de consolidação da Apostila Prática proíbe recomendações genéricas como 'melhorar comunicação'. Qual conjunto de elementos toda ação corretiva deve conter?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "O QUÊ fazer, QUAL artefato criar, QUEM é o dono (cargo), QUANDO validar (Gate) e COMO medir (KPI numérico).",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Apenas o nome do culpado pelo atraso e uma frase motivacional para o grupo.",
+        "wrongExplanation": "Isso viola tanto a Cultura Blameless quanto a exigência de verificabilidade objetiva do plano."
+      },
+      {
+        "id": "c",
+        "text": "Somente uma estimativa aproximada de quantas horas a tarefa pode durar no semestre.",
+        "wrongExplanation": "Duração sem dono, entregável concreto, portão de validação e KPI continua sendo uma intenção vaga."
+      },
+      {
+        "id": "d",
+        "text": "A lista completa de siglas do Caderno 01 anexada ao final da ata da reunião.",
+        "wrongExplanation": "Anexar o glossário não transforma uma recomendação genérica em ação executável e auditável."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Recomendações vagas não permitem auditar se a melhoria funcionou. Exigir ação, artefato, cargo dono, Gate de verificação e KPI numérico garante execução real.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 13 e Parte 2 — Seção 2)"
+    }
+  },
+  {
+    "id": "guep-t07-q06",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Durante um Post-Mortem, um membro registra: 'O chicote atrasou porque o responsável de Elétrica esqueceu de avisar o Chassi'. Como transformar esse registro para o padrão Blameless + Causa Raiz?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Registrar: 'O responsável de Elétrica precisa ter mais atenção nas próximas reuniões gerais'.",
+        "wrongExplanation": "Pedir 'mais atenção' ainda culpa o indivíduo e cai em recomendação genérica sem barreira de processo."
+      },
+      {
+        "id": "b",
+        "text": "Registrar: 'Falta de contrato de interface (ICD) assinado e reunião semanal de interfaces entre Elétrica e Chassi antes do Gate CDR'.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Registrar: 'O chicote atrasou porque a moto é complexa demais para a equipe'.",
+        "wrongExplanation": "Isso é fatalismo vago que não identifica nenhuma barreira corrigível (como ICD, Matriz N² ou Gate)."
+      },
+      {
+        "id": "d",
+        "text": "Apagar o registro do atraso da ata para preservar a imagem da diretoria.",
+        "wrongExplanation": "Ocultar dados impede o aprendizado institucional e repete o erro na geração seguinte."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "A transformação Blameless remove o nome ou culpa pessoal e pergunta qual barreira faltou. Assim, o problema vira ausência de ICD congelado e de checagem na Matriz N².",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 1 e Parte 2 — Seção 2)"
+    }
+  },
+  {
+    "id": "guep-t07-q07",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "blameless-causa-raiz-fmea",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "No FMEA, um item tem Severidade S = 10 (risco de queda do piloto), mas O = 1 e D = 1 geram RPN baixo. Por que ele ainda exige atenção especial?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque um RPN igual a 10 é matematicamente maior que um RPN igual a 448.",
+        "wrongExplanation": "O RPN de 10 é menor que 448; a prioridade nesse caso vem da Severidade extrema (S = 10), não do produto numérico."
+      },
+      {
+        "id": "b",
+        "text": "Porque qualquer item com O = 1 deve ser fabricado sem desenho 2D nem checklist de inspeção.",
+        "wrongExplanation": "Itens críticos de segurança (Classe A) nunca dispensam desenho, inspeção ou trava mecânica."
+      },
+      {
+        "id": "c",
+        "text": "Porque a norma AIAG-VDA também avalia Severidade crítica (S >= 9) independentemente do produto RPN baixo, protegendo a vida do piloto.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Porque itens com S = 10 devem ser removidos do FMEA para não assustar os calouros.",
+        "wrongExplanation": "Riscos severos precisam de visibilidade máxima e bloqueios preventivos obrigatórios, nunca ocultação."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "O produto RPN sozinho pode esconder um risco letal se O e D forem baixos. Por isso, o plano ataca tanto os maiores RPNs quanto qualquer item com Severidade crítica (S >= 9).",
+      "referenceNote": "Caderno 01 (Ficha 18) e Apostila Prática (Parte 1 — Item 3)"
+    }
+  },
+  {
+    "id": "guep-t08-q01",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que é um dispositivo 'Poka-Yoke' no contexto da oficina e das planilhas da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Um fundo financeiro usado para comprar ferramentas novas no final do ano.",
+        "wrongExplanation": "Compras ágeis de consumíveis são feitas pelo Fundo Rotativo, não pelo conceito de Poka-Yoke."
+      },
+      {
+        "id": "b",
+        "text": "Um discurso semanal pedindo para todos os membros prestarem mais atenção na bancada.",
+        "wrongExplanation": "Pedir atenção falha quando as pessoas estão cansadas em semana de provas; Poka-Yoke substitui atenção por travas objetivas."
+      },
+      {
+        "id": "c",
+        "text": "Um software de simulação aerodinâmica em fluidos usado antes do Gate CDR.",
+        "wrongExplanation": "Simulação de fluidos é CFD no Creo Flow Analysis, não um dispositivo à prova de erros."
+      },
+      {
+        "id": "d",
+        "text": "Uma trava física ou digital que torna impossível — ou imediatamente óbvio — cometer um erro por distração.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Poka-Yoke ('à prova de erros') bloqueia falhas humanas antes que causem dano: encaixes assimétricos no gabarito, conectores codificados ou formulário que bloqueia PIX sem Nota Fiscal.",
+      "referenceNote": "Caderno 01 (Ficha 19 — Poka-Yoke)"
+    }
+  },
+  {
+    "id": "guep-t08-q02",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Como funciona o sistema de Kanban Físico com 'Cartão Vermelho' na oficina da Guepardo?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Quando qualquer consumível atinge 30% do estoque, o cartão vermelho vai para o quadro e dispara reposição em 24h pelo Fundo Rotativo.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Quando o último parafuso acaba totalmente, um membro compra com o próprio dinheiro e cobra depois.",
+        "wrongExplanation": "Esperar zerar e pagar do próprio bolso é exatamente a falha antiga que parava a oficina."
+      },
+      {
+        "id": "c",
+        "text": "O cartão vermelho proíbe qualquer membro de usar a máquina de solda TIG durante o mês inteiro.",
+        "wrongExplanation": "O cartão vermelho é um gatilho visual de reposição de estoque, não uma proibição de uso de máquinas."
+      },
+      {
+        "id": "d",
+        "text": "O cartão vermelho é enviado para a USP solicitando abertura de edital PCA de 120 dias.",
+        "wrongExplanation": "Consumíveis do Kanban são repostos rapidamente via Fundo Rotativo em 24h, nunca via edital lento."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "O Kanban visual garante reposição antes da falta crítica. Aos 30% de estoque, o cartão vermelho aciona o Financeiro para repor discos, brocas ou argônio antes que a baia pare.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 11) e Caderno 01 (Ficha 20)"
+    }
+  },
+  {
+    "id": "guep-t08-q03",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Pela Teoria das Restrições (TOC), por que acelerar a usinagem de peças secundárias não antecipa a entrega da moto se a fila de solda TIG/MIG estiver travada?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque peças secundárias não precisam passar por inspeção dimensional antes da montagem.",
+        "wrongExplanation": "Mesmo peças mais simples têm controle proporcional; a questão central da TOC é o limite imposto pelo recurso gargalo."
+      },
+      {
+        "id": "b",
+        "text": "Porque a velocidade de um sistema produtivo inteiro é ditada pelo seu maior gargalo; otimizar fora dele só gera estoque parado.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Porque a solda TIG só pode ser executada depois que a carenagem de fibra estiver pintada.",
+        "wrongExplanation": "A carenagem entra na montagem final após a estrutura; isso não altera a lógica da restrição da solda."
+      },
+      {
+        "id": "d",
+        "text": "Porque a Teoria das Restrições proíbe o uso de torno e fresa enquanto houver chassi na oficina.",
+        "wrongExplanation": "A TOC não proíbe usar outras máquinas; ela orienta o PCP a subordinar o ritmo e proteger o gargalo principal."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Na oficina da Guepardo, a fila de solda e a usinagem CNC são gargalos clássicos protegidos pela TOC e pelo buffer FB-OFC. Garantir que o gargalo nunca pare dita o ritmo real da entrega.",
+      "referenceNote": "Caderno 01 (Ficha 20 — TOC)"
+    }
+  },
+  {
+    "id": "guep-t08-q04",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Como a 'Curva ABC de Criticidade' trabalha junto com a 'Regra da Proporcionalidade' no controle de produção (PCP)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Exige exatamente o mesmo volume de papelada e ensaios não destrutivos tanto para um suporte de freio quanto para uma arruela comum.",
+        "wrongExplanation": "Aplicar rigor máximo em peças triviais gera burocracia inútil e faz o time odiar a gestão, violando a Regra da Proporcionalidade."
+      },
+      {
+        "id": "b",
+        "text": "Classifica os membros da equipe entre novatos (C), intermediários (B) e veteranos (A) para divisão de salários.",
+        "wrongExplanation": "A Curva ABC aplica-se às peças da BOM por impacto em segurança, prazo e custo, não à classificação salarial de estudantes."
+      },
+      {
+        "id": "c",
+        "text": "Peças Classe A (estruturais/segurança) recebem Part Traveller, WPS e QC rigoroso; peças Classe C (comuns) seguem controle simplificado.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Determina que peças Classe A sejam compradas somente pelo edital lento da USP sem inspeção na chegada.",
+        "wrongExplanation": "Peças Classe A são críticas e exigem inspeção rigorosa no recebimento e canal compatível com o cronograma."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A Regra da Proporcionalidade adapta o peso do processo ao risco. Peças Classe A levam rastreabilidade total (Part Traveller, WPS, RNC); peças Classe C evitam burocracia desnecessária.",
+      "referenceNote": "Caderno 01 (Fichas 21 e 22)"
+    }
+  },
+  {
+    "id": "guep-t08-q05",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual erro histórico da AR2 motivou a criação da 'Regra do Paquímetro no Recebimento' e da compra com 'Sobremetal Padronizado' na Trilha B?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Medir o estoque de argônio usando o paquímetro digital antes de ligar a tocha TIG.",
+        "wrongExplanation": "O paquímetro confere espessura de chapa e diâmetro/parede de tubos na chegada, não o volume de gás em cilindros."
+      },
+      {
+        "id": "b",
+        "text": "Comprar tubos em excesso que dobraram a velocidade da montagem elétrica na oficina.",
+        "wrongExplanation": "O erro da AR2 foi falta de conferência na entrada e falta de sobremetal na fixação, causando folgas e peças perdidas."
+      },
+      {
+        "id": "c",
+        "text": "Aplicar etiqueta indelével com Código da Peça em todos os tubos cortados, misturando subsistemas.",
+        "wrongExplanation": "Etiquetagem indelével e Kitting em caixas fechadas foram criados justamente como solução contra a mistura de peças na bancada."
+      },
+      {
+        "id": "d",
+        "text": "Receber chapa de 2 mm quando o gabarito pedia 3 mm e enviar tarugos curtos demais para fixação na castanha do torno.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Na AR2, chapa 2 mm entrou como 3 mm e tubos cortados sem identificação viraram mistério na bancada. Conferir no ato da chegada e comprar +15 mm no comprimento/+2 a 3 mm no diâmetro evita sucata.",
+      "referenceNote": "Caderno 02 (Cap. 4.2 — Checklist Anti-Falhas Trilha B)"
+    }
+  },
+  {
+    "id": "guep-t08-q06",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Na sexta-feira antes da inspeção final de um conjunto estrutural, o QC detecta um desalinhamento fora de tolerância. Pela regra 'Qualidade > Prazo', qual deve ser a conduta da Diretoria de Manufatura?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Abrir Relatório de Não-Conformidade (RNC), reter a peça e exercer a autoridade de replanejar o prazo em até 48h.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Forçar a montagem da peça desalinhada para cumprir a meta da semana no cronograma.",
+        "wrongExplanation": "Forçar encaixes e liberar peça fora de tolerância para 'bater data' é expressamente proibido pela regra Qualidade > Prazo."
+      },
+      {
+        "id": "c",
+        "text": "Descartar o Part Traveller para que o desvio não apareça na auditoria do Gate.",
+        "wrongExplanation": "Ocultar registros destrói a rastreabilidade e coloca uma falha estrutural na pista."
+      },
+      {
+        "id": "d",
+        "text": "Punir o operador responsável com suspensão da oficina sem investigar a causa raiz.",
+        "wrongExplanation": "A equipe segue a Cultura Blameless: trata a não-conformidade tecnicamente (retrabalho, descarte ou aceite por engenharia) e busca a causa raiz."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "A regra inegociável Qualidade > Prazo autoriza formalmente a Diretoria de Manufatura a replanejar prazos em 48h, mas veta liberar peça torta. A RNC define retrabalho, descarte ou aceite.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 11 e Seção 3.7)"
+    }
+  },
+  {
+    "id": "guep-t08-q07",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Qual é a razão prática de exigir Kitting completo (100% dos materiais separados em caixa fechada) antes de iniciar a montagem de um subsistema?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Garante que peças de diferentes subsistemas fiquem misturadas na mesma bancada para economizar espaço.",
+        "wrongExplanation": "O Kitting existe exatamente para separar os kits por subsistema em caixas identificadas e acabar com a mistura na bancada."
+      },
+      {
+        "id": "b",
+        "text": "Evita começar a montar o chassi no sábado e descobrir no meio do processo que faltam buchas ou parafusos.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Dispensa a necessidade de conferir dimensões de matéria-prima na chegada do fornecedor.",
+        "wrongExplanation": "A inspeção de recebimento (QC) ocorre antes de fechar o kit; o Kitting trava a abertura da montagem se algum item faltar."
+      },
+      {
+        "id": "d",
+        "text": "Substitui o uso de Procedimentos Operacionais Padrão (POPs) durante a soldagem.",
+        "wrongExplanation": "Kitting organiza os materiais antes do início; POP e WPS orientam como executar a tarefa crítica com segurança e qualidade."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Montar com kit incompleto gera paradas improdutivas, improvisos e mistura de peças. A subetapa B.4 só libera a montagem de Julho (G4) quando 100% dos kits estão recebidos e conferidos.",
+      "referenceNote": "Caderno 01 (Ficha 21 — Kitting) e Caderno 02 (Cap. 4.2 — B.4)"
+    }
+  },
+  {
+    "id": "guep-t08-q08",
+    "subjectId": "qualidade_lean_oficina",
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "O programa EHS (NR-06, NR-12 e FISPQ) exige certificação já no Dia 1 do PSel. Por que máscaras PFF2/P3 e respiradores são obrigatórios na laminação?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para cumprir apenas uma formalidade burocrática antes de iniciar o processo de compra institucional.",
+        "wrongExplanation": "EHS não é papelada decorativa; trata-se de proteção física real contra acidentes mecânicos e exposição química tóxica."
+      },
+      {
+        "id": "b",
+        "text": "Para permitir que calouros operem torno e fresa sem acompanhamento de nenhum operador experiente.",
+        "wrongExplanation": "O treinamento EHS habilita o ingresso seguro, mas máquinas exigem certificação prática e supervisão até a emissão da carteirinha."
+      },
+      {
+        "id": "c",
+        "text": "Para proteger vidas na oficina contra riscos de máquinas (NR-12) e poeiras/vapores tóxicos de compósitos e resinas (FISPQ).",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Para substituir os equipamentos de proteção individual por travas digitais em planilhas do Drive.",
+        "wrongExplanation": "Travas digitais protegem dados financeiros; na oficina física, EPIs adequados (óculos, luvas, máscara PFF2/P3) são insubstituíveis."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Lixar fibra de vidro/carbono e manipular resinas sem proteção gera riscos respiratórios graves, assim como operar máquinas sem NR-12. Nenhum bixo passa no Gate Trainee sem EHS assinado.",
+      "referenceNote": "Caderno 01 (Ficha 22 — EHS) e Apostila Prática (Seção 3.5)"
+    }
+  },
+  {
+    "id": "guep-t09-q01",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que representa o lado esquerdo (descida) e o lado direito (subida) do Modelo V (V-Model) aplicado ao desenvolvimento da AR3?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "A descida representa apenas compras na USP e a subida representa o cálculo de patrocínios.",
+        "wrongExplanation": "Compras e patrocínios pertencem às Trilhas B e F; o Modelo V conecta requisitos de engenharia à verificação e validação física."
+      },
+      {
+        "id": "b",
+        "text": "A descida vai do projeto geral até o desenho de peças. A subida vai do controle de peças até a pista, sem ligação entre fases.",
+        "wrongExplanation": "O Modelo V amarra horizontalmente cada fase da descida a uma prova específica na subida (requisitos com pista, interfaces com integração)."
+      },
+      {
+        "id": "c",
+        "text": "A descida ocorre no segundo semestre e a subida ocorre somente após o término da competição.",
+        "wrongExplanation": "A descida de projeto (G0–G2) ocorre no primeiro semestre, enquanto fabricação e validação em subida (G4–G6) ocorrem de Julho a Setembro."
+      },
+      {
+        "id": "d",
+        "text": "A descida vai dos requisitos do regulamento ao projeto detalhado; na base ocorre a fabricação e a subida verifica peça, moto e pista.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "No Modelo V, cada etapa de projeto na descida (SRR -> PDR -> CDR) tem uma prova correspondente na subida. Isso conecta requisitos diretamente aos testes em pista.",
+      "referenceNote": "Caderno 01 (Ficha 23 — Modelo V)"
+    }
+  },
+  {
+    "id": "guep-t09-q02",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Qual é a função do 'Master Skeleton' e dos 'Hardpoints' no projeto Top-Down da motocicleta?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Centralizar em um único arquivo CAD pai as coordenadas travadas e zonas de exclusão que comandam todos os subsistemas.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Permitir que cada subsistema escolha seus próprios pontos de fixação sem consultar os vizinhos.",
+        "wrongExplanation": "Desenhar isolado é o oposto do Top-Down Design e causou os choques de interface da AR2."
+      },
+      {
+        "id": "c",
+        "text": "Substituir os desenhos 2D com tolerâncias na etapa de corte a laser.",
+        "wrongExplanation": "O Master Skeleton trava geometria global; os desenhos 2D com GD&T continuam obrigatórios no Gate CDR."
+      },
+      {
+        "id": "d",
+        "text": "Servir como arquivo decorativo criado somente após a soldagem do chassi.",
+        "wrongExplanation": "O Master Skeleton nasce no início (Gate G0) para comandar todas as peças, nunca depois da soldagem."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "O Master Skeleton trava eixos, pivô da balança, caixa de direção, suportes de motor e Keep-Out Zones em G0. Assim, todos os subsistemas projetam sobre as mesmas referências.",
+      "referenceNote": "Caderno 01 (Ficha 26) e Apostila Prática (Parte 1 — Item 4)"
+    }
+  },
+  {
+    "id": "guep-t09-q03",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Como a 'Matriz N² (N-Quadrado)' e o 'ICD (Documento de Controle de Interfaces)' evitam que um subsistema gere retrabalho no vizinho?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Eliminando a comunicação entre os gerentes para que ninguém altere os planos uns dos outros.",
+        "wrongExplanation": "As ferramentas estruturam reuniões semanais de 20 minutos e contratos formais entre gerentes, em vez de isolar as áreas."
+      },
+      {
+        "id": "b",
+        "text": "Mapeando todas as fronteiras (emissor x receptor) e formalizando folgas, fixações e cargas em contratos assinados antes do corte.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Calculando automaticamente o orçamento de patrocínio necessário para a temporada.",
+        "wrongExplanation": "Matriz N² e ICD tratam de fronteiras físicas, elétricas e térmicas entre subsistemas, não de captação financeira."
+      },
+      {
+        "id": "d",
+        "text": "Transferindo toda a responsabilidade de integração exclusivamente para a equipe de Aerodinâmica.",
+        "wrongExplanation": "Todos os subsistemas assinam a Matriz N² sob arbitragem da área horizontal de Projeto (PRJ)."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Na Matriz N², a linha indica quem emite o requisito e a coluna quem sofre o impacto. As células fora da diagonal geram contratos ICD (ex.: folga térmica >= 15 mm do escape para chicotes).",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 4 e Matriz 3) e Caderno 01 (Ficha 26)"
+    }
+  },
+  {
+    "id": "guep-t09-q04",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "No controle de versões (PLM Enxuto), por que existe a regra absoluta que proíbe fabricar qualquer peça a partir de arquivo enviado por WhatsApp?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque o WhatsApp reduz a resolução geométrica dos arquivos STEP e DXF.",
+        "wrongExplanation": "O problema não é compressão do arquivo, mas a perda de controle de versão e rastreabilidade fora do SSOT."
+      },
+      {
+        "id": "b",
+        "text": "Porque o regulamento da MotoStudent proíbe o uso de aplicativos de mensagens na universidade.",
+        "wrongExplanation": "Trata-se de uma regra interna de PLM e qualidade da Guepardo para evitar usinar arquivos obsoletos."
+      },
+      {
+        "id": "c",
+        "text": "Porque apenas a pasta oficial de liberação (RELEASED_FOR_MANUFACTURING) garante a revisão congelada e aprovada após o CDR.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Porque todos os desenhos devem ser entregues exclusivamente em papel desenhado à mão na oficina.",
+        "wrongExplanation": "Os desenhos 2D e DXFs são gerados em CAD e mantidos na pasta oficial do Drive institucional."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Na AR2, arquivos obsoletos enviados por mensagens foram cortados na oficina gerando peças incompatíveis. No PLM enxuto, só se fabrica o que está em estado REL na pasta oficial.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 7) e Caderno 01 (Ficha 24)"
+    }
+  },
+  {
+    "id": "guep-t09-q05",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual é a diferença entre uma peça que funciona perfeitamente no CAD e uma peça aprovada por DFMA e GD&T?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Peças aprovadas por DFMA/GD&T têm massa exatamente igual a zero nas simulações.",
+        "wrongExplanation": "Massa real é controlada pelo Mass Budget; DFMA e GD&T garantem fabricabilidade, montagem e tolerâncias reais."
+      },
+      {
+        "id": "b",
+        "text": "GD&T aplica-se apenas à pintura final da carenagem e não aos desenhos mecânicos.",
+        "wrongExplanation": "GD&T (ASME Y14.5) e ISO 273/286 definem tolerâncias geométricas, furos passantes e ajustes de rolamentos nos desenhos 2D."
+      },
+      {
+        "id": "c",
+        "text": "DFMA e GD&T eliminam a necessidade de conferir parafusos comerciais no catálogo antes do corte.",
+        "wrongExplanation": "Pelo contrário, o checklist de DFMA obriga auditar todos os furos e eixos contra catálogo comercial (evitando cota exótica como furo de 27 mm)."
+      },
+      {
+        "id": "d",
+        "text": "No CAD, duas peças com medida nominal idêntica encaixam sem folga; DFMA/GD&T consideram acesso de solda, ferramentas e variação real de medida.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "No computador, folga zero encaixa; na oficina, chapa varia de espessura e a tocha TIG precisa de ângulo físico para entrar. DFMA e GD&T previnem erros antes de gastar 1 real.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 6) e Caderno 01 (Ficha 27)"
+    }
+  },
+  {
+    "id": "guep-t09-q06",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Após o Gate CDR, a equipe de Aerodinâmica precisa mover uma porca de fixação soldada no Chassi. Qual protocolo do PLM Enxuto deve ser seguido?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Abrir uma ECR (Solicitação de Alteração), avaliar o impacto na Matriz N², aprovar uma ECO e atualizar gabarito e revisão na pasta oficial.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Soldar a porca diretamente na oficina sem registrar em nenhum desenho CAD nem na Ficha Técnica.",
+        "wrongExplanation": "Improvisar na oficina sem atualizar o CAD quebra o modelo digital e o controle de versões."
+      },
+      {
+        "id": "c",
+        "text": "Alterar o arquivo do Chassi silenciosamente no Drive sem avisar nenhum outro subsistema.",
+        "wrongExplanation": "Alterações silenciosas após o congelamento geram colisão de gabaritos e peças obsoletas, erro clássico da AR2."
+      },
+      {
+        "id": "d",
+        "text": "Descartar toda a carenagem já fabricada e reiniciar o projeto no Gate SRR.",
+        "wrongExplanation": "ECR/ECO existe exatamente para gerenciar alterações pontuais controladas sem jogar fora o projeto inteiro."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Mudar uma peça REL exige ECR (pedido formal avisando os vizinhos da Matriz N²) e ECO (ordem aprovada). Depois, atualiza-se o dispositivo e sobe-se a versão na pasta oficial.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 7) e Caderno 01 (Ficha 24)"
+    }
+  },
+  {
+    "id": "guep-t09-q07",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Por que o PLM da Guepardo proíbe sincronizar arquivos CAD nativos pesados do Creo (.prt/.asm) diretamente no Google Drive, exigindo comparação 'As-Designed vs. As-Built'?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque o Creo não consegue exportar arquivos neutros STEP ou desenhos 2D para fabricação.",
+        "wrongExplanation": "O Creo exporta STEP e DXF/PDF normalmente; esses arquivos leves e neutros vão para a pasta oficial do Drive."
+      },
+      {
+        "id": "b",
+        "text": "Porque o Drive corrompe referências pesadas de montagem (exigindo Windchill/NAS/Git LFS), e medir a peça real atualiza o Digital Twin.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Porque a comparação As-Designed vs. As-Built serve apenas para calcular o preço do aço na DALMAK.",
+        "wrongExplanation": "Essa comparação compara o CAD ideal com a peça soldada/usinada na oficina para corrigir simulações e desvios reais."
+      },
+      {
+        "id": "d",
+        "text": "Porque o Digital Twin substitui completamente o chassi físico nas provas dinâmicas da competição.",
+        "wrongExplanation": "O Digital Twin é o gêmeo digital atualizado com medidas reais e telemetria para calibrar o acerto da moto física."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Sincronizar montagens nativas no Drive gera conflitos de versão e arquivos corrompidos. Já o confronto As-Designed vs. As-Built fecha desvios reais (como cáster +13,53% da AR2) no Digital Twin.",
+      "referenceNote": "Caderno 01 (Fichas 24, 27 e 5.3 — LFS/NAS)"
+    }
+  },
+  {
+    "id": "guep-t09-q08",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "O que o 'Tripé da Rastreabilidade' no Drive de Engenharia garante ao conectar BOM Master, Ficha Técnica (FT) e Relatório Técnico (REL)?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Que todas as peças sejam fabricadas em três cópias idênticas independentemente da criticidade.",
+        "wrongExplanation": "A fabricação de +1 conjunto reserva aplica-se apenas a peças Classe A ou de alto risco de queda no mesmo setup."
+      },
+      {
+        "id": "b",
+        "text": "Que apenas três membros da equipe tenham acesso às senhas de todas as redes sociais.",
+        "wrongExplanation": "O Tripé da Rastreabilidade trata de documentos de engenharia ligados à lista de materiais, não de senhas de redes sociais."
+      },
+      {
+        "id": "c",
+        "text": "Que cada peça tenha código único (PN), especificações de compra/inspeção e laudo de ensaio amarrados sem dados soltos.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Que os três subsistemas elétricos sejam fundidos em um único departamento administrativo.",
+        "wrongExplanation": "O tripé refere-se à ligação documental entre BOM, Ficha Técnica e Relatório de ensaio/cálculo."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Amarrar BOM Master, Ficha Técnica e Relatório REL por meio do Part Number (PN) elimina dados soltos. Qualquer membro descobre a revisão de compra, inspeção e cálculo.",
+      "referenceNote": "Caderno 01 (Ficha 24 — Tripé da Rastreabilidade)"
+    }
+  },
+  {
+    "id": "guep-t10-q01",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-mecanicos-ar3",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Quais ajustes no projeto de gabaritos de Chassi da AR3 resolvem os travamentos e desvios enfrentados na AR2?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Projetar gabarito com folga zero para segurar os tubos sob pressão manual.",
+        "wrongExplanation": "Folga 0 mm no CAD impediu a entrada dos tubos no dispositivo de montagem do subquadro na AR2."
+      },
+      {
+        "id": "b",
+        "text": "Soldar todos os nós de um único lado primeiro para acelerar a entrega antes do prazo.",
+        "wrongExplanation": "Soldar sem sequência simétrica alternada (WPS) causa empenamento térmico severo no quadro."
+      },
+      {
+        "id": "c",
+        "text": "Abolir gabaritos rígidos e alinhar a caixa de direção no olho com régua simples.",
+        "wrongExplanation": "Alinhamento improvisado gerou o desvio de +13,53% no cáster e +8,84% no entre-eixos da AR2."
+      },
+      {
+        "id": "d",
+        "text": "Usar gabarito modular 2D+3D com folga padrão de 0,5 mm, travamento em X na caixa de direção e verificação 360 graus da tocha TIG no CAD.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "A AR2 teve gabaritos sem folga, nós inacessíveis à tocha TIG e empenamento. O gabarito modular 2D+3D com folga 0,5 mm, travamento em X e checagem da tocha no CAD elimina esses desvios.",
+      "referenceNote": "Apostila Prática (Seção 3.1 — Chassi e Estruturas)"
+    }
+  },
+  {
+    "id": "guep-t10-q02",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-mecanicos-ar3",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Por que o Chassi deve somar +60 mm em cada extremidade de dobra antes de modelar curvas de tubos e gabaritos?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para compensar o puxamento físico da dobradeira no raio real da matriz do fornecedor (~50 mm medido na AR2).",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Para aumentar o entre-eixos da motocicleta em 120 mm fora do Master Skeleton.",
+        "wrongExplanation": "O sobremetal é cortado ou ajustado para atingir a geometria do Skeleton; ele não altera a geometria final da moto."
+      },
+      {
+        "id": "c",
+        "text": "Para substituir a necessidade de gravar a laser o código e a orientação de cada tubo na chapa.",
+        "wrongExplanation": "A gravação a laser de código e orientação continua obrigatória para eliminar a mistura de tubos."
+      },
+      {
+        "id": "d",
+        "text": "Para permitir o uso de tubos não triangulados no quadro principal contra o regulamento.",
+        "wrongExplanation": "A regra MotoStudent B.3.2.1 exige triangulação fechada e proíbe tubos inseridos apenas por estética."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Na AR2, a dobradeira puxou cerca de 50 mm além das marcações. Consultar o raio real do fornecedor e somar sobremetal evita tubos curtos ou descartados após a dobra.",
+      "referenceNote": "Caderno 02 (Cap. 4.1 — Checklist Anti-Falhas Trilha A) e Apostila Prática (3.1)"
+    }
+  },
+  {
+    "id": "guep-t10-q03",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-mecanicos-ar3",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Por que a Suspensão precisa congelar seus Hardpoints já no Gate PDR e validar o curso completo no CAD antes de liberar o Chassi?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque a suspensão é sempre comprada por último na semana antes da primeira corrida.",
+        "wrongExplanation": "Molagem, amortecedor e geometria precisam ser simulados e travados cedo para não exigir recorte de chassi depois."
+      },
+      {
+        "id": "b",
+        "text": "Porque a altura livre mínima (>= 100 mm), inclinação (>= 50 graus) e folga do pneu (>= 15 mm) dependem da posição do pivô e caixa de direção.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Porque o regulamento proíbe usar graxa de alta carga e ajustes ISO H7/g6 em rolamentos de mesa.",
+        "wrongExplanation": "A AR3 padroniza justamente graxa Molykote BR2 Plus e ajustes ISO H7/g6 ou H7/k6 conforme especificação do rolamento."
+      },
+      {
+        "id": "d",
+        "text": "Porque o livro de dinâmica veicular em inglês dispensa qualquer validação experimental em pista.",
+        "wrongExplanation": "Mesmo com simulações VI-grade e apostila comentada, a AR3 exige pesagem por eixo, medição real de CG e curva força x deslocamento."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Na AR2, foi necessário reestruturar Chassi e Suspensão juntos após a fabricação por integração tardia. Travar a tabela mestre de geometria no PDR garante conformidade com a regra B.2.1 antes do corte.",
+      "referenceNote": "Apostila Prática (Seção 3.2 — Suspensão e Dinâmica Veicular)"
+    }
+  },
+  {
+    "id": "guep-t10-q04",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-mecanicos-ar3",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Qual erro metrológico na oficina fez com que furos roscados do suporte de Freios da AR2 saíssem menores que o parafuso especificado?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Usar um protótipo em PLA impresso em 3D para conferir a montagem antes de usinar o alumínio.",
+        "wrongExplanation": "O protótipo em PLA é a solução barata adotada na AR3 para validar encaixes antes de usinar alumínio 7075."
+      },
+      {
+        "id": "b",
+        "text": "Aplicar tinta testemunha (torque stripe) e arame de travamento (safety wire) nos parafusos da pinça.",
+        "wrongExplanation": "Torque stripe e safety wire são barreiras obrigatórias de segurança pré-pista na AR3."
+      },
+      {
+        "id": "c",
+        "text": "Medir uma rosca interna com paquímetro pela crista (parte mais estreita) em vez de usar pente de rosca e tabela ISO 273.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Realizar reuniões conjuntas de interface entre os subsistemas de Freios e Suspensão.",
+        "wrongExplanation": "Reuniões conjuntas corrigem justamente o isolamento que prejudicou a governança de Freios na AR2."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Em roscas internas, o diâmetro medido na crista é menor que o diâmetro nominal do parafuso. Por isso, a AR3 proíbe medir rosca interna só com paquímetro e fixa tabela laminada ISO na bancada.",
+      "referenceNote": "Apostila Prática (Seção 3.3 — Sistema de Freios)"
+    }
+  },
+  {
+    "id": "guep-t10-q05",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-mecanicos-ar3",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Para evitar sucata cara ao fabricar o suporte de pinça em alumínio 7075 ou 6061, qual validação intermediária a Frente de Projeto de Freios impõe na AR3?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Validar apenas com recorte de papel 2D colado na bancada sem testar o conjunto montado.",
+        "wrongExplanation": "Papel 2D já falhou na AR2 por erros de escala e falta de verificação tridimensional de interferência."
+      },
+      {
+        "id": "b",
+        "text": "Eliminar o memorial de cálculo de transferência dinâmica de carga para acelerar a usinagem.",
+        "wrongExplanation": "O memorial de cálculo térmico/hidráulico e de fator de segurança continua obrigatório antes da fabricação."
+      },
+      {
+        "id": "c",
+        "text": "Usinar três suportes definitivos em alumínio 7075 logo de início para escolher o que encaixar melhor.",
+        "wrongExplanation": "Usinar alumínio aeronáutico sem validação física prévia gera alto custo de sucata se houver erro de cota."
+      },
+      {
+        "id": "d",
+        "text": "Modelar imediatamente após a medição e imprimir um protótipo funcional barato em PLA 3D para testar fisicamente no garfo/balança.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Substituir papel 2D por protótipo físico em PLA montado no garfo/balança com disco e pinça detecta interferências reais a custo mínimo antes de cortar o tarugo de alumínio.",
+      "referenceNote": "Apostila Prática (Seção 3.3 — Freios: Projeto)"
+    }
+  },
+  {
+    "id": "guep-t10-q06",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-mecanicos-ar3",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Por que o Chassi exige a placa visual 'SOLDANDO — NÃO INTERROMPER' na baia e inspeção final com nível a laser após sequência simétrica alternada?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para evitar que o soldador perca foco/sequência térmica (gerando empenamento e falhas na ZTA) e comprovar montagem 'mão livre' sem força.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Para aumentar a velocidade de corte a laser na empresa terceirizada.",
+        "wrongExplanation": "A placa e o nível a laser atuam na etapa interna de soldagem TIG/MIG na oficina, não no corte externo."
+      },
+      {
+        "id": "c",
+        "text": "Para impedir que membros de outros subsistemas aprendam solda TIG no programa de Cross-Training.",
+        "wrongExplanation": "A meta de Bus Factor >= 3 incentiva certificar 3 operadores; a placa protege a concentração durante a execução do cordão."
+      },
+      {
+        "id": "d",
+        "text": "Para dispensar a limpeza com acetona e escova inox exclusiva antes de soldar.",
+        "wrongExplanation": "Limpeza com acetona e escova inox exclusiva é parte integrante do Plano de Soldagem (WPS) da AR3."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Na AR2, o único soldador foi interrompido durante o trabalho e a falta de WPS gerou empenamento exigindo força no encaixe. Foco na baia, sequência alternada e nível a laser garantem montagem livre.",
+      "referenceNote": "Apostila Prática (Seção 3.1 — Chassi: Manufatura)"
+    }
+  },
+  {
+    "id": "guep-t11-q01",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O que é o erro clássico de 'Salto de Complexidade' que levou ao arquivamento da telemetria em Rust e PCBs UV em 2025?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Testar o chicote básico em bancada com multímetro antes de instalar sensores extras.",
+        "wrongExplanation": "Testar o básico primeiro é a solução em Camadas, não o erro de salto de complexidade."
+      },
+      {
+        "id": "b",
+        "text": "Tentar construir recursos avançados (telemetria complexa ou asas exóticas) antes de garantir o básico funcionando com 100% de confiabilidade.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Dividir o Powertrain em três células menores com donos nominais claros.",
+        "wrongExplanation": "Subdividir o escopo amplo do Powertrain em 3 células corrige o abandono de entregas críticas como a airbox."
+      },
+      {
+        "id": "d",
+        "text": "Usar fibra de vidro modular de reparo rápido nas carenagens de pista.",
+        "wrongExplanation": "Priorizar fibra de vidro reparável onde carbono não se justifica evita justamente o salto de complexidade."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Em 2025, recursos avançados de telemetria foram perdidos porque o chicote base não estava pronto. A Regra de Maturidade em 3 Camadas proíbe avançar para expansão antes da Camada 1.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 8 e Seção 3.6)"
+    }
+  },
+  {
+    "id": "guep-t11-q02",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "Como a construção de uma 'Bancada Independente de Motor (Engine Test Stand)' desacopla o gargalo entre Powertrain, Elétrica e Chassi?",
+    "media": {
+      "type": "mermaid",
+      "payload": "flowchart LR\n  A[\"Motor + Arrefecimento + Chicote\"] --> B[\"Bancada Independente de Aco\"]\n  B --> C[\"Validacao Antes do Chassi\"]\n  D[\"Manufatura do Chassi\"] --> E[\"Integracao Sem Atraso\"]\n  C --> E",
+      "caption": "Desacoplamento de gargalos: validar motor e elétrica em paralelo à fabricação do chassi."
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Obriga o Powertrain a esperar o chassi soldado e pintado antes de ligar o motor pela primeira vez.",
+        "wrongExplanation": "Esperar o chassi pronto foi exatamente o gargalo que atrasou toda a validação da AR2."
+      },
+      {
+        "id": "b",
+        "text": "Elimina a necessidade de entregar o Packaging 3D do escape e da airbox antes do Gate PDR.",
+        "wrongExplanation": "O bloqueio do PDR continua rígido: nenhum tubo do chassi vai para corte sem o Packaging 3D congelado do motor e escape."
+      },
+      {
+        "id": "c",
+        "text": "Permite rodar motor, arrefecimento e chicote fora do chassi em paralelo à manufatura estrutural.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Substitui o teste de chuva e o checklist pré-partida na motocicleta montada.",
+        "wrongExplanation": "Testes na bancada adiantam a depuração, mas o checklist pré-partida e o teste de aspersão na moto completa continuam obrigatórios."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "Na AR2, atrasos no chassi impediram testar o motor e vice-versa. A bancada simples em aço permite validar partida, sensores e arrefecimento fora do chassi, removendo o bloqueio mútuo.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 8 e Seção 3.4)"
+    }
+  },
+  {
+    "id": "guep-t11-q03",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Na escolha de materiais da Aerodinâmica, qual é o critério objetivo que decide entre usar fibra de vidro ou fibra de carbono?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Usar fibra de carbono em todas as peças por padrão estético, ignorando custo e reparo.",
+        "wrongExplanation": "Carbono é caro e difícil de reparar em quedas de kartódromo; usá-lo sem critério viola o orçamento e o plano."
+      },
+      {
+        "id": "b",
+        "text": "Proibir fibra de carbono na motocicleta inteira mesmo quando houver ganho estrutural crítico.",
+        "wrongExplanation": "O plano não proíbe carbono absolutamente; ele exige comprovação objetiva de que o ganho compensa o custo."
+      },
+      {
+        "id": "c",
+        "text": "Trocar o filamento dos moldes de PLA para ABS sem perfil térmico sempre que faltar resina.",
+        "wrongExplanation": "A troca improvisada de PLA para ABS na AR2 causou descolamento da mesa e reimpressão, prática proibida na AR3."
+      },
+      {
+        "id": "d",
+        "text": "Aplicar uma Matriz de Decisão ponderada por custo, facilidade de reparo, massa e rigidez: carbono entra só onde a conta justifica.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "A carenagem padrão da AR3 prioriza fibra de vidro modular de alta qualidade superficial (baixo custo e reparo fácil em quedas). Carbono só entra quando a Matriz de Decisão comprova retorno real.",
+      "referenceNote": "Apostila Prática (Parte 1 — Nota Matriz de Decisão e Seção 3.5)"
+    }
+  },
+  {
+    "id": "guep-t11-q04",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Na manufatura do chicote da AR3, por que a solda de estanho é proibida sob vibração? Além disso, por que o corte final só ocorre após montar chassi e motor?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque solda estanho gera fadiga e quebra sob vibração (exigindo crimpagem com catraca + termo-retrátil adesivo), e montar antes evita cabos curtos ou sobrando.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Porque o software RapidHarness não permite desenhar comprimentos de fio maiores que 10 centímetros.",
+        "wrongExplanation": "RapidHarness suporta o esquemático completo 100% com pinagem e bitolas; a trava física evita desvios entre CAD e moto real."
+      },
+      {
+        "id": "c",
+        "text": "Porque a crimpagem com alicate de catraca aumenta a resistência de aterramento acima de 1 ohm.",
+        "wrongExplanation": "O critério de aceite exige justamente baixa resistência de aterramento (< 0,1 ohm) com crimpagem profissional e conectores selados."
+      },
+      {
+        "id": "d",
+        "text": "Porque o Formboard 1:1 é montado somente depois que a moto retorna da competição na Espanha.",
+        "wrongExplanation": "O Formboard 1:1 em madeira/MDF guia a montagem do chicote na oficina antes de instalá-lo na moto."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "Solda rígida concentra tensão na borda do estanho e rompe com a vibração do motor 250cc. Crimpagem controlada e corte final apenas sobre chassi+motor posicionados (Jul S2–S3) garantem encaixe exato.",
+      "referenceNote": "Apostila Prática (Seção 3.6) e Caderno 02 (Cap. 4.3 — Ordem Física do Chicote)"
+    }
+  },
+  {
+    "id": "guep-t11-q05",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Em Julho, um membro de Elétrica propõe pausar os testes de estanqueidade do chicote da Camada 1 para programar novos gráficos de telemetria sem fio da Camada 3. Qual regra deve ser aplicada?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Aprovar a pausa porque telemetria sem fio dá mais pontos visuais nas apresentações de patrocínio.",
+        "wrongExplanation": "Moto parada no box por falha elétrica queima a imagem com patrocinadores muito mais do que falta de telemetria extra."
+      },
+      {
+        "id": "b",
+        "text": "Veto imediato: a Camada 3 é proibida de atrasar a Camada 1. A Elétrica só toca a Camada 3 após validar a Camada 1 em bancada e chuva.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Remover todos os fusíveis e o Kill Switch da Camada 1 para simplificar o código da Camada 3.",
+        "wrongExplanation": "Kill Switch, sensor Tip-over e fusíveis/relés são requisitos obrigatórios de segurança e regulamento na Camada 1."
+      },
+      {
+        "id": "d",
+        "text": "Transferir o desenvolvimento do chicote básico para o subsistema de Aerodinâmica.",
+        "wrongExplanation": "Cada subsistema tem sua responsabilidade na RACI; a solução é aplicar a trava de maturidade em camadas dentro da Elétrica."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "A Regra de Maturidade em 3 Camadas é absoluta. Primeiro garante-se partida, ignição e segurança (Camada 1), depois AiM/ECU (Camada 2) e só então telemetria extra.",
+      "referenceNote": "Apostila Prática (Parte 1 — Item 8 e Seção 3.6)"
+    }
+  },
+  {
+    "id": "guep-t11-q06",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "difficulty": 3,
+    "estimatedSeconds": 70,
+    "requiresCalculation": false,
+    "statement": "Na Aerodinâmica da AR3, qual combinação de controles garante tanto a repetibilidade na laminação quanto a validação real do projeto em pista?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Dispensar a Ficha de Laminação em peças pequenas e validar o arrasto apenas por impressão visual no olho.",
+        "wrongExplanation": "A regra exige zero peça liberada sem Ficha de Laminação no Drive e validação quantitativa."
+      },
+      {
+        "id": "b",
+        "text": "Colar a carenagem diretamente no chassi com resina permanente para evitar o uso de parafusos ou fechos rápidos.",
+        "wrongExplanation": "O ICD congelado exige desmontagem completa em menos de 3 minutos no box usando fechos rápidos ou parafusos M6 padronizados."
+      },
+      {
+        "id": "c",
+        "text": "Exigir Ficha de Laminação (Layup Sheet) com massa/razão fibra-resina em toda peça, além de Tuft Test e Coast-Down Test na pista.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Realizar apenas simulações CFD sem malha estanque com o piloto e sem nenhum ensaio experimental em pista.",
+        "wrongExplanation": "O protocolo CFD exige malha estanque com piloto e prism layers, e a pista valida o modelo com Tuft Test e Coast-Down."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A Layup Sheet padroniza a massa e o tempo de cura de cada laminado. Na pista, fios de lã (Tuft Test) mostram o escoamento e o Coast-Down mede o arrasto real.",
+      "referenceNote": "Apostila Prática (Seção 3.5 — Aerodinâmica e Compósitos)"
+    }
+  },
+  {
+    "id": "guep-t12-q01",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "roadmap-ondas-operacao-pista",
+    "difficulty": 1,
+    "estimatedSeconds": 55,
+    "requiresCalculation": false,
+    "statement": "O Roadmap do Plano Diretor divide-se em 4 Ondas sequenciais (1–30d, 31–75d, 76–120d e Manufatura). Por que essa implantação é auditável e bloqueia pulos de etapa?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Para evitar que o Prompt Mestre seja executado durante o saneamento inicial.",
+        "wrongExplanation": "Rodar o Prompt Mestre com toda a equipe é uma das entregas obrigatórias logo da Onda 1 (Dias 1 a 30)."
+      },
+      {
+        "id": "b",
+        "text": "Para permitir que qualquer subsistema pule diretamente para a Onda 4 de manufatura no primeiro mês.",
+        "wrongExplanation": "As ondas são estritamente sequenciais: só se avança quando as entregas obrigatórias da onda anterior estão de pé."
+      },
+      {
+        "id": "c",
+        "text": "Para concentrar todas as compras institucionais de 60 dias na última semana antes da corrida.",
+        "wrongExplanation": "Os pedidos de compra com margem mínima de 60 dias são disparados na Onda 3 (Dias 76 a 120), antes da manufatura."
+      },
+      {
+        "id": "d",
+        "text": "Para garantir que a equipe arrume a fundação (SSOT, RACI, Kanban e Interfaces) antes de tentar fabricar e correr com a moto.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Sem implantar em ondas, o plano vira apenas texto no Drive. Saneamento (Onda 1) -> Interfaces/Capacitação (Onda 2) -> CDR/Compras (Onda 3) -> Manufatura/Pista (Onda 4) garante base sólida.",
+      "referenceNote": "Apostila Prática (Parte 2 — Seção 5: Roadmap em 4 Ondas)"
+    }
+  },
+  {
+    "id": "guep-t12-q02",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "roadmap-ondas-operacao-pista",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Um membro tem uma ideia brilhante de melhoria para a AR3 depois que o escopo já foi travado (Scope Lock). Como o 'Veto anti-Scope Creep' trata essa ideia?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Veta a entrada na AR3 atual e registra a ideia ordenadamente no Backlog da próxima geração (AR4).",
+        "wrongExplanation": null
+      },
+      {
+        "id": "b",
+        "text": "Descarta e proíbe a ideia para sempre sem registrá-la em nenhum lugar.",
+        "wrongExplanation": "Boas ideias não são jogadas fora; elas são preservadas para a geração futura sem desestabilizar a geração atual."
+      },
+      {
+        "id": "c",
+        "text": "Incorpora a melhoria imediatamente na AR3 mesmo que atrase o cronograma de fabricação.",
+        "wrongExplanation": "Aceitar melhorias tardias ('já que estamos mexendo') causa motos inacabadas na hora do embarque."
+      },
+      {
+        "id": "d",
+        "text": "Testa a ideia na sexta-feira da Semana 4 durante a viagem para a etapa.",
+        "wrongExplanation": "Peças experimentais não testadas são proibidas após o Hard Freeze da Semana 3."
+      }
+    ],
+    "correctOptionId": "a",
+    "correctExplanation": {
+      "summary": "A área de Projeto (PRJ) tem autoridade de veto anti-Scope Creep após o congelamento. Ideias boas fora da janela vão para o Backlog da AR4, protegendo a entrega confiável da AR3.",
+      "referenceNote": "Caderno 01 (Ficha 08 — Scope Lock e Veto anti-Scope Creep)"
+    }
+  },
+  {
+    "id": "guep-t12-q03",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "roadmap-ondas-operacao-pista",
+    "difficulty": 2,
+    "estimatedSeconds": 65,
+    "requiresCalculation": false,
+    "statement": "Na Trilha C e na Trilha E, qual é o objetivo do 'Protocolo de Spares em Paralelo' ao usinar peças Classe A ou de alto risco de queda?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Fabricar apenas metade das peças necessárias para economizar alumínio na primeira etapa.",
+        "wrongExplanation": "Ir para a pista sem peças reservas faz uma queda simples de kartódromo encerrar o fim de semana da equipe."
+      },
+      {
+        "id": "b",
+        "text": "Fabricar imediatamente +1 conjunto reserva no mesmo setup de máquina para pedaleiras, suportes, espaçadores e manetes.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "c",
+        "text": "Comprar uma segunda máquina CNC apenas para produzir peças reservas durante as viagens.",
+        "wrongExplanation": "O protocolo aproveita que a máquina já está preparada e calibrada (mesmo setup) na oficina para fazer a peça extra com custo marginal baixo."
+      },
+      {
+        "id": "d",
+        "text": "Deixar todas as peças reservas soltas dentro do caminhão sem conferência prévia.",
+        "wrongExplanation": "A Caixa de Spares e Ferramentas passa por conferência física obrigatória e é lacrada na quarta-feira da Semana 4."
+      }
+    ],
+    "correctOptionId": "b",
+    "correctExplanation": {
+      "summary": "Preparar a máquina (setup) consome muito tempo. Fazer +1 conjunto reserva de peças vulneráveis a quedas no mesmo setup abastece a Caixa de Spares e garante continuidade na corrida.",
+      "referenceNote": "Caderno 02 (Cap. 4.3 — Protocolo de Spares e Cap. 4.5 — Caixa Lacrada)"
+    }
+  },
+  {
+    "id": "guep-t12-q04",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "roadmap-ondas-operacao-pista",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "Na sexta-feira da Semana 3 (S3), um membro traz uma peça de melhoria recém-usinada para instalar na moto que corre na Semana 4. Por que o ciclo S1–S4 bloqueia essa instalação?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Porque nenhuma ferramenta pode sair da oficina durante a quarta semana do mês.",
+        "wrongExplanation": "O ferramental de box sai na viagem devidamente conferido na maleta e na Caixa de Spares lacrada na quarta-feira."
+      },
+      {
+        "id": "b",
+        "text": "Porque a Semana 4 serve apenas para fazer auditoria 5S e limpeza da oficina.",
+        "wrongExplanation": "Limpeza pesada e 5S ocorrem na Semana 5 (Coringa); a Semana 4 é dedicada ao buffer RB-OPS, caixa de spares e viagem."
+      },
+      {
+        "id": "c",
+        "text": "Porque a sexta da S3 é o Hard Freeze: qualquer melhoria que não ficou pronta e testada até ali fica automaticamente para a corrida do mês seguinte.",
+        "wrongExplanation": null
+      },
+      {
+        "id": "d",
+        "text": "Porque o Gate G-FIN é realizado apenas na manhã de sábado antes da largada.",
+        "wrongExplanation": "O Gate Financeiro G-FIN ocorre 30 dias antes da etapa, na Semana 1 do ciclo."
+      }
+    ],
+    "correctOptionId": "c",
+    "correctExplanation": {
+      "summary": "A Trava do Hard Freeze na S3 garante 1 corrida por mês como linha repetível. Isso evita virar noite na sexta da viagem ou levar peça não testada para a pista.",
+      "referenceNote": "Caderno 02 (Cap. 4.5 — Trava do Hard Freeze em S3)"
+    }
+  },
+  {
+    "id": "guep-t12-q05",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicId": "roadmap-ondas-operacao-pista",
+    "difficulty": 3,
+    "estimatedSeconds": 75,
+    "requiresCalculation": false,
+    "statement": "O que o 'Checklist Obrigatório de Expedição e Box' (validado 48h antes do embarque) verifica para impedir falhas evitáveis como as da Copa SP-MVK?",
+    "media": {
+      "type": "none"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Verifica apenas se as passagens aéreas para a Espanha já foram emitidas.",
+        "wrongExplanation": "O checklist de 48h aplica-se a todas as competições e track days nacionais e internacionais."
+      },
+      {
+        "id": "b",
+        "text": "Substitui a necessidade de ter uma escala rotativa de 8 a 10 membros para a viagem.",
+        "wrongExplanation": "A escala rotativa de 8 a 10 membros definida na Semana 1 continua essencial para sustentar 6 corridas seguidas sem exaustão."
+      },
+      {
+        "id": "c",
+        "text": "Verifica exclusivamente a estética da pintura da carenagem para fotos de divulgação.",
+        "wrongExplanation": "O checklist foca segurança crítica, confiabilidade mecânica/elétrica e autonomia de box (spares e ferramentas)."
+      },
+      {
+        "id": "d",
+        "text": "Verifica documentação/EHS, pré-check mecânico (torque stripe, lockwire, pressão 24h), pré-check elétrico (bateria, Kill Switch, AiM), consumíveis e ferramental.",
+        "wrongExplanation": null
+      }
+    ],
+    "correctOptionId": "d",
+    "correctExplanation": {
+      "summary": "Validado 48h antes do embarque pela Diretoria de Manufatura/TRR, o checklist cobre 5 blocos críticos (documentação, mecânica, elétrica/motor, consumíveis e ferramental), impedindo saída improvisada.",
+      "referenceNote": "Apostila Prática (Seção 5.1 — Checklist Obrigatório 48h)"
+    }
+  }
+]

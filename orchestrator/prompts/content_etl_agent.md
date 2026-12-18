@@ -5,7 +5,7 @@ Receberá exercícios brutos do material Objetivo (Ensino Médio/Vestibular) de 
 
 ## Tarefa
 Produza um JSON válido compatível com `orchestrator/CONTRACTS.ts` contendo:
-1. `topicPrimer` (1 cartão visual introdutório do assunto com intuição biomédica em <= 2 frases + 1 diagrama Mermaid `mindmap` ou `flowchart` simples com no máximo 8 nós para caber em tela de celular).
+1. `topicPrimer` (1 cartão visual introdutório do assunto com intuição biomédica em no máximo 4 páginas + 1 diagrama Mermaid `mindmap` ou `flowchart` simples com no máximo 14 nós para caber em tela de celular).
 2. `topicFormulas` (TODAS as fórmulas clássicas do tópico geral, sem filtrar apenas a fórmula usada na questão).
 3. `questions` (exercícios do Objetivo recontextualizados para fisiologia, farmacologia, exames clínicos ou bioquímica, mantendo rigorosamente a mesma estrutura lógica/matemática original).
 

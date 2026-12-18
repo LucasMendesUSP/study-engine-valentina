@@ -106,6 +106,31 @@ export function shouldShowPrimer(
 }
 
 /**
+ * Fisher-Yates shuffle for initial question presentation (uniform over all permutations).
+ */
+function shuffleInitialOptionIds(
+  optionIds: string[],
+  rng: () => number = Math.random,
+): string[] {
+  const result = [...optionIds];
+  if (result.length < 2) {
+    return result;
+  }
+
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    const atI = result[i];
+    const atJ = result[j];
+    if (atI !== undefined && atJ !== undefined) {
+      result[i] = atJ;
+      result[j] = atI;
+    }
+  }
+
+  return result;
+}
+
+/**
  * Initializes the session runtime state with fixed progress slots and the FIFO queue.
  */
 export function startSessionState(
@@ -115,6 +140,7 @@ export function startSessionState(
   sessionType: SessionType,
   includeCalculations: boolean,
   seenTopicIds: ReadonlySet<string>,
+  rng: () => number = Math.random,
 ): SessionRuntimeState {
   const firstQuestion = questions[0];
   if (firstQuestion === undefined) {
@@ -145,7 +171,10 @@ export function startSessionState(
     activePrimer: primer,
     shownPrimerTopicIds: primer !== null ? [firstQuestion.topicId] : [],
     selectedOptionId: null,
-    displayedOptionIds: firstQuestion.options.map((option) => option.id),
+    displayedOptionIds: shuffleInitialOptionIds(
+      firstQuestion.options.map((option) => option.id),
+      rng,
+    ),
     isFormulaDrawerOpen: false,
     completedQuote: null,
   };
@@ -241,7 +270,9 @@ export function acknowledgeFeedbackState(
   const slot = runtime.slots.find((item) => item.questionId === nextQuestion.id);
   const rawOptionIds = nextQuestion.options.map((option) => option.id);
   const displayedOptionIds =
-    slot?.status === 'missed' ? shuffleOptionIds(rawOptionIds, rng) : rawOptionIds;
+    slot?.status === 'missed'
+      ? shuffleOptionIds(rawOptionIds, rng)
+      : shuffleInitialOptionIds(rawOptionIds, rng);
 
   const showPrimer = shouldShowPrimer(
     nextQuestion,

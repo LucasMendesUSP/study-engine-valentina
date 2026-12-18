@@ -1,0 +1,74 @@
+[
+  {
+    "id": "guep-q01",
+    "order": 1,
+    "placement": "home",
+    "text": "Ferramenta serve à equipe, nunca o contrário: se não protege o piloto ou economiza tempo, não deve existir."
+  },
+  {
+    "id": "guep-q02",
+    "order": 2,
+    "placement": "end_session",
+    "text": "Qualidade > Prazo: é permitido replanejar em 48h, mas proibido liberar peça torta para bater data."
+  },
+  {
+    "id": "guep-q03",
+    "order": 3,
+    "placement": "any",
+    "text": "Cultura Blameless: investigue qual barreira do processo falhou, nunca quem deve ser punido."
+  },
+  {
+    "id": "guep-q04",
+    "order": 4,
+    "placement": "end_session",
+    "text": "A AR2 sustenta a pista e os patrocinadores enquanto a AR3 cumpre engenharia sem atalhos."
+  },
+  {
+    "id": "guep-q05",
+    "order": 5,
+    "placement": "home",
+    "text": "Um Stage-Gate binário parece duro no curto prazo, mas economiza semanas de retrabalho na oficina."
+  },
+  {
+    "id": "guep-q06",
+    "order": 6,
+    "placement": "end_session",
+    "text": "Bus Factor >= 3: nenhuma frente crítica pode depender de uma única pessoa."
+  },
+  {
+    "id": "guep-q07",
+    "order": 7,
+    "placement": "any",
+    "text": "Custa zero corrigir um erro no CAD; na pista, o mesmo erro custa uma corrida inteira."
+  },
+  {
+    "id": "guep-q08",
+    "order": 8,
+    "placement": "end_session",
+    "text": "Hard Freeze na sexta da S3: peça experimental não testada fica para a corrida do mês seguinte."
+  },
+  {
+    "id": "guep-q09",
+    "order": 9,
+    "placement": "home",
+    "text": "Regra da Proporcionalidade: peças críticas de segurança levam rigor máximo; peças simples levam controles simples."
+  },
+  {
+    "id": "guep-q10",
+    "order": 10,
+    "placement": "any",
+    "text": "Single Source of Truth: é proibido cortar ferro a partir de arquivo enviado por WhatsApp."
+  },
+  {
+    "id": "guep-q11",
+    "order": 11,
+    "placement": "end_session",
+    "text": "Poka-Yoke protege a equipe cansada em semana de provas quando apenas pedir atenção não funciona."
+  },
+  {
+    "id": "guep-q12",
+    "order": 12,
+    "placement": "end_session",
+    "text": "Sessão concluída. Processo blindado, moto confiável na pista."
+  }
+]

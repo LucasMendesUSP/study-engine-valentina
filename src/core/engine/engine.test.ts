@@ -12,6 +12,7 @@ import type {
 import {
   SessionController,
   acknowledgeFeedbackState,
+  computeUpdatedSessionNumber,
   computeUpdatedStreak,
   confirmPrimerState,
   diffInCalendarDays,
@@ -273,6 +274,47 @@ describe('streak calculations', () => {
       longestStreak: 5,
       lastCompletedDate: '2026-12-05',
     });
+  });
+
+  it('updates sessionNumber only when calendar days elapse (ΔD > 0 or first day)', () => {
+    expect(
+      computeUpdatedSessionNumber(
+        makeStats({ sessionNumber: 0, lastCompletedDate: null }),
+        '2026-12-01',
+      ),
+    ).toBe(1);
+
+    // Same day (ΔD = 0): does not increment
+    expect(
+      computeUpdatedSessionNumber(
+        makeStats({ sessionNumber: 3, lastCompletedDate: '2026-12-01' }),
+        '2026-12-01',
+      ),
+    ).toBe(3);
+
+    // Clock went backwards (ΔD < 0): does not increment
+    expect(
+      computeUpdatedSessionNumber(
+        makeStats({ sessionNumber: 3, lastCompletedDate: '2026-12-02' }),
+        '2026-12-01',
+      ),
+    ).toBe(3);
+
+    // Next day (ΔD = 1): increments by 1
+    expect(
+      computeUpdatedSessionNumber(
+        makeStats({ sessionNumber: 3, lastCompletedDate: '2026-12-01' }),
+        '2026-12-02',
+      ),
+    ).toBe(4);
+
+    // Multiple days skipped (ΔD > 1): increments by 1
+    expect(
+      computeUpdatedSessionNumber(
+        makeStats({ sessionNumber: 3, lastCompletedDate: '2026-12-01' }),
+        '2026-12-06',
+      ),
+    ).toBe(4);
   });
 
   it('resets visual streak to 0 when ΔD > 1 and keeps currentStreak otherwise', () => {
@@ -763,7 +805,7 @@ describe('session state machine (FIFO, fixed slots, retry shuffle, primer rule)'
       { questionId: 'q2', difficulty: 2, status: 'unseen' },
     ]);
     expect(state.queue.map((q) => q.id)).toEqual(['q1', 'q2']);
-    expect(state.displayedOptionIds).toEqual(['a', 'b', 'c', 'd']);
+    expect([...state.displayedOptionIds].sort()).toEqual(['a', 'b', 'c', 'd']);
 
     // Answer q1 wrong -> slot[0] becomes missed, q1 moves to tail of queue, feedback_wrong
     const wrongSubmit = submitAnswerState(state, 'b');
@@ -775,13 +817,13 @@ describe('session state machine (FIFO, fixed slots, retry shuffle, primer rule)'
     expect(state.slots[0]?.status).toBe('missed');
     expect(state.queue.map((q) => q.id)).toEqual(['q2', 'q1']);
 
-    // Acknowledge -> moves to q2 (unseen -> clean original option order)
+    // Acknowledge -> moves to q2 (unseen -> shuffled with rng)
     const ack1 = acknowledgeFeedbackState(state, pack, seen, () => 0.999);
     expect(ack1.shouldCommitFinish).toBe(false);
     state = ack1.nextState;
     expect(state.state).toBe('answering');
     expect(state.queue[0]?.id).toBe('q2');
-    expect(state.displayedOptionIds).toEqual(['a', 'b', 'c', 'd']);
+    expect([...state.displayedOptionIds].sort()).toEqual(['a', 'b', 'c', 'd']);
 
     // Answer q2 correctly -> slot[1] becomes mastered, queue becomes [q1]
     const rightQ2 = submitAnswerState(state, 'a');
@@ -959,7 +1001,7 @@ describe('SessionController + Dexie atomic commit idempotency', () => {
     expect(listener).toHaveBeenCalled();
   });
 
-  it('does not increment sessionNumber in calculation_only mode while updating streak and quotes', async () => {
+  it('increments sessionNumber once per calendar day and keeps it unchanged across conceptual + calculation sessions on the same day', async () => {
     const db = new TestEngineDB(`test-calc-${Date.now()}-${Math.random()}`);
     createdDbs.push(db);
     const { adapter } = createDexieAdapter(db);
@@ -977,6 +1019,7 @@ describe('SessionController + Dexie atomic commit idempotency', () => {
 
     const pack = makePack({
       questions: [
+        makeQuestion('q_concept', { requiresCalculation: false, difficulty: 1 }),
         makeQuestion('q_calc', { requiresCalculation: true, difficulty: 1 }),
       ],
       quotes: [
@@ -985,27 +1028,60 @@ describe('SessionController + Dexie atomic commit idempotency', () => {
       ],
     });
 
+    let currentNow = new Date(2026, 11, 7, 10, 0, 0);
     const controller = new SessionController(adapter, {
-      now: () => new Date(2026, 11, 7, 10, 0, 0),
+      now: () => currentNow,
     });
 
-    await controller.startSession(pack, 'calculation_only', true);
+    // 1) Conceptual session on a new day (2026-12-07): 4 -> 5
+    await controller.startSession(pack, 'daily', false);
     await controller.submitAnswer('a');
-    const finished = await controller.acknowledgeFeedback();
+    const finished1 = await controller.acknowledgeFeedback();
 
-    expect(finished.state).toBe('finished');
-    expect(finished.completedQuote?.text).toBe('Second End');
+    expect(finished1.state).toBe('finished');
+    expect(finished1.completedQuote?.text).toBe('Second End');
 
-    const persistedStats = await db.userStats.get('test_pack');
-    expect(persistedStats).toEqual({
+    const statsAfterConcept = await db.userStats.get('test_pack');
+    expect(statsAfterConcept).toEqual({
       packId: 'test_pack',
-      sessionNumber: 4, // unchanged in calculation_only
+      sessionNumber: 5,
       currentStreak: 3,
       longestStreak: 3,
       lastCompletedDate: '2026-12-07',
       homeQuoteIndex: 3,
-      endQuoteIndex: 0, // wrapped around from index 1 of 2
+      endQuoteIndex: 0,
     });
+
+    // 2) Calculation session on the SAME day (2026-12-07): stays 5
+    currentNow = new Date(2026, 11, 7, 18, 30, 0);
+    await controller.startSession(pack, 'calculation_only', true);
+    await controller.submitAnswer('a');
+    const finished2 = await controller.acknowledgeFeedback();
+
+    expect(finished2.state).toBe('finished');
+    expect(finished2.completedQuote?.text).toBe('First End');
+
+    const statsAfterCalcSameDay = await db.userStats.get('test_pack');
+    expect(statsAfterCalcSameDay).toEqual({
+      packId: 'test_pack',
+      sessionNumber: 5, // unchanged on the same day
+      currentStreak: 3,
+      longestStreak: 3,
+      lastCompletedDate: '2026-12-07',
+      homeQuoteIndex: 4,
+      endQuoteIndex: 1,
+    });
+
+    // 3) Another session on the NEXT day (2026-12-08): 5 -> 6
+    currentNow = new Date(2026, 11, 8, 9, 0, 0);
+    await controller.startSession(pack, 'calculation_only', true);
+    await controller.submitAnswer('a');
+    await controller.acknowledgeFeedback();
+
+    const statsNextDay = await db.userStats.get('test_pack');
+    expect(statsNextDay?.sessionNumber).toBe(6);
+    expect(statsNextDay?.currentStreak).toBe(4);
+    expect(statsNextDay?.lastCompletedDate).toBe('2026-12-08');
   });
 });
 

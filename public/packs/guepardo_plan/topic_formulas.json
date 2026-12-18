@@ -1,0 +1,206 @@
+{
+  "baseline-auditoria-conflitos": {
+    "topicId": "baseline-auditoria-conflitos",
+    "subjectId": "projetos_cronograma",
+    "topicTitle": "Auditoria de Baseline, 7 Conflitos e WBS em 6 Trilhas",
+    "formulas": [
+      {
+        "label": "Precedência Física Obrigatória",
+        "latex": "\\text{Conceitual} \\rightarrow [\\text{G0}]\\text{ Skeleton} \\rightarrow \\text{Lote 1} \\rightarrow [\\text{G1}]\\text{ CDR-1} \\rightarrow \\text{Lote 2} \\rightarrow [\\text{G2}]\\text{ CDR-2}",
+        "variablesNote": "Nenhuma manufatura estrutural começa antes do congelamento e revisão do lote correspondente"
+      },
+      {
+        "label": "Cobertura WBS das 6 Trilhas",
+        "latex": "\\text{Temporada 2027} = \\text{Trilha A} + \\text{B} + \\text{C} + \\text{D} + \\text{E} + \\text{F}",
+        "variablesNote": "A: Projeto AR3, B: Suprimentos, C: Manufatura, D: PSel/Treino, E: Corridas, F: Gestão/Caixa"
+      }
+    ]
+  },
+  "estrategia-dual-bike-gates": {
+    "topicId": "estrategia-dual-bike-gates",
+    "subjectId": "projetos_cronograma",
+    "topicTitle": "Estratégia Dual-Bike (AR2 vs. AR3) e Stage-Gates",
+    "formulas": [
+      {
+        "label": "Critério Binário de Stage-Gate",
+        "latex": "\\text{Portão Aberto} \\iff \\prod_{i=1}^{k} \\text{Requisito}_i = 1",
+        "variablesNote": "Se qualquer requisito obrigatório falhar (0), o portão permanece fechado até a correção"
+      },
+      {
+        "label": "Transição Dual-Bike (Cutover)",
+        "latex": "\\text{Etapas 1--3: AR2 Titular} \\xrightarrow{[\\text{G6}]\\text{ Certificação AR3}} \\text{Etapas 4--6: AR3 Titular + AR2 T-Car}",
+        "variablesNote": "AR2 garante pista e patrocínio enquanto AR3 amadurece sem atalhos"
+      }
+    ]
+  },
+  "ccpm-buffers-capacidade": {
+    "topicId": "ccpm-buffers-capacidade",
+    "subjectId": "projetos_cronograma",
+    "topicTitle": "CCPM, 5 Buffers, Semáforo S1 e Fatores FDA/IMO",
+    "formulas": [
+      {
+        "label": "Capacidade Real Universitária",
+        "latex": "\\text{Capacidade Efetiva} = \\text{Horas Nominais} \\times \\text{FDA} \\times (1 - \\text{IMO})",
+        "variablesNote": "FDA: 0,35x em P1/P2, 0,20x em feriados/TUSCA, 2,0x em férias; IMO: -25% nos veteranos em Mar-Abr"
+      },
+      {
+        "label": "Consumo do Buffer e Semáforo Mensal",
+        "latex": "\\%\\text{Buffer} = \\frac{\\text{Dias Consumidos}}{\\text{Buffer Alocado}} \\times 100\\%",
+        "variablesNote": "Verde: 0-33% | Amarelo: 34-66% (plano de recuperação) | Vermelho: >66% (contingência)"
+      }
+    ]
+  },
+  "raci-bus-factor-treinamentos": {
+    "topicId": "raci-bus-factor-treinamentos",
+    "subjectId": "governanca_financas_pessoas",
+    "topicTitle": "Matriz RACI, Bus Factor, PSel Cirúrgico e Funil de 12 Semanas",
+    "formulas": [
+      {
+        "label": "Regra de Ouro da Matriz RACI",
+        "latex": "\\sum_{\\text{linha}} A = 1, \\quad \\sum_{\\text{linha}} R \\ge 1",
+        "variablesNote": "Cada entrega pode ter vários executores (R), mas exatamente um único aprovador final (A)"
+      },
+      {
+        "label": "Meta de Resiliência Operacional",
+        "latex": "\\text{Bus Factor}_{\\text{processo crítico}} \\ge 3",
+        "variablesNote": "Bus Factor = 1 configura SPOF (Ponto Único de Falha)"
+      }
+    ]
+  },
+  "financas-suprimentos-canais": {
+    "topicId": "financas-suprimentos-canais",
+    "subjectId": "governanca_financas_pessoas",
+    "topicTitle": "CAPEX vs. OPEX, Gate G-FIN e 3 Canais de Suprimentos",
+    "formulas": [
+      {
+        "label": "Trava do Gate Financeiro Mensal",
+        "latex": "\\text{Saldo Conciliado} \\ge \\text{OPEX}_{\\text{etapa}} \\times (1 + 0{,}25)",
+        "variablesNote": "Conferido 30 dias antes da etapa (S1) com 20% a 25% de contingência, sem tocar na verba CAPEX da AR3"
+      },
+      {
+        "label": "Indicador de Pontualidade de Suprimentos",
+        "latex": "\\text{OTD} = \\frac{\\text{Entregas no Prazo Combinado}}{\\text{Total de Pedidos}} \\times 100\\%",
+        "variablesNote": "On-Time Delivery monitora fornecedores e manufatura interna"
+      }
+    ]
+  },
+  "governanca-ssot-lgpd-aduana": {
+    "topicId": "governanca-ssot-lgpd-aduana",
+    "subjectId": "governanca_financas_pessoas",
+    "topicTitle": "SSOT, RBAC, LGPD e Logística Aduaneira (MotoStudent)",
+    "formulas": [
+      {
+        "label": "Regra Cognitiva de Navegação (Lei de Miller)",
+        "latex": "\\text{Pastas por Nível} \\in [5, 9], \\quad \\text{Profundidade} \\le 3",
+        "variablesNote": "Facilita busca rápida sem duplicação de arquivos fora do SSOT"
+      },
+      {
+        "label": "Princípio do Menor Privilégio (RBAC + LGPD)",
+        "latex": "\\text{Acesso}(\\text{Membro}) = \\text{Mínimo Necessário ao Cargo}",
+        "variablesNote": "Dados pessoais (CPF, RG, saúde) isolados em pastas restritas"
+      }
+    ]
+  },
+  "blameless-causa-raiz-fmea": {
+    "topicId": "blameless-causa-raiz-fmea",
+    "subjectId": "qualidade_lean_oficina",
+    "topicTitle": "Cultura Blameless, 5 Porquês/6M e FMEA (RPN)",
+    "formulas": [
+      {
+        "label": "Número de Prioridade de Risco (FMEA)",
+        "latex": "\\text{RPN} = S \\times O \\times D \\quad (S, O, D \\in [1, 10])",
+        "variablesNote": "S: Severidade, O: Ocorrência, D: Detecção; bloqueio preventivo obrigatório para RPN crítico"
+      },
+      {
+        "label": "Regra do Prompt Mestre (Ação Não Genérica)",
+        "latex": "\\text{Ação Corretiva} = (\\text{O Quê},\\; \\text{Artefato},\\; \\text{Quem},\\; \\text{Gate},\\; \\text{KPI})",
+        "variablesNote": "Proíbe recomendações vagas como melhorar comunicação ou planejar melhor"
+      }
+    ]
+  },
+  "lean-poka-yoke-pcp-ehs": {
+    "topicId": "lean-poka-yoke-pcp-ehs",
+    "subjectId": "qualidade_lean_oficina",
+    "topicTitle": "Lean (5S, Kanban, TOC), Poka-Yoke, PCP e Segurança EHS",
+    "formulas": [
+      {
+        "label": "Gatilho do Kanban Físico de Consumíveis",
+        "latex": "\\text{Estoque Atual} \\le 30\\% \\implies \\text{Cartão Vermelho (Compra 24h)}",
+        "variablesNote": "Dispara reposição automática pelo Fundo Rotativo antes de zerar na baia"
+      },
+      {
+        "label": "Regra da Qualidade sobre o Prazo",
+        "latex": "\\text{Peça Fora de Tolerância} \\implies \\text{Retenção + Replanejamento } (48\\text{h})",
+        "variablesNote": "É proibido liberar peça desalinhada apenas para cumprir data"
+      }
+    ]
+  },
+  "engenharia-sistemas-plm-dfma": {
+    "topicId": "engenharia-sistemas-plm-dfma",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicTitle": "Engenharia de Sistemas (Modelo V), Matriz N², PLM e DFMA/GD&T",
+    "formulas": [
+      {
+        "label": "Tripé da Rastreabilidade PLM",
+        "latex": "\\text{BOM Master} \\longleftrightarrow \\text{Ficha Técnica (FT)} \\longleftrightarrow \\text{Relatório REL}",
+        "variablesNote": "Estados de ciclo de vida: WIP -> CHK -> REL -> OBS (mudança em REL exige ECR/ECO)"
+      },
+      {
+        "label": "Fechamento do Gêmeo Digital",
+        "latex": "\\text{CAD (As-Designed)} + \\text{Metrologia (As-Built)} \\rightarrow \\text{Digital Twin}",
+        "variablesNote": "Atualiza simulações dinâmicas com desvios reais medidos na oficina"
+      }
+    ]
+  },
+  "subsistemas-mecanicos-ar3": {
+    "topicId": "subsistemas-mecanicos-ar3",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicTitle": "Chassi, Suspensão e Freios — Lições AR2 e Controles AR3",
+    "formulas": [
+      {
+        "label": "Compensação de Comprimento na Dobra de Tubos",
+        "latex": "L_{\\text{corte}} = L_{\\text{nominal}} + 2 \\times 60\\text{ mm (sobremetal de dobra)}",
+        "variablesNote": "Baseado no raio real da matriz do fornecedor e puxamento de ~50 mm medido na AR2"
+      },
+      {
+        "label": "Requisitos Geométricos MotoStudent B.2.1",
+        "latex": "\\text{Altura Livre} \\ge 100\\text{ mm}, \\quad \\text{Inclinação} \\ge 50^\\circ, \\quad \\text{Folga Pneu} \\ge 15\\text{ mm}",
+        "variablesNote": "Validados em CAD antes de liberar chassi para corte"
+      }
+    ]
+  },
+  "subsistemas-propulsao-aero-eletrica": {
+    "topicId": "subsistemas-propulsao-aero-eletrica",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicTitle": "Powertrain, Aerodinâmica e Elétrica — Camadas e Desacoplamento",
+    "formulas": [
+      {
+        "label": "Regra de Maturidade em 3 Camadas",
+        "latex": "\\text{Camada 1 (Pista)} \\xrightarrow{100\\%\\text{ validada}} \\text{Camada 2 (AiM/ECU)} \\xrightarrow{} \\text{Camada 3 (Expansão)}",
+        "variablesNote": "Camada avançada é proibida de atrasar ou comprometer a confiabilidade da Camada 1"
+      },
+      {
+        "label": "Critério de Aceite Elétrico de Chicote",
+        "latex": "R_{\\text{aterramento}} < 0{,}1\\,\\Omega, \\quad \\Delta V_{\\text{chicote}} < 3\\%",
+        "variablesNote": "Validado no Formboard 1:1 e no checklist pré-partida com teste de aspersão de água"
+      }
+    ]
+  },
+  "roadmap-ondas-operacao-pista": {
+    "topicId": "roadmap-ondas-operacao-pista",
+    "subjectId": "sistemas_subsistemas_ar3",
+    "topicTitle": "Roadmap em 4 Ondas, Scope Lock e Operação de Pista (S1–S4)",
+    "formulas": [
+      {
+        "label": "Sequência de Maturidade Física da Moto",
+        "latex": "\\text{Mockup} \\rightarrow \\text{Dry Build} \\rightarrow \\text{Rolling Chassis} \\rightarrow \\text{First Fire} \\rightarrow \\text{Shakedown}",
+        "variablesNote": "Cada marco físico destrava o estágio seguinte sem queimar etapas"
+      },
+      {
+        "label": "Cadência Mensal de Corridas (S1–S4)",
+        "latex": "\\text{S1 (Buffers/G-FIN)} \\rightarrow \\text{S2 (Oficina)} \\rightarrow \\text{S3 (Hard Freeze Sex)} \\rightarrow \\text{S4 (RB-OPS + Corrida)}",
+        "variablesNote": "S5 Coringa dedicada a auditoria 5S, regra da caixinha e absorção de atrasos"
+      }
+    ]
+  }
+}

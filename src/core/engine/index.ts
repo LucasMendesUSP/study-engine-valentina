@@ -1,4 +1,5 @@
 export {
+  computeUpdatedSessionNumber,
   computeUpdatedStreak,
   diffInCalendarDays,
   formatLocalDate,
